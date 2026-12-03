@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Outreach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5f2; --card:#ffffff; --line:rgba(20,20,18,.08); --line2:rgba(20,20,18,.14);
+  --ink:#161614; --ink2:#55534d; --ink3:#8a877f;
+  --accent:#1f4fd8; --accent-t:rgba(31,79,216,.10);
+  --red:#c2341b; --red-t:rgba(194,52,27,.10);
+  --amber:#a8650a; --amber-t:rgba(214,140,20,.14);
+  --green:#17804a; --green-t:rgba(23,128,74,.11);
+  --grey-t:rgba(20,20,18,.06);
+  --r-card:14px; --r-pill:999px;
+  --shadow:0 1px 2px rgba(20,20,18,.04),0 4px 16px rgba(20,20,18,.04);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 Inter,-apple-system,system-ui,sans-serif;
+  font-feature-settings:"tnum" 1,"cv11" 1;padding:env(safe-area-inset-top) 0 40px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1440px;margin:0 auto;padding:28px 18px}
+header h1{font-size:30px;font-weight:800;letter-spacing:-.025em;margin:0 0 4px}
+header p{margin:0;color:var(--ink3);font-size:13px}
+header p a{font-weight:500}
+
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0 18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:14px 16px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.stat span{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3)}
+.stat.hot b{color:var(--red)}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 -18px 16px;padding:0 18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:var(--r-pill);border:1px solid var(--line2);background:var(--card);
+  font:600 14px Inter,sans-serif;color:var(--ink2);cursor:pointer;transition:all .15s ease}
+.tab:hover{border-color:var(--ink3)}
+.tab:active{transform:scale(.97)}
+.tab[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab:focus-visible{outline:none;box-shadow:0 0 0 3px var(--accent-t)}
+
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:var(--r-pill);
+  font-size:12px;font-weight:600;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.s-none{background:var(--grey-t);color:var(--ink2)}
+.s-replied,.s-call{background:var(--accent-t);color:var(--accent)}
+.s-negotiating{background:var(--amber-t);color:var(--amber)}
+.s-closed{background:var(--green-t);color:var(--green)}
+.s-dead{background:var(--grey-t);color:var(--ink3);text-decoration:line-through}
+.fu{display:inline-block;font-size:13px;font-weight:600;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.fu.over{background:var(--red-t);color:var(--red)}
+.fu.soon{background:var(--amber-t);color:var(--amber)}
+.fu.later{background:var(--grey-t);color:var(--ink2)}
+.fu.none{color:var(--ink3);font-weight:500;padding-left:0}
+.muted{color:var(--ink3)}
+
+/* phone: cards */
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:16px;box-shadow:var(--shadow)}
+.card.overdue{border-color:rgba(194,52,27,.45);box-shadow:0 0 0 3px var(--red-t)}
+.card-top{display:flex;min-width:0;justify-content:space-between;align-items:flex-start;gap:10px}
+.card h2{font-size:19px;font-weight:700;letter-spacing:-.015em;margin:0;line-height:1.25}
+.card .src{font-size:12px;color:var(--ink3);margin-top:2px}
+.card .next{margin:12px 0 4px}
+.card dl{display:grid;grid-template-columns:96px 1fr;gap:7px 12px;margin:12px 0 0;font-size:14px}
+.card dt{color:var(--ink3);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
+.card dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.card .notes{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
+.btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:10px;
+  background:var(--grey-t);color:var(--ink);font-weight:600;font-size:14px;flex:1 1 0;min-width:0;transition:background .15s ease}
+.btn:hover{background:rgba(20,20,18,.1);text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn svg{width:16px;height:16px;flex:none}
+
+/* desktop: table */
+.tw{display:none;overflow-x:auto;border-radius:var(--r-card)}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden;font-size:13px}
+th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);
+  padding:11px 10px;border-bottom:1px solid var(--line2);background:#fbfaf8;white-space:nowrap}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s ease}
+tbody tr:hover{background:#fbfaf8}
+tr.overdue td{background:rgba(194,52,27,.045)}
+tr.overdue td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+td.brand b{font-weight:700;font-size:14.5px}
+td.brand .src{font-size:12px;color:var(--ink3)}
+td.notes{color:var(--ink2);min-width:220px}
+td.contact{min-width:210px;white-space:nowrap}
+td.date{white-space:nowrap}
+@media(min-width:1100px){.cards{display:none}.tw{display:block}}
+
+h3.sec{font-size:13px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:34px 0 12px}
+.queued{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.q{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.q b{font-weight:700}
+.q div{color:var(--ink2);font-size:13px;margin-top:2px;overflow-wrap:anywhere}
+@media(min-width:700px){.queued{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.empty{background:var(--card);border:1px dashed var(--line2);border-radius:var(--r-card);padding:28px;text-align:center;color:var(--ink3)}
+footer{margin-top:30px;font-size:12px;color:var(--ink3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Brand outreach</h1>
+    <p>Updated <span id="updated"></span> · Deck visits: <span id="visits"></span> · <a id="research" href="#">Research list</a></p>
+  </header>
+  <div class="stats" id="stats"></div>
+  <div class="tabs" role="group" aria-label="Filter">
+    <button class="tab" data-f="all" aria-pressed="true">All</button>
+    <button class="tab" data-f="due">Due this week</button>
+    <button class="tab" data-f="waiting">Waiting on them</button>
+    <button class="tab" data-f="talking">Talking</button>
+    <button class="tab" data-f="done">Closed / dead</button>
+  </div>
+  <div class="cards" id="cards"></div>
+  <div class="tw"><table id="table">
+    <thead><tr>
+      <th>Brand</th><th>Contact</th><th>DM sent</th><th>Email sent</th><th>Deck</th><th>Deck sent</th>
+      <th>Visits</th><th>Status</th><th>Last touch</th><th>Follow up</th><th>Notes</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <h3 class="sec" id="qhead">Ready, not sent yet</h3>
+  <div class="queued" id="queued"></div>
+  <footer>Red = follow-up date has passed. Amber = due in the next 7 days.</footer>
+</div>
+<script id="data" type="application/json">{
+ "updated": "2026-12-03",
+ "research_list_url": "https://claude.ai/artifact/He3wi8zWdmGhyUQUd5Exdn",
+ "deck_visits": "not set up",
+ "brands": [
+  {
+   "id": "kefey",
+   "brand": "Kefey",
+   "stage": "pitched",
+   "source": "Hot pitch (creator watch)",
+   "contact_person": "Parivash Ahmed",
+   "contact_email": "parivash@kefey.co",
+   "contact_ig": "kefey.co",
+   "dm_sent": "2026-12-03",
+   "email_sent": "2026-12-03",
+   "deck_url": "https://kylezellner.com/p/kefey/",
+   "deck_sent": "2026-12-03",
+   "reply_status": "replied",
+   "last_touch": "2026-12-03",
+   "next_follow_up": "2026-12-10",
+   "notes": "Warm lead. Their IG answered the DM: email Parivash. Kyle emailed her the deck. She asked about a 3-month ambassador deal back in September. Deal with her directly."
+  },
+  {
+   "id": "echelon",
+   "brand": "Echelon",
+   "stage": "pitched",
+   "source": "Hot pitch (creator watch)",
+   "contact_person": "",
+   "contact_email": "hq@drinkechelon.com",
+   "contact_ig": "echelon_usa",
+   "dm_sent": "2026-12-03",
+   "email_sent": "2026-12-03",
+   "deck_url": "https://kylezellner.com/p/echelon/",
+   "deck_sent": "2026-12-03",
+   "reply_status": "none",
+   "last_touch": "2026-12-03",
+   "next_follow_up": "2026-12-10",
+   "notes": "Energy drink. Email went to their general HQ inbox (no partnerships address)."
+  },
+  {
+   "id": "stetson",
+   "brand": "Stetson",
+   "stage": "pitched",
+   "source": "Hot pitch (creator watch)",
+   "contact_person": "",
+   "contact_email": "help@stetson.com",
+   "contact_ig": "stetsonusa",
+   "dm_sent": "2026-12-03",
+   "email_sent": "2026-12-03",
+   "deck_url": "https://kylezellner.com/p/stetson/",
+   "deck_sent": "2026-12-03",
+   "reply_status": "none",
+   "last_touch": "2026-12-03",
+   "next_follow_up": "2026-12-10",
+   "notes": "Email went to their help inbox."
+  },
+  {
+   "id": "naked-nutrition",
+   "brand": "Naked Nutrition",
+   "stage": "pitched",
+   "source": "Hot pitch (creator watch)",
+   "contact_person": "",
+   "contact_email": "questions@nakednutrition.com",
+   "contact_ig": "nakednutrition",
+   "dm_sent": "2026-12-03",
+   "email_sent": "2026-12-03",
+   "deck_url": "https://kylezellner.com/p/naked-nutrition/",
+   "deck_sent": "2026-12-03",
+   "reply_status": "none",
+   "last_touch": "2026-12-03",
+   "next_follow_up": "2026-12-10",
+   "notes": "Email went to their customer-support inbox (no partnerships address)."
+  },
+  {
+   "id": "caffeine-army",
+   "brand": "Caffeine Army",
+   "stage": "pitched",
+   "source": "Hot pitch (creator watch)",
+   "contact_person": "",
+   "contact_email": "partnerships@caffeinearmy.com",
+   "contact_ig": "caffeinearmyusa",
+   "dm_sent": "",
+   "email_sent": "2026-12-03",
+   "deck_url": "https://kylezellner.com/p/caffeine-army/",
+   "deck_sent": "2026-12-03",
+   "reply_status": "none",
+   "last_touch": "2026-12-03",
+   "next_follow_up": "2026-12-10",
+   "notes": "IG DM didn't go through: their account only takes messages from people they follow. Email only."
+  },
+  {
+   "id": "e-patrol",
+   "brand": "E+PATROL",
+   "stage": "pitched",
+   "source": "Past client, re-pitch",
+   "contact_person": "Lizzi LaCasse, Char Stone Skalski",
+   "contact_email": "lizzi@epatrol.co",
+   "contact_ig": "",
+   "dm_sent": "",
+   "email_sent": "2026-11-30",
+   "deck_url": "",
+   "deck_sent": "",
+   "reply_status": "none",
+   "last_touch": "2026-11-30",
+   "next_follow_up": "2026-12-07",
+   "notes": "Kyle made 2 UGC videos for them in May. His contact Mickaella left, so he emailed Lizzi and Char to restart and asked for a 15-minute call. Also cc char@epatrol.co."
+  },
+  {
+   "id": "carpe",
+   "brand": "Carpe",
+   "stage": "pitched",
+   "source": "Agency (NYDM)",
+   "contact_person": "Jordan Winston (NYDM)",
+   "contact_email": "jordan@notyourdadsmedia.com",
+   "contact_ig": "",
+   "dm_sent": "",
+   "email_sent": "",
+   "deck_url": "",
+   "deck_sent": "",
+   "reply_status": "closed",
+   "last_touch": "2026-12-02",
+   "next_follow_up": "",
+   "notes": "Signed by all three sides Dec 2. Skydive shots planned Dec 4, ground shoot with Roger Dec 7."
+  },
+  {
+   "id": "tiktok-notjustagency",
+   "brand": "TikTok (via NotJustAgency)",
+   "stage": "pitched",
+   "source": "Inbound (Triibe inbox)",
+   "contact_person": "Kevin (NotJustAgency)",
+   "contact_email": "kevin@notjustagency.com",
+   "contact_ig": "",
+   "dm_sent": "",
+   "email_sent": "2026-11-28",
+   "deck_url": "",
+   "deck_sent": "",
+   "reply_status": "negotiating",
+   "last_touch": "2026-11-28",
+   "next_follow_up": "",
+   "notes": "Paid campaign: 1 IG Reel plus cross-posts, post date Dec 7. Offer sent Nov 28. Not rechecked: the Triibe inbox isn't connected here."
+  },
+  {
+   "id": "caishenye",
+   "brand": "CAISHENYE",
+   "stage": "pitched",
+   "source": "Inbound (Triibe inbox)",
+   "contact_person": "Eric Xu",
+   "contact_email": "",
+   "contact_ig": "",
+   "dm_sent": "",
+   "email_sent": "2026-11-26",
+   "deck_url": "",
+   "deck_sent": "",
+   "reply_status": "negotiating",
+   "last_touch": "2026-11-26",
+   "next_follow_up": "",
+   "notes": "Came in through NoxInfluencer. Rate sent; waiting for them to name a product. Not rechecked: the Triibe inbox isn't connected here."
+  },
+  {
+   "id": "ahacreator",
+   "brand": "ITO Travel + Telesin (via AhaCreator)",
+   "stage": "pitched",
+   "source": "Inbound (creator platform)",
+   "contact_person": "Iris (AhaCreator)",
+   "contact_email": "talent@ahacreatorstudio.digital",
+   "contact_ig": "",
+   "dm_sent": "",
+   "email_sent": "2026-11-21",
+   "deck_url": "",
+   "deck_sent": "",
+   "reply_status": "replied",
+   "last_touch": "2026-11-27",
+   "next_follow_up": "",
+   "notes": "Iris replied Nov 21 and sent reminders (last Nov 27): Kyle has to submit his rate on their platform, or pass. Ball is in Kyle's court."
+  },
+  {
+   "id": "win2win",
+   "brand": "Win2Win",
+   "stage": "pitched",
+   "source": "Inbound (Triibe inbox)",
+   "contact_person": "Sara Rossi",
+   "contact_email": "sara@win2winglobal.com",
+   "contact_ig": "",
+   "dm_sent": "",
+   "email_sent": "2026-11-11",
+   "deck_url": "",
+   "deck_sent": "",
+   "reply_status": "negotiating",
+   "last_touch": "2026-11-11",
+   "next_follow_up": "",
+   "notes": "Branded merch on camera. 30-day Instagram stats sent Nov 11; the 7-day view and total reach are still owed. Not rechecked since Nov 11."
+  },
+  {
+   "id": "klaast",
+   "brand": "KLAAST",
+   "stage": "pitched",
+   "source": "Inbound (Triibe inbox)",
+   "contact_person": "",
+   "contact_email": "",
+   "contact_ig": "",
+   "dm_sent": "",
+   "email_sent": "2026-11-10",
+   "deck_url": "",
+   "deck_sent": "",
+   "reply_status": "negotiating",
+   "last_touch": "2026-11-10",
+   "next_follow_up": "",
+   "notes": "Kyle sent stats and a concept Nov 10. No reply on record since. Not rechecked: the Triibe inbox isn't connected here."
+  },
+  {
+   "id": "airalo",
+   "brand": "Airalo",
+   "stage": "queued",
+   "source": "Brand pipeline yes",
+   "contact_person": "",
+   "contact_email": "partnerships@airalo.com",
+   "contact_ig": "",
+   "dm_sent": "",
+   "email_sent": "",
+   "deck_url": "",
+   "deck_sent": "",
+   "reply_status": "none",
+   "last_touch": "",
+   "next_follow_up": "",
+   "notes": "Deck built, not live yet. Cold email goes from management@ (sends open Dec 14)."
+  },
+  {
+   "id": "cardo-systems",
+   "brand": "Cardo",
+   "stage": "queued",
+   "source": "Brand pipeline yes",
+   "contact_person": "Tyler Hutt (Spec PR, their PR agency)",
+   "contact_email": "tyler.hutt@specpr.com",
+   "contact_ig": "",
+   "dm_sent": "",
+   "email_sent": "",
+   "deck_url": "",
+   "deck_sent": "",
+   "reply_status": "none",
+   "last_touch": "",
+   "next_follow_up": "",
+   "notes": "Deck built, not live yet. No in-house address; PR agency or their ambassador form."
+  },
+  {
+   "id": "cars-com",
+   "brand": "Cars.com",
+   "stage": "queued",
+   "source": "Brand pipeline yes",
+   "contact_person": "",
+   "contact_email": "pr@cars.com",
+   "contact_ig": "",
+   "dm_sent": "",
+   "email_sent": "",
+   "deck_url": "",
+   "deck_sent": "",
+   "reply_status": "none",
+   "last_touch": "",
+   "next_follow_up": "",
+   "notes": "Deck built, not live yet. Press inbox only."
+  },
+  {
+   "id": "liquid-death",
+   "brand": "Liquid Death",
+   "stage": "queued",
+   "source": "Brand pipeline yes",
+   "contact_person": "",
+   "contact_email": "press@liquiddeath.com",
+   "contact_ig": "",
+   "dm_sent": "",
+   "email_sent": "",
+   "deck_url": "",
+   "deck_sent": "",
+   "reply_status": "none",
+   "last_touch": "",
+   "next_follow_up": "",
+   "notes": "Deck built, not live yet. Press inbox only."
+  },
+  {
+   "id": "maui-jim",
+   "brand": "Maui Jim",
+   "stage": "queued",
+   "source": "Brand pipeline yes",
+   "contact_person": "",
+   "contact_email": "",
+   "contact_ig": "",
+   "dm_sent": "",
+   "email_sent": "",
+   "deck_url": "",
+   "deck_sent": "",
+   "reply_status": "none",
+   "last_touch": "",
+   "next_follow_up": "",
+   "notes": "Deck built, not live yet. No email found: Kyle fills in their ambassador form."
+  },
+  {
+   "id": "vita-coco",
+   "brand": "Vita Coco",
+   "stage": "queued",
+   "source": "Brand pipeline yes",
+   "contact_person": "",
+   "contact_email": "press@vitacoco.com",
+   "contact_ig": "",
+   "dm_sent": "",
+   "email_sent": "",
+   "deck_url": "",
+   "deck_sent": "",
+   "reply_status": "none",
+   "last_touch": "",
+   "next_follow_up": "",
+   "notes": "Deck built, not live yet. Press inbox only."
+  },
+  {
+   "id": "povison",
+   "brand": "Povison",
+   "stage": "queued",
+   "source": "Hot pitch (creator watch)",
+   "contact_person": "",
+   "contact_email": "supportingcenter@povison.com",
+   "contact_ig": "povisonofficial",
+   "dm_sent": "",
+   "email_sent": "",
+   "deck_url": "",
+   "deck_sent": "",
+   "reply_status": "none",
+   "last_touch": "",
+   "next_follow_up": "",
+   "notes": "Furniture brand, weak fit. No deck. DM and email drafts ready, not sent."
+  },
+  {
+   "id": "ulike",
+   "brand": "Ulike",
+   "stage": "queued",
+   "source": "Hot pitch (creator watch)",
+   "contact_person": "",
+   "contact_email": "support@ulikeglobal.com",
+   "contact_ig": "ulikeglobal",
+   "dm_sent": "",
+   "email_sent": "",
+   "deck_url": "",
+   "deck_sent": "",
+   "reply_status": "none",
+   "last_touch": "",
+   "next_follow_up": "",
+   "notes": "Weak fit. No deck. Email draft is in Gmail, DM drafted, neither sent."
+  }
+ ]
+}</script>
+<script>
+(function(){
+var EMBED = JSON.parse(document.getElementById('data').textContent);
+var LABEL = {none:'No reply', replied:'Replied', call:'Call booked', negotiating:'Negotiating', closed:'Closed', dead:'Dead'};
+var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var filter = 'all', DATA = EMBED;
+function pad(n){return n<10?'0'+n:''+n}
+var now = new Date(), TODAY = now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+var wk = new Date(now.getTime()+7*864e5), WEEK = wk.getFullYear()+'-'+pad(wk.getMonth()+1)+'-'+pad(wk.getDate());
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmt(d){if(!d)return '';var p=d.split('-');return MON[+p[1]-1]+' '+(+p[2])}
+function open(b){return b.reply_status!=='closed'&&b.reply_status!=='dead'}
+function fuClass(b){
+  if(!open(b)||!b.next_follow_up)return 'none';
+  if(b.next_follow_up<TODAY)return 'over';
+  if(b.next_follow_up<=WEEK)return 'soon';
+  return 'later';
+}
+function fuHtml(b){
+  var c=fuClass(b);
+  if(c==='none')return '<span class="fu none">'+(open(b)?'No date set':'—')+'</span>';
+  var t=fmt(b.next_follow_up);
+  if(c==='over')t='Overdue · '+t; else if(b.next_follow_up===TODAY)t='Today';
+  return '<span class="fu '+c+'">'+t+'</span>';
+}
+function rank(b){
+  if(b.reply_status==='dead')return [5,''];
+  if(b.reply_status==='closed')return [4,''];
+  if(b.next_follow_up)return [b.next_follow_up<TODAY?0:1,b.next_follow_up];
+  return [2,b.last_touch||'0'];
+}
+function sortB(a,b){var x=rank(a),y=rank(b);if(x[0]!==y[0])return x[0]-y[0];return x[1]<y[1]?-1:x[1]>y[1]?1:a.brand.localeCompare(b.brand)}
+function pass(b){
+  if(filter==='due')return open(b)&&b.next_follow_up&&b.next_follow_up<=WEEK;
+  if(filter==='waiting')return b.reply_status==='none';
+  if(filter==='talking')return ['replied','call','negotiating'].indexOf(b.reply_status)>=0;
+  if(filter==='done')return !open(b);
+  return true;
+}
+var ICON_MAIL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>';
+var ICON_IG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>';
+var ICON_DECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
+function contact(b){
+  var p=[];
+  if(b.contact_person)p.push('<div>'+esc(b.contact_person)+'</div>');
+  if(b.contact_email)p.push('<div><a href="mailto:'+esc(b.contact_email)+'">'+esc(b.contact_email)+'</a></div>');
+  if(b.contact_ig)p.push('<div><a href="https://instagram.com/'+esc(b.contact_ig)+'" target="_blank" rel="noopener">@'+esc(b.contact_ig)+'</a></div>');
+  return p.join('')||'<span class="muted">—</span>';
+}
+function d(v){return v?fmt(v):'<span class="muted">—</span>'}
+function deck(b){return b.deck_url?'<a href="'+esc(b.deck_url)+'" target="_blank" rel="noopener">'+esc(b.deck_url.replace(/^https?:\/\/[^\/]+/,'').replace(/\/$/,''))+'</a>':'<span class="muted">—</span>'}
+function visits(b){return b.deck_url?'<span class="muted">'+esc(DATA.deck_visits)+'</span>':'<span class="muted">—</span>'}
+function pill(b){return '<span class="pill s-'+b.reply_status+'">'+LABEL[b.reply_status]+'</span>'}
+
+function render(){
+  var all=DATA.brands.filter(function(b){return b.stage!=='queued'}).sort(sortB);
+  var q=DATA.brands.filter(function(b){return b.stage==='queued'});
+  var replied=all.filter(function(b){return b.reply_status!=='none'&&b.reply_status!=='dead'}).length;
+  var due=all.filter(function(b){return open(b)&&b.next_follow_up&&b.next_follow_up<=WEEK}).length;
+  var over=all.filter(function(b){return fuClass(b)==='over'}).length;
+  document.getElementById('stats').innerHTML=
+    '<div class="stat"><b>'+all.length+'</b><span>Pitched</span></div>'+
+    '<div class="stat"><b>'+replied+'</b><span>Replied</span></div>'+
+    '<div class="stat"><b>'+due+'</b><span>Follow-ups this week</span></div>'+
+    '<div class="stat'+(over?' hot':'')+'"><b>'+over+'</b><span>Overdue</span></div>';
+  var list=all.filter(pass);
+  var cards=list.map(function(b){
+    var btns='';
+    if(b.contact_email)btns+='<a class="btn" href="mailto:'+esc(b.contact_email)+'">'+ICON_MAIL+'Email</a>';
+    if(b.contact_ig)btns+='<a class="btn" href="https://instagram.com/'+esc(b.contact_ig)+'" target="_blank" rel="noopener">'+ICON_IG+'Instagram</a>';
+    if(b.deck_url)btns+='<a class="btn" href="'+esc(b.deck_url)+'" target="_blank" rel="noopener">'+ICON_DECK+'Deck</a>';
+    return '<article class="card'+(fuClass(b)==='over'?' overdue':'')+'">'+
+      '<div class="card-top"><div><h2>'+esc(b.brand)+'</h2><div class="src">'+esc(b.source)+'</div></div>'+pill(b)+'</div>'+
+      '<div class="next">Follow up: '+fuHtml(b)+'</div>'+
+      '<dl><dt>Contact</dt><dd>'+contact(b)+'</dd>'+
+      '<dt>DM sent</dt><dd>'+d(b.dm_sent)+'</dd>'+
+      '<dt>Email sent</dt><dd>'+d(b.email_sent)+'</dd>'+
+      '<dt>Deck</dt><dd>'+deck(b)+(b.deck_sent?' <span class="muted">· sent '+fmt(b.deck_sent)+'</span>':'')+'</dd>'+
+      '<dt>Visits</dt><dd>'+visits(b)+'</dd>'+
+      '<dt>Last touch</dt><dd>'+d(b.last_touch)+'</dd></dl>'+
+      (b.notes?'<p class="notes">'+esc(b.notes)+'</p>':'')+
+      (btns?'<div class="btns">'+btns+'</div>':'')+'</article>';
+  });
+  document.getElementById('cards').innerHTML=cards.join('')||'<div class="empty">Nothing here.</div>';
+  document.getElementById('rows').innerHTML=list.map(function(b){
+    return '<tr class="'+(fuClass(b)==='over'?'overdue':'')+'">'+
+      '<td class="brand"><b>'+esc(b.brand)+'</b><div class="src">'+esc(b.source)+'</div></td>'+
+      '<td class="contact">'+contact(b)+'</td><td class="date">'+d(b.dm_sent)+'</td><td class="date">'+d(b.email_sent)+'</td>'+
+      '<td>'+deck(b)+'</td><td class="date">'+d(b.deck_sent)+'</td><td>'+visits(b)+'</td>'+
+      '<td>'+pill(b)+'</td><td class="date">'+d(b.last_touch)+'</td><td>'+fuHtml(b)+'</td>'+
+      '<td class="notes">'+esc(b.notes)+'</td></tr>';
+  }).join('')||'<tr><td colspan="11"><div class="empty">Nothing here.</div></td></tr>';
+  document.getElementById('qhead').style.display=q.length?'':'none';
+  document.getElementById('queued').innerHTML=q.map(function(b){
+    var c=[b.contact_person,b.contact_email,b.contact_ig?'@'+b.contact_ig:''].filter(Boolean).join(' · ');
+    return '<div class="q"><b>'+esc(b.brand)+'</b><div>'+esc(c||'No contact yet')+'</div><div>'+esc(b.notes)+'</div></div>';
+  }).join('');
+  document.getElementById('updated').textContent=fmt(DATA.updated);
+  document.getElementById('visits').textContent=DATA.deck_visits;
+  var r=document.getElementById('research');
+  if(DATA.research_list_url){r.href=DATA.research_list_url;r.target='_blank';r.rel='noopener'}else r.style.display='none';
+}
+Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(t){
+  t.addEventListener('click',function(){
+    filter=t.getAttribute('data-f');
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(x){x.setAttribute('aria-pressed',x===t?'true':'false')});
+    render();
+  });
+});
+render();
+fetch('crm.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+  if(j&&j.brands&&j.updated>=EMBED.updated){DATA=j;render()}
+}).catch(function(){});
+})();
+</script>
+</body>
+</html>
