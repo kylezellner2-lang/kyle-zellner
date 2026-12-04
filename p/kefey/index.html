@@ -192,6 +192,8 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
 @media print{.r{opacity:1!important;transform:none!important;filter:none!important}#canlayer,#fx,.bar,.progress,#alt{display:none}}
 </style>
 <script data-goatcounter="https://kylezellner.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="preload" as="image" href="media/hero-3-t.jpg" media="(max-width: 767px)">
+<link rel="preload" as="image" href="media/hero-3-w.jpg" media="(min-width: 768px)">
 </head>
 <body>
 <canvas id="fx"></canvas>
@@ -206,7 +208,7 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
 
 <!-- 01 -->
 <section class="slide" id="hero">
-  <video id="hv" muted autoplay loop playsinline preload="auto" poster="media/hero-3-w.jpg"></video>
+  <video id="hv" muted autoplay loop playsinline preload="auto"></video>
   <div class="shade"></div>
   <div id="canhome"></div>
   <div class="copy"><div>
@@ -231,10 +233,10 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
   <div class="inner">
     <p class="past r">Brands I've worked with: <em>Anker, Bumble, C4 Energy, DJI, Insta360</em></p>
     <div class="clips">
-      <div class="clip r"><video muted loop playsinline preload="metadata" poster="media/c4-heli.jpg" src="media/c4-heli.mp4"></video><span>C4 Energy</span></div>
-      <div class="clip r d1"><video muted loop playsinline preload="metadata" poster="media/anker.jpg" src="media/anker.mp4"></video><span>Anker</span></div>
-      <div class="clip r d2"><video muted loop playsinline preload="metadata" poster="media/c4-balloon.jpg" src="media/c4-balloon.mp4"></video><span>C4 Energy</span></div>
-      <div class="clip r d3"><video muted loop playsinline preload="metadata" poster="media/dji-exits.jpg" src="media/dji-exits.mp4"></video><span>DJI</span></div>
+      <div class="clip r"><video muted loop playsinline preload="none" poster="media/c4-heli.jpg" style="background:url(media/c4-heli.jpg) center/cover" src="media/c4-heli.mp4"></video><span>C4 Energy</span></div>
+      <div class="clip r d1"><video muted loop playsinline preload="none" poster="media/anker.jpg" style="background:url(media/anker.jpg) center/cover" src="media/anker.mp4"></video><span>Anker</span></div>
+      <div class="clip r d2"><video muted loop playsinline preload="none" poster="media/c4-balloon.jpg" style="background:url(media/c4-balloon.jpg) center/cover" src="media/c4-balloon.mp4"></video><span>C4 Energy</span></div>
+      <div class="clip r d3"><video muted loop playsinline preload="none" poster="media/dji-exits.jpg" style="background:url(media/dji-exits.jpg) center/cover" src="media/dji-exits.mp4"></video><span>DJI</span></div>
     </div>
   </div>
 </section>
@@ -244,14 +246,14 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
   <div class="inner">
     <h2 class="r">How I'd work with Kefey</h2>
     <p class="lede r d1">Jump days start early and go load after load until the sun goes down.</p>
-    <p class="lede r d2">I'd love to do this as a partnership. We plan it together, and I take it from idea to finished film: choreographed, cinematic camera work, an edit with real flow, and voiceover to tell the story.</p>
-    <p class="lede r d3">Happy to start with a smaller project. I also coordinate bigger stunts and high-profile projects, and I'd love to talk about partnerships, an ongoing partnership as well.</p>
+    <p class="lede r d2">I'd love to do this as a partnership. We plan it together, and I take it from idea to finished film: choreographed, cinematic camera work and an edit with real flow.</p>
+    <p class="lede r d3">Happy to start working on something together.</p>
   </div>
 </section>
 
 <!-- 05 -->
 <section id="wide">
-  <div class="frame"><video muted loop playsinline preload="metadata" poster="media/sunset-w.jpg" src="media/sunset-w.mp4"></video></div>
+  <div class="frame"><video muted loop playsinline preload="none" poster="media/sunset-w.jpg" style="background:url(media/sunset-w.jpg) center/cover" src="media/sunset-w.mp4"></video></div>
 </section>
 
 <!-- 06 -->
@@ -282,9 +284,8 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
     <img class="r" src="media/portrait.jpg" alt="Kyle Zellner" loading="lazy">
     <div>
       <div class="head"><h2 class="r">Let's talk</h2><div id="slot"></div></div>
-      <p class="lede r d1">If any of this sounds good, I'd love to get on a call and figure out what works for Kefey.</p>
       <a class="btn" href="mailto:kylezellner2@gmail.com?subject=Kefey%20x%20Kyle%20Zellner">kylezellner2@gmail.com</a>
-      <div class="links"><a class="site" href="https://kylezellner.com">kylezellner.com</a><a class="site" href="https://www.instagram.com/kyle.zellner/">Instagram @kyle.zellner</a></div>
+      <div class="links"><a class="site" href="https://kylezellner.com">kylezellner.com</a><a class="site" href="https://www.instagram.com/kyle.zellner/">Instagram @kyle.zellner</a><a class="site" href="https://www.facebook.com/people/Kylezellner/61590668937779/">Facebook</a></div>
     </div>
   </div>
 </section>
@@ -363,7 +364,10 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
   const rnd=gsap.utils.random;
 
   /* hero: letters fall in, then get blown upward as you start to drop */
-  gsap.from('#hero .ch',{y:()=>-innerHeight*.8,rotation:()=>rnd(-50,50),opacity:0,stagger:.035,duration:.9,ease:'power3.out',delay:.2});
+  gsap.fromTo('#hero .ch',{y:()=>-innerHeight*.8,rotation:()=>rnd(-50,50),opacity:0},{y:0,rotation:0,opacity:1,stagger:.035,duration:.9,ease:'power3.out',delay:.2});
+  /* slow connections: a late refresh could leave the first letters hidden, so settle the headline once it has landed */
+  const settle=()=>{if(scrollY<4)gsap.set('#hero .ch',{x:0,y:0,rotation:0,opacity:1})};
+  gsap.delayedCall(2.4,settle);addEventListener('load',()=>gsap.delayedCall(2.4,settle));
   gsap.from('#hero p',{opacity:0,y:20,duration:.9,delay:1.1});
   gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=90%',scrub:1,pin:true,anticipatePin:1}})
     .to('#hero p, #hero .cue',{opacity:0,duration:.2},0)
