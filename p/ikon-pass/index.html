@@ -308,7 +308,7 @@ document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
 
 /* past-work clips only play while they are on screen */
 /* phones get lighter cuts of the past-work and idea clips so they start fast on mobile data */
-if(matchMedia('(max-width: 767px)').matches)document.querySelectorAll('.clip video, .idea video').forEach(v=>{const s=v.getAttribute('src');if(s&&!/-m\.mp4$/.test(s))v.setAttribute('src',s.replace(/\.mp4$/,'-m.mp4'))});
+if(matchMedia('(max-width: 767px)').matches)document.querySelectorAll('.clip video, #wide video, .idea video').forEach(v=>{const s=v.getAttribute('src');if(s&&!/-m\.mp4$/.test(s))v.setAttribute('src',s.replace(/\.mp4$/,'-m.mp4'))});
 /* a clip that scrolls off screen before it finished downloading is dropped, so it never slows the next one */
 const full=v=>{try{return v.duration>0&&v.buffered.length&&v.buffered.end(v.buffered.length-1)>=v.duration-.3}catch(_){return false}};
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
