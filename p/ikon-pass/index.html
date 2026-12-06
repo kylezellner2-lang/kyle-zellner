@@ -307,6 +307,8 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
 document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
 
 /* past-work clips only play while they are on screen */
+/* phones get lighter cuts of the past-work and idea clips so they start fast on mobile data */
+if(matchMedia('(max-width: 767px)').matches)document.querySelectorAll('.clip video, .idea video').forEach(v=>{const s=v.getAttribute('src');if(s&&!/-m\.mp4$/.test(s))v.setAttribute('src',s.replace(/\.mp4$/,'-m.mp4'))});
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
   if(e.isIntersecting&&!reduced){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()}),{threshold:.35});
 document.querySelectorAll('.clip video, #wide video, .idea video').forEach(v=>vio.observe(v));
