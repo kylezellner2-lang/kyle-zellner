@@ -218,7 +218,7 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
 <!-- 03 -->
 <section class="slide" id="work">
   <div class="inner">
-    <p class="past r">Recent work: <em>Anker, Bumble, C4 Energy, DJI, Insta360</em></p>
+    <p class="past r">Past projects: <em>Anker, Bumble, C4 Energy, DJI, Insta360</em></p>
     <div class="clips">
       <div class="clip r"><video muted loop playsinline preload="none" poster="media/bumble.jpg" style="background:url(media/bumble.jpg) center/cover" src="media/bumble.mp4"></video><span>Bumble</span></div>
       <div class="clip r d1"><video muted loop playsinline preload="none" poster="media/anker.jpg" style="background:url(media/anker.jpg) center/cover" src="media/anker.mp4"></video><span>Anker</span></div>
@@ -309,11 +309,13 @@ document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
 /* past-work clips only play while they are on screen */
 /* phones get lighter cuts of the past-work and idea clips so they start fast on mobile data */
 if(matchMedia('(max-width: 767px)').matches)document.querySelectorAll('.clip video, #wide video, .idea video').forEach(v=>{const s=v.getAttribute('src');if(s&&!/-m\.mp4$/.test(s))v.setAttribute('src',s.replace(/\.mp4$/,'-m.mp4'))});
-/* a clip that scrolls off screen before it finished downloading is dropped, so it never slows the next one */
-const full=v=>{try{return v.duration>0&&v.buffered.length&&v.buffered.end(v.buffered.length-1)>=v.duration-.3}catch(_){return false}};
+/* clips start downloading about a screen and a half before they scroll in, so they are ready to play (no buffering) when seen.
+   They keep what they downloaded when they scroll away, so scrolling back never restarts the download. Play only while on screen. */
+const pre=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const v=e.target;pre.unobserve(v);v.preload='auto';try{v.load()}catch(_){}}),{rootMargin:'150% 0px'});
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
-  if(e.isIntersecting&&!reduced){if(!v.getAttribute('src')&&v.dataset.src){v.setAttribute('src',v.dataset.src)}const p=v.play();if(p&&p.catch)p.catch(()=>{})}
-  else{v.pause();if(v.getAttribute('src')&&!full(v)){v.dataset.src=v.getAttribute('src');v.removeAttribute('src');v.load()}}}),{threshold:.35});
+  if(e.isIntersecting&&!reduced){if(v.preload!=='auto'){v.preload='auto'}const p=v.play();if(p&&p.catch)p.catch(()=>{})}
+  else{v.pause()}}),{threshold:.35});
+document.querySelectorAll('.clip video, #wide video, .idea video').forEach(v=>pre.observe(v));
 document.querySelectorAll('.clip video, #wide video, .idea video').forEach(v=>vio.observe(v));
 
 /* progress line + altimeter */
