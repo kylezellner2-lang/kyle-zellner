@@ -153,7 +153,7 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
   #work{padding-top:0}
   .clips{display:flex;gap:10px;margin:26px calc(var(--gut) * -1) 0;padding:0 var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .clips::-webkit-scrollbar{display:none}
-  .clip{flex:0 0 66vw;scroll-snap-align:center}
+  .clip{flex:0 0 58vw;scroll-snap-align:center}
   .clip:nth-child(2){transform:none}
   #work .inner{padding-bottom:0}
   .ideas,.ideas.two{grid-template-columns:1fr;gap:14px;margin-top:34px}
@@ -163,8 +163,12 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
   .close{grid-template-columns:1fr;gap:30px}
   .close>img{max-width:220px}
   #slot{width:var(--slotwp)}
-  .lane .clips{margin-right:calc(88px - var(--gut));padding-right:0}
+  .lane .head{justify-content:space-between}
+  .lane .clips{margin-right:calc(98px - var(--gut));padding-right:0}
   #objhome{right:8%;top:33%;height:27vh;transform:none}
+}
+@media (min-width:768px) and (max-width:1023px){
+  #objhome{right:4%;top:auto;bottom:30%;height:34vh;transform:none}
 }
 @media (max-width:340px){.stat b{font-size:calc(var(--statp) * .8)}}
 @media (prefers-reduced-motion:reduce){
@@ -224,7 +228,7 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
 <section class="slide" id="together">
   <div class="inner">
     <h2 class="r">How I'd work with Liquid Death</h2>
-    <p class="lede r d1">Your creator videos feel real and unscripted, and that's how my jump days already&nbsp;look.</p>
+    <p class="lede r d1">My jump days are already unscripted, and that's the kind of video I'd make with&nbsp;you.</p>
     <p class="lede r d2">I'd love to do this as a partnership. We plan it together, and I take it from idea to finished film: choreographed, cinematic camera work and an edit with real&nbsp;flow.</p>
     <p class="lede r d3">Happy to start working on something together.</p>
   </div>
@@ -243,11 +247,11 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
     <div class="ideas two">
       <div class="idea r">
         <div class="art a1" aria-hidden="true"><span class="num">1</span><i></i><i></i><i></i><i></i><img src="media/can.webp" alt="" loading="lazy"></div>
-        <p>Trying to drink a can in freefall on the helmet cam before I&nbsp;deploy.</p>
+        <p>Trying to drink a Liquid Death in freefall on the helmet cam before I pull my&nbsp;parachute.</p>
       </div>
       <div class="idea r d1">
         <div class="art a2" aria-hidden="true"><span class="num">2</span><i></i><i></i><i></i><i></i><i></i><img src="media/can.webp" alt="" loading="lazy"></div>
-        <p>Landing and cracking a cold Liquid Death, cut together with the&nbsp;jump.</p>
+        <p>Cracking a Liquid Death at the door and jumping out with&nbsp;it.</p>
       </div>
     </div>
   </div>
@@ -335,30 +339,36 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ignoreMobileResize:true});
   const rnd=gsap.utils.random,I=CFG.intro;
+  /* Intro first, scroll-out second. The scrubbed hero timeline is pinned from the start, but the tweens that touch the
+     headline and subline are only added once the intro has finished (or the moment the reader scrolls), all as fromTo with
+     explicit values. Before Dec 9 they were built up front, so a ScrollTrigger refresh during the intro (load, resize)
+     recorded the half-animated state as the start and the headline vanished a few seconds after load with no scroll. */
   const tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=90%',scrub:1,pin:true,anticipatePin:1}});
-  tl.to('#hero p, #hero .cue',{opacity:0,duration:.2},0);
-  if(I==='fall'){
-    gsap.from('#hero .ch',{y:()=>-innerHeight*.8,rotation:()=>rnd(-50,50),opacity:0,stagger:.035,duration:.9,ease:'power3.out',delay:.2});
-    tl.fromTo('#hero .ch',{y:0,x:0,rotation:0,opacity:1},{y:()=>-innerHeight*rnd(.7,1.2),x:()=>rnd(-120,120),rotation:()=>rnd(-120,120),opacity:0,stagger:{each:.02,from:'random'},ease:'power2.in',duration:.6,immediateRender:false},.05);
-  }else if(I==='bounce'){
-    gsap.from('#hero .ch',{y:()=>-innerHeight*.7,opacity:0,stagger:.04,duration:1.1,ease:'bounce.out',delay:.2});
-    tl.fromTo('#hero .ch',{y:0,opacity:1},{y:()=>innerHeight*rnd(.3,.6),opacity:0,stagger:{each:.025,from:'start'},ease:'power2.in',duration:.6,immediateRender:false},.05);
-  }else if(I==='type'){
-    gsap.from('#hero .ch',{opacity:0,x:-14,stagger:.045,duration:.25,ease:'none',delay:.25});
-    tl.fromTo('#hero .ch',{x:0,opacity:1},{x:(i)=>i*14,opacity:0,stagger:{each:.012,from:'end'},ease:'power1.in',duration:.6,immediateRender:false},.05);
-  }else if(I==='pop'){
-    gsap.from('#hero .wd',{scale:.2,opacity:0,y:40,stagger:.12,duration:.8,ease:'back.out(2.2)',delay:.2});
-    tl.fromTo('#hero .wd',{scale:1,opacity:1,y:0},{scale:.6,opacity:0,y:()=>-innerHeight*.3,stagger:.06,ease:'power2.in',duration:.6,immediateRender:false},.05);
-  }else if(I==='drive'){
-    gsap.from('#hero .wd',{x:()=>-innerWidth,skewX:-18,duration:.9,stagger:.12,ease:'power3.out',delay:.2});
-    tl.fromTo('#hero .wd',{x:0,skewX:0,opacity:1},{x:()=>innerWidth,skewX:-18,opacity:0,stagger:.06,ease:'power2.in',duration:.6,immediateRender:false},.05);
-  }else{
-    gsap.from('#hero .wd',{yPercent:110,duration:1.1,stagger:.14,ease:'power4.out',delay:.25});
-    tl.fromTo('#hero .wd',{yPercent:0},{yPercent:-110,stagger:.05,ease:'power2.in',duration:.6,immediateRender:false},.05);
-  }
-  gsap.from('#hero p',{opacity:0,y:20,duration:.9,delay:1.1});
   tl.fromTo('#hero video',{scale:1},{scale:1.12,ease:'none',duration:1,immediateRender:false},0)
-    .to('#hero .shade',{backgroundColor:'rgba(0,0,0,.55)',duration:.5},.5);
+    .fromTo('#hero .shade',{backgroundColor:'rgba(0,0,0,0)'},{backgroundColor:'rgba(0,0,0,.55)',duration:.5,immediateRender:false},.5);
+  const intro=gsap.timeline({onComplete:outro});
+  const IN={fall:['.ch',{y:()=>-innerHeight*.8,rotation:()=>rnd(-50,50),opacity:0},{y:0,rotation:0,opacity:1,stagger:.035,duration:.9,ease:'power3.out'}],
+    bounce:['.ch',{y:()=>-innerHeight*.7,opacity:0},{y:0,opacity:1,stagger:.04,duration:1.1,ease:'bounce.out'}],
+    type:['.ch',{opacity:0,x:-14},{opacity:1,x:0,stagger:.045,duration:.25,ease:'none'}],
+    pop:['.wd',{scale:.2,opacity:0,y:40},{scale:1,opacity:1,y:0,stagger:.12,duration:.8,ease:'back.out(2.2)'}],
+    drive:['.wd',{x:()=>-innerWidth,skewX:-18,opacity:1},{x:0,skewX:0,opacity:1,duration:.9,stagger:.12,ease:'power3.out'}],
+    rise:['.wd',{yPercent:110},{yPercent:0,duration:1.1,stagger:.14,ease:'power4.out'}]};
+  const OUT={fall:[{y:0,x:0,rotation:0,opacity:1},{y:()=>-innerHeight*rnd(.7,1.2),x:()=>rnd(-120,120),rotation:()=>rnd(-120,120),opacity:0,stagger:{each:.02,from:'random'},ease:'power2.in'}],
+    bounce:[{y:0,opacity:1},{y:()=>innerHeight*rnd(.3,.6),opacity:0,stagger:{each:.025,from:'start'},ease:'power2.in'}],
+    type:[{x:0,opacity:1},{x:(i)=>i*14,opacity:0,stagger:{each:.012,from:'end'},ease:'power1.in'}],
+    pop:[{scale:1,opacity:1,y:0},{scale:.6,opacity:0,y:()=>-innerHeight*.3,stagger:.06,ease:'power2.in'}],
+    drive:[{x:0,skewX:0,opacity:1},{x:()=>innerWidth,skewX:-18,opacity:0,stagger:.06,ease:'power2.in'}],
+    rise:[{yPercent:0},{yPercent:-110,stagger:.05,ease:'power2.in'}]};
+  const K=IN[I]?I:'rise',sel='#hero '+IN[K][0];
+  intro.fromTo(sel,IN[K][1],IN[K][2],I==='type'||I==='rise'?.25:.2)
+       .fromTo('#hero p',{opacity:0,y:20},{opacity:1,y:0,duration:.9},1.1);
+  let outDone=false;
+  function outro(){if(outDone)return;outDone=true;removeEventListener('scroll',early);
+    tl.fromTo('#hero p, #hero .cue',{opacity:1},{opacity:0,duration:.2,immediateRender:false},0)
+      .fromTo(sel,OUT[K][0],Object.assign({duration:.6,immediateRender:false},OUT[K][1]),.05);
+    const p=tl.progress();tl.progress(0,true).progress(p,true)}
+  function early(){if(scrollY>2&&intro.progress()<1)intro.progress(1)}
+  addEventListener('scroll',early,{passive:true});
 
   const mm=gsap.matchMedia();
   mm.add('(min-width:768px)',()=>{

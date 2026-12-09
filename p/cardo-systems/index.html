@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-:root{--gut:32px;--bg:#0d0d0d;--fg:#fcfcfc;--mute:#9a9a9a;--line:rgba(255,255,255,.1);--card:#1b1b1b;--arta:#333333;--artb:#171717;--stroke:rgba(0,144,185,.7);--btnbg:#0090b9;--btnfg:#ffffff;--lede:rgba(255,255,255,.86);--accent:#0090b9;--statc:#0090b9;--barbg:linear-gradient(180deg,rgba(13,13,13,.85),rgba(13,13,13,0));--barfg:#fcfcfc;--hf:'Josefin Sans',Futura,sans-serif;--bf:'Inter',-apple-system,Helvetica,sans-serif;--hw:700;--ht:uppercase;--hlh:1.04;--hls:.02em;--lw:300;--h2:clamp(34px,4.2vw,64px);--h2w:17ch;--h2p:clamp(31px,8.8vw,44px);--h1d:min(6.6vw,12.5vh,116px);--h1p:min(10.6vw,52px);--stat:clamp(54px,7vw,106px);--statp:64px;--rad:10px;--ow:200px;--oh:101.6px;--oar:900/457;--oshadow:rgba(0,144,185,.45);--slotw:150px;--slotwp:110px;--logoh:20px;--logohp:17px;}
+:root{--gut:32px;--bg:#0d0d0d;--fg:#fcfcfc;--mute:#9a9a9a;--line:rgba(255,255,255,.1);--card:#1b1b1b;--arta:#333333;--artb:#171717;--stroke:rgba(0,144,185,.7);--btnbg:#0090b9;--btnfg:#ffffff;--lede:rgba(255,255,255,.86);--accent:#0090b9;--statc:#0090b9;--barbg:#0d0d0d;--barfg:#fcfcfc;--hf:'Josefin Sans',Futura,sans-serif;--bf:'Inter',-apple-system,Helvetica,sans-serif;--hw:700;--ht:uppercase;--hlh:1.04;--hls:.02em;--lw:300;--h2:clamp(34px,4.2vw,64px);--h2w:17ch;--h2p:clamp(31px,8.8vw,44px);--h1d:min(6.6vw,12.5vh,116px);--h1p:min(10.6vw,52px);--stat:clamp(54px,7vw,106px);--statp:64px;--rad:10px;--ow:200px;--oh:101.6px;--oar:900/457;--oshadow:rgba(0,144,185,.45);--slotw:150px;--slotwp:110px;--logoh:20px;--logohp:17px;}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--fg);font-family:var(--bf);font-weight:400;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -41,6 +41,7 @@ section[id]{scroll-margin-top:56px}
 .inner{position:relative;z-index:6;width:100%;max-width:1180px;margin:0 auto}
 h1,h2,.num,.stat b{font-family:var(--hf);font-weight:var(--hw);text-transform:var(--ht);line-height:var(--hlh);letter-spacing:var(--hls)}
 h2{font-size:var(--h2);max-width:var(--h2w);text-wrap:balance}
+p,.stat>span{text-wrap:pretty}
 .lede{font-size:clamp(17px,1.55vw,21px);font-weight:var(--lw);color:var(--lede);max-width:36rem;margin-top:26px}
 .lede+.lede{margin-top:16px}
 
@@ -83,7 +84,7 @@ h2{font-size:var(--h2);max-width:var(--h2w);text-wrap:balance}
 
 /* 05 wide clip grows to full width */
 #wide{padding:0}
-#wide .frame{position:relative;z-index:6;width:100%;aspect-ratio:16/9;overflow:hidden;transform-origin:50% 50%;will-change:transform}
+#wide .frame{position:relative;z-index:4;width:100%;aspect-ratio:16/9;overflow:hidden;transform-origin:50% 50%;will-change:transform}
 #wide video{width:100%;height:100%;object-fit:cover}
 #wide.pinned{height:100vh;height:100svh;display:flex;align-items:center}
 
@@ -95,6 +96,8 @@ h2{font-size:var(--h2);max-width:var(--h2w);text-wrap:balance}
 .art img,.art svg{position:absolute;max-width:none}
 .idea p{padding:22px 24px 28px;font-size:17px;line-height:1.5}
 .idea:not(.in) .art *{animation-play-state:paused!important}
+.ideas.two{grid-template-columns:repeat(2,1fr)}
+.ideas.two .art{aspect-ratio:16/9}
 
 /* 07 contact */
 .close{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:center}
@@ -111,7 +114,7 @@ h2{font-size:var(--h2);max-width:var(--h2w);text-wrap:balance}
 .site:hover{color:var(--fg)}
 footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-area-inset-bottom));color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
 
-#objhome{right:9%;top:46%;width:32vw;aspect-ratio:900/457;transform:translateY(-50%)}
+#objhome{right:4%;top:56%;width:22vw;aspect-ratio:900/457;transform:translateY(-50%)}
 .bar .brand{text-transform:lowercase;letter-spacing:.01em}
 #obj .rings{position:absolute;left:73%;top:42%;width:0;height:0}
 #obj .rings i,.rg{position:absolute;border:1.5px solid var(--accent);border-radius:50%;animation:ring 2.6s ease-out infinite}
@@ -123,26 +126,25 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
 .a1 img:nth-of-type(1){left:36%;transform:scaleX(-1)}.a1 img:nth-of-type(2){left:71%}
 .lk{position:absolute;left:59.5%;width:10%;top:50%;height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,var(--accent) 0 6px,transparent 6px 12px);animation:flow .6s linear infinite}
 @keyframes flow{to{background-position:12px 0}}
-.a2 img{width:22%}
-.a2 img:nth-of-type(1){left:38%;top:16%}.a2 img:nth-of-type(2){left:66%;top:56%}
-.rg{width:22%;aspect-ratio:1}
-.rg.a{left:43%;top:2%}.rg.b{left:71%;top:42%}
-.a3 img{width:16%}
-.a3 img:nth-of-type(1){left:44%;top:22%}.a3 img:nth-of-type(2){left:78%;top:20%}.a3 img:nth-of-type(3){left:40%;top:64%}.a3 img:nth-of-type(4){left:74%;top:66%}
-.a3 svg{inset:0;width:100%;height:100%}
-.a3 line{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 5;vector-effect:non-scaling-stroke;animation:dash .8s linear infinite}
+.a2 img{width:16%}
+.a2 img:nth-of-type(1){left:44%;top:22%}.a2 img:nth-of-type(2){left:78%;top:20%}.a2 img:nth-of-type(3){left:40%;top:64%}.a2 img:nth-of-type(4){left:74%;top:66%}
+.a2 svg{inset:0;width:100%;height:100%}
+.a2 line{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 5;vector-effect:non-scaling-stroke;animation:dash .8s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-10}}
 
+/* desktop: cards and clips stop short of the object's lane (width set by script) */
+@media (min-width:1024px){.lane .clips,.lane .ideas{margin-right:var(--lane,0px)}}
 @media (max-width:1023px){
   .stats{gap:30px;max-width:none}
   .stat>span{max-width:11rem}
   .lede{max-width:30rem}
-  .ideas{grid-template-columns:1fr 1fr}
-  .lane #reach .inner,.lane .past,.lane #together .inner,.lane #ideas h2,.lane #ideas .lede,.lane .close .lede{padding-right:112px}
+  .ideas,.ideas.two{grid-template-columns:1fr}
+  .art{aspect-ratio:16/9}
+  .lane #reach .inner,.lane .past,.lane #together .inner,.lane #ideas h2,.lane #ideas .lede,.lane .close .lede,.lane .ideas,.lane .clips{padding-right:112px}
 }
 @media (max-width:767px){
   :root{--gut:20px}
-  .lane #reach .inner,.lane .past,.lane #together .inner,.lane #ideas h2,.lane #ideas .lede,.lane .close .lede{padding-right:88px}
+  .lane #reach .inner,.lane .past,.lane #together .inner,.lane #ideas h2,.lane #ideas .lede,.lane .close .lede,.lane .ideas{padding-right:88px}
   .bar{height:56px}.bar .me{font-size:11px}.bar .brand img{height:var(--logohp)}.bar .brand{font-size:15px}
   .slide{padding:76px var(--gut)}
   #hero h1{font-size:var(--h1p)}
@@ -155,17 +157,24 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
   #work{padding-top:0}
   .clips{display:flex;gap:10px;margin:26px calc(var(--gut) * -1) 0;padding:0 var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .clips::-webkit-scrollbar{display:none}
-  .clip{flex:0 0 66vw;scroll-snap-align:center}
+  .clip{flex:0 0 58vw;scroll-snap-align:center}
   .clip:nth-child(2){transform:none}
   #work .inner{padding-bottom:0}
-  .ideas{grid-template-columns:1fr;gap:14px;margin-top:34px}
+  .ideas,.ideas.two{grid-template-columns:1fr;gap:14px;margin-top:34px}
   .art{aspect-ratio:16/9}
   .num{font-size:110px}
   .idea p{padding:18px 20px 22px;font-size:16px}
   .close{grid-template-columns:1fr;gap:30px}
   .close>img{max-width:220px}
   #slot{width:var(--slotwp)}
-  #objhome{right:9%;top:43%;width:60vw;transform:none}
+  .lane .head{justify-content:space-between}
+  .lane .clips{margin-right:calc(98px - var(--gut));padding-right:0}
+  #objhome{right:6%;top:12%;width:46vw;transform:none}
+  #slot{width:80px}.head{column-gap:16px}
+}
+@media (min-width:768px) and (max-width:1023px){
+  #objhome{right:3%;top:52%;width:20vw;transform:none}
+  #slot{width:100px}.head{column-gap:20px}
 }
 @media (max-width:340px){.stat b{font-size:calc(var(--statp) * .8)}}
 @media (prefers-reduced-motion:reduce){
@@ -203,9 +212,8 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
 <section class="slide" id="reach">
   <div class="inner">
     <div class="stats">
-      <div class="stat r"><b><span data-count="180">180</span>K+</b><span>Instagram followers</span></div>
-      <div class="stat r d1"><b><span data-count="222">222</span>K+</b><span>Facebook followers</span></div>
-      <div class="stat r d2"><b><span data-count="478">478</span>M</b><span>views on Instagram and Facebook in the last six months</span></div>
+      <div class="stat r"><b><span data-count="400">400</span>K+</b><span>combined followers</span></div>
+      <div class="stat r d1"><b><span data-count="478">478</span>M</b><span>views in the last six&nbsp;months</span></div>
     </div>
   </div>
 </section>
@@ -213,11 +221,11 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
 <!-- 03 -->
 <section class="slide" id="work">
   <div class="inner">
-    <p class="past r">Past projects: <em>Anker, Bumble, C4 Energy, DJI, Insta360</em></p>
+    <p class="past r">Past projects: <em>Anker, Bumble, C4&nbsp;Energy, DJI, Insta360</em></p>
     <div class="clips">
       <div class="clip r"><video muted loop playsinline preload="metadata" poster="media/bumble.jpg" src="media/bumble.mp4"></video><span>Bumble</span></div>
       <div class="clip r d1"><video muted loop playsinline preload="metadata" poster="media/anker.jpg" src="media/anker.mp4"></video><span>Anker</span></div>
-      <div class="clip r d2"><video muted loop playsinline preload="metadata" poster="media/c4-heli.jpg" src="media/c4-heli.mp4"></video><span>C4 Energy</span></div>
+      <div class="clip r d2"><video muted loop playsinline preload="metadata" poster="media/c4-heli.jpg" src="media/c4-heli.mp4"></video><span>C4&nbsp;Energy</span></div>
     </div>
   </div>
 </section>
@@ -226,8 +234,8 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
 <section class="slide" id="together">
   <div class="inner">
     <h2 class="r">How I'd work with Cardo</h2>
-    <p class="lede r d1">Most of a jump is talking to the people around you, before the exit and under canopy, and that's the part nobody ever hears.</p>
-    <p class="lede r d2">I'd love to do this as a partnership. We plan it together, and I take it from idea to finished film: choreographed, cinematic camera work and an edit with real flow.</p>
+    <p class="lede r d1">The talking on the ride up and in freefall is the part of a jump nobody ever&nbsp;hears.</p>
+    <p class="lede r d2">I'd love to do this as a partnership. We plan it together, and I take it from idea to finished film: choreographed, cinematic camera work and an edit with real&nbsp;flow.</p>
     <p class="lede r d3">Happy to start working on something together.</p>
   </div>
 </section>
@@ -240,20 +248,16 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
 <!-- 06 -->
 <section class="slide" id="ideas">
   <div class="inner">
-    <h2 class="r">A few places we could start</h2>
+    <h2 class="r">A few places we could&nbsp;start</h2>
     <p class="lede r d1">These are starting points. We'd shape the final idea together.</p>
-    <div class="ideas">
+    <div class="ideas two">
       <div class="idea r">
         <div class="art a1" aria-hidden="true"><span class="num">1</span><img src="media/packtalk.webp" alt="" loading="lazy"><i class="lk"></i><img src="media/packtalk.webp" alt="" loading="lazy"></div>
-        <p>A two-way jump where my friend and I talk the whole way down over Cardo, and our real conversation is the audio.</p>
+        <p>A jump with a friend where we talk through the whole freefall over Cardo, and our real conversation is the&nbsp;audio.</p>
       </div>
       <div class="idea r d1">
-        <div class="art a2" aria-hidden="true"><span class="num">2</span><i class="rg a"></i><i class="rg b"></i><img src="media/packtalk.webp" alt="" loading="lazy"><img src="media/packtalk.webp" alt="" loading="lazy"></div>
-        <p>Two of us under canopy, talking each other through the flight and the landing.</p>
-      </div>
-      <div class="idea r d2">
-        <div class="art a3" aria-hidden="true"><span class="num">3</span><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="52" y1="28" x2="86" y2="26"/><line x1="52" y1="28" x2="48" y2="70"/><line x1="52" y1="28" x2="82" y2="72"/><line x1="86" y1="26" x2="48" y2="70"/><line x1="86" y1="26" x2="82" y2="72"/><line x1="48" y1="70" x2="82" y2="72"/></svg><img src="media/packtalk.webp" alt="" loading="lazy"><img src="media/packtalk.webp" alt="" loading="lazy"><img src="media/packtalk.webp" alt="" loading="lazy"><img src="media/packtalk.webp" alt="" loading="lazy"></div>
-        <p>The ride up with the crew on Cardo: the plan, the nerves and the jokes before the door opens, then the jump.</p>
+        <div class="art a2" aria-hidden="true"><span class="num">2</span><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="52" y1="28" x2="86" y2="26"/><line x1="52" y1="28" x2="48" y2="70"/><line x1="52" y1="28" x2="82" y2="72"/><line x1="86" y1="26" x2="48" y2="70"/><line x1="86" y1="26" x2="82" y2="72"/><line x1="48" y1="70" x2="82" y2="72"/></svg><img src="media/packtalk.webp" alt="" loading="lazy"><img src="media/packtalk.webp" alt="" loading="lazy"><img src="media/packtalk.webp" alt="" loading="lazy"><img src="media/packtalk.webp" alt="" loading="lazy"></div>
+        <p>Planning the jump over Cardo on the loud ride up, right until the door&nbsp;opens.</p>
       </div>
     </div>
   </div>
@@ -341,30 +345,36 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ignoreMobileResize:true});
   const rnd=gsap.utils.random,I=CFG.intro;
+  /* Intro first, scroll-out second. The scrubbed hero timeline is pinned from the start, but the tweens that touch the
+     headline and subline are only added once the intro has finished (or the moment the reader scrolls), all as fromTo with
+     explicit values. Before Dec 9 they were built up front, so a ScrollTrigger refresh during the intro (load, resize)
+     recorded the half-animated state as the start and the headline vanished a few seconds after load with no scroll. */
   const tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=90%',scrub:1,pin:true,anticipatePin:1}});
-  tl.to('#hero p, #hero .cue',{opacity:0,duration:.2},0);
-  if(I==='fall'){
-    gsap.from('#hero .ch',{y:()=>-innerHeight*.8,rotation:()=>rnd(-50,50),opacity:0,stagger:.035,duration:.9,ease:'power3.out',delay:.2});
-    tl.fromTo('#hero .ch',{y:0,x:0,rotation:0,opacity:1},{y:()=>-innerHeight*rnd(.7,1.2),x:()=>rnd(-120,120),rotation:()=>rnd(-120,120),opacity:0,stagger:{each:.02,from:'random'},ease:'power2.in',duration:.6,immediateRender:false},.05);
-  }else if(I==='bounce'){
-    gsap.from('#hero .ch',{y:()=>-innerHeight*.7,opacity:0,stagger:.04,duration:1.1,ease:'bounce.out',delay:.2});
-    tl.fromTo('#hero .ch',{y:0,opacity:1},{y:()=>innerHeight*rnd(.3,.6),opacity:0,stagger:{each:.025,from:'start'},ease:'power2.in',duration:.6,immediateRender:false},.05);
-  }else if(I==='type'){
-    gsap.from('#hero .ch',{opacity:0,x:-14,stagger:.045,duration:.25,ease:'none',delay:.25});
-    tl.fromTo('#hero .ch',{x:0,opacity:1},{x:(i)=>i*14,opacity:0,stagger:{each:.012,from:'end'},ease:'power1.in',duration:.6,immediateRender:false},.05);
-  }else if(I==='pop'){
-    gsap.from('#hero .wd',{scale:.2,opacity:0,y:40,stagger:.12,duration:.8,ease:'back.out(2.2)',delay:.2});
-    tl.fromTo('#hero .wd',{scale:1,opacity:1,y:0},{scale:.6,opacity:0,y:()=>-innerHeight*.3,stagger:.06,ease:'power2.in',duration:.6,immediateRender:false},.05);
-  }else if(I==='drive'){
-    gsap.from('#hero .wd',{x:()=>-innerWidth,skewX:-18,duration:.9,stagger:.12,ease:'power3.out',delay:.2});
-    tl.fromTo('#hero .wd',{x:0,skewX:0,opacity:1},{x:()=>innerWidth,skewX:-18,opacity:0,stagger:.06,ease:'power2.in',duration:.6,immediateRender:false},.05);
-  }else{
-    gsap.from('#hero .wd',{yPercent:110,duration:1.1,stagger:.14,ease:'power4.out',delay:.25});
-    tl.fromTo('#hero .wd',{yPercent:0},{yPercent:-110,stagger:.05,ease:'power2.in',duration:.6,immediateRender:false},.05);
-  }
-  gsap.from('#hero p',{opacity:0,y:20,duration:.9,delay:1.1});
   tl.fromTo('#hero video',{scale:1},{scale:1.12,ease:'none',duration:1,immediateRender:false},0)
-    .to('#hero .shade',{backgroundColor:'rgba(0,0,0,.55)',duration:.5},.5);
+    .fromTo('#hero .shade',{backgroundColor:'rgba(0,0,0,0)'},{backgroundColor:'rgba(0,0,0,.55)',duration:.5,immediateRender:false},.5);
+  const intro=gsap.timeline({onComplete:outro});
+  const IN={fall:['.ch',{y:()=>-innerHeight*.8,rotation:()=>rnd(-50,50),opacity:0},{y:0,rotation:0,opacity:1,stagger:.035,duration:.9,ease:'power3.out'}],
+    bounce:['.ch',{y:()=>-innerHeight*.7,opacity:0},{y:0,opacity:1,stagger:.04,duration:1.1,ease:'bounce.out'}],
+    type:['.ch',{opacity:0,x:-14},{opacity:1,x:0,stagger:.045,duration:.25,ease:'none'}],
+    pop:['.wd',{scale:.2,opacity:0,y:40},{scale:1,opacity:1,y:0,stagger:.12,duration:.8,ease:'back.out(2.2)'}],
+    drive:['.wd',{x:()=>-innerWidth,skewX:-18,opacity:1},{x:0,skewX:0,opacity:1,duration:.9,stagger:.12,ease:'power3.out'}],
+    rise:['.wd',{yPercent:110},{yPercent:0,duration:1.1,stagger:.14,ease:'power4.out'}]};
+  const OUT={fall:[{y:0,x:0,rotation:0,opacity:1},{y:()=>-innerHeight*rnd(.7,1.2),x:()=>rnd(-120,120),rotation:()=>rnd(-120,120),opacity:0,stagger:{each:.02,from:'random'},ease:'power2.in'}],
+    bounce:[{y:0,opacity:1},{y:()=>innerHeight*rnd(.3,.6),opacity:0,stagger:{each:.025,from:'start'},ease:'power2.in'}],
+    type:[{x:0,opacity:1},{x:(i)=>i*14,opacity:0,stagger:{each:.012,from:'end'},ease:'power1.in'}],
+    pop:[{scale:1,opacity:1,y:0},{scale:.6,opacity:0,y:()=>-innerHeight*.3,stagger:.06,ease:'power2.in'}],
+    drive:[{x:0,skewX:0,opacity:1},{x:()=>innerWidth,skewX:-18,opacity:0,stagger:.06,ease:'power2.in'}],
+    rise:[{yPercent:0},{yPercent:-110,stagger:.05,ease:'power2.in'}]};
+  const K=IN[I]?I:'rise',sel='#hero '+IN[K][0];
+  intro.fromTo(sel,IN[K][1],IN[K][2],I==='type'||I==='rise'?.25:.2)
+       .fromTo('#hero p',{opacity:0,y:20},{opacity:1,y:0,duration:.9},1.1);
+  let outDone=false;
+  function outro(){if(outDone)return;outDone=true;removeEventListener('scroll',early);
+    tl.fromTo('#hero p, #hero .cue',{opacity:1},{opacity:0,duration:.2,immediateRender:false},0)
+      .fromTo(sel,OUT[K][0],Object.assign({duration:.6,immediateRender:false},OUT[K][1]),.05);
+    const p=tl.progress();tl.progress(0,true).progress(p,true)}
+  function early(){if(scrollY>2&&intro.progress()<1)intro.progress(1)}
+  addEventListener('scroll',early,{passive:true});
 
   const mm=gsap.matchMedia();
   mm.add('(min-width:768px)',()=>{
@@ -387,6 +397,11 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
   const road=$('.road'),wheels=[...obj.querySelectorAll('.wh')],mer=[...obj.querySelectorAll('.mer')],lab=obj.querySelector('.lab'),pin=obj.querySelector('.pin');
   const t0=performance.now();let cx=0,cy=0,cs=1,first=true,landed=false,lastY=scrollY,vel=0,pT='',pS='',pO=-1,pK=-1,stage=-1;
   function center(el){const r=el.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,s:r.width/C.bw}}
+  const EXT=C.mode==='tumble'?Math.max(C.bw,C.bh):C.bw*1.1,lanes=document.body.classList.contains('lane')&&C.mode!=='drive',inr=$('#ideas .inner');let laneL=0;
+  function setLane(){if(!lanes)return;const vw=innerWidth;document.body.style.setProperty('--lane','0px');
+    if(vw<1024)return;const ext=C.desk*EXT,right=inr.getBoundingClientRect().right,need=Math.max(0,Math.ceil(ext+28-(vw-right)));
+    document.body.style.setProperty('--lane',need+'px');laneL=right-need}
+  setLane();addEventListener('resize',setLane);addEventListener('load',setLane);
   (function go(now){
     requestAnimationFrame(go);
     if(document.hidden)return;
@@ -398,14 +413,17 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
       tx=atSlot?s.x:h.x;ty=atSlot?s.y:h.y;ts=atSlot?s.s:h.s;op=(atSlot||(h.y>-300&&h.y<vh+300))?1:0;
       slot.classList.toggle('on',atSlot);
     }else{
-      k=ease(clamp((vh*1.05-s.y)/(vh*.55)));
+      /* land at mid-screen, or as high as the slot can scroll if that's lower (tablets) */
+      const land=clamp(s.y+(doc-y)+2,vh*.5,vh*.8);
+      k=ease(clamp((vh*1.05-s.y)/(vh*1.05-land)));
       const intro=clamp((now-t0-900)/900),e=1-Math.pow(1-intro,3);
       const leave=ease(clamp(y/(vh*.7)));if(road)road.style.opacity=leave;
       const tier=vw<768?'phone':vw<1024?'tab':'desk',small=C[tier];
       let wx,wy;
       if(C.mode==='drive'){wx=vw*(.12+.76*p);wy=vh-C.bh*small/2-14}
       else{const ext=small*(C.mode==='tumble'?Math.max(C.bw,C.bh):C.bw*1.1);
-        wx=tier==='desk'?vw*(.86+.07*Math.sin(p*Math.PI*6.2+.9)):vw-ext/2-8;
+        const hi=vw-ext/2-(tier==='desk'?8:4),lo=lanes?Math.min(hi,laneL+12+ext/2):vw*.79;
+        wx=tier==='desk'?lo+(hi-lo)*(.5+.5*Math.sin(p*Math.PI*6.2+.9)):hi;
         wy=vh*(.5+.17*Math.sin(p*Math.PI*4.6+1.2))}
       tx=h.x+(wx-h.x)*leave;ty=h.y+(wy-h.y)*leave;ts=h.s+(small-h.s)*leave;
       if(C.mode==='drive')tx-=(1-e)*vw;else if(C.mode==='globe')ts*=.2+.8*e;else ty-=(1-e)*vh*.9;
