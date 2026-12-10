@@ -219,9 +219,9 @@ footer .wm{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(3rem,1
       <div class="eyebrow r">Past projects</div>
       <div class="clips">
         <div class="clip r"><div class="v" style="background-image:url(m/c4-heli.jpg)"><video muted loop playsinline preload="none" poster="m/c4-heli.jpg" data-src="m/c4-heli.mp4"></video><button class="play" aria-label="Play C4 Energy clip"><span><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 1l14 8-14 8z" fill="#fff"/></svg></span></button></div><div class="name">C4 Energy</div></div>
-        <div class="clip r d1"><div class="v" style="background-image:url(m/dji-exits.jpg)"><video muted loop playsinline preload="none" poster="m/dji-exits.jpg" data-src="m/dji-exits.mp4" data-start="7.2"></video><button class="play" aria-label="Play DJI clip"><span><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 1l14 8-14 8z" fill="#fff"/></svg></span></button></div><div class="name">DJI</div></div>
-        <div class="clip r d2"><div class="v" style="background-image:url(m/anker.jpg)"><video muted loop playsinline preload="none" poster="m/anker.jpg" data-src="m/anker.mp4" data-start="8.5"></video><button class="play" aria-label="Play Anker clip"><span><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 1l14 8-14 8z" fill="#fff"/></svg></span></button></div><div class="name">Anker</div></div>
-        <div class="clip r d3"><div class="v" style="background-image:url(m/bumble.jpg)"><video muted loop playsinline preload="none" poster="m/bumble.jpg" data-src="m/bumble.mp4" data-start="3.8"></video><button class="play" aria-label="Play Bumble clip"><span><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 1l14 8-14 8z" fill="#fff"/></svg></span></button></div><div class="name">Bumble</div></div>
+        <div class="clip r d1"><div class="v" style="background-image:url(m/dji-exits.jpg)"><video muted loop playsinline preload="none" poster="m/dji-exits.jpg" data-src="m/dji-exits.mp4"></video><button class="play" aria-label="Play DJI clip"><span><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 1l14 8-14 8z" fill="#fff"/></svg></span></button></div><div class="name">DJI</div></div>
+        <div class="clip r d2"><div class="v" style="background-image:url(m/anker.jpg)"><video muted loop playsinline preload="none" poster="m/anker.jpg" data-src="m/anker.mp4"></video><button class="play" aria-label="Play Anker clip"><span><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 1l14 8-14 8z" fill="#fff"/></svg></span></button></div><div class="name">Anker</div></div>
+        <div class="clip r d3"><div class="v" style="background-image:url(m/bumble.jpg)"><video muted loop playsinline preload="none" poster="m/bumble.jpg" data-src="m/bumble.mp4"></video><button class="play" aria-label="Play Bumble clip"><span><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 1l14 8-14 8z" fill="#fff"/></svg></span></button></div><div class="name">Bumble</div></div>
       </div>
     </div>
   </section>
@@ -298,7 +298,7 @@ footer .wm{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(3rem,1
   }
 
   /* past-project clips: load + play only when on screen, tap to pause/play */
-  function load(v){ if(!v.src && v.dataset.src){ v.src = PHONE ? v.dataset.src.replace('.mp4', '-m.mp4') : v.dataset.src; if(v.dataset.start){ v.addEventListener('loadedmetadata', function(){ v.currentTime = +v.dataset.start; }, {once:true}); } } }
+  function load(v){ if(!v.src && v.dataset.src){ v.src = PHONE ? v.dataset.src.replace('.mp4', '-m.mp4') : v.dataset.src; } }
   var vio = new IntersectionObserver(function(es){ es.forEach(function(e){ var v = e.target, c = v.closest('.clip');
     if(e.isIntersecting){ if(c && c.dataset.paused) return; load(v); v.play().then(function(){ if(c) c.classList.add('on'); }).catch(function(){}); }
     else { v.pause(); } }); }, {threshold:.35});
