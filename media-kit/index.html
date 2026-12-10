@@ -266,7 +266,7 @@ footer .wm{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(3rem,1
   /* hero source: phone gets the vertical cut, never a cropped wide one */
   var hv = document.getElementById('herov');
   hv.poster = PHONE ? 'm/hero-3-t.jpg' : 'm/hero-3-w.jpg';
-  hv.src = PHONE ? 'm/hero-3-t.mp4' : 'm/hero-3-w.mp4';
+  hv.src = PHONE ? 'm/hero-3-t-m.mp4' : 'm/hero-3-w.mp4';
   var kick = function(){ hv.play().catch(function(){}); };
   kick(); addEventListener('touchstart', kick, {once:true, passive:true}); addEventListener('scroll', kick, {once:true, passive:true});
 
