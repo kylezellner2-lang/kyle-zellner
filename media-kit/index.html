@@ -268,7 +268,7 @@ footer .wm{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(3rem,1
   /* hero source: phone gets the vertical cut, never a cropped wide one */
   var hv = document.getElementById('herov');
   hv.poster = PHONE ? 'm/hero-3-t.jpg' : 'm/hero-3-w.jpg';
-  hv.src = PHONE ? 'm/hero-3-t-m.mp4' : 'm/hero-3-w.mp4';
+  hv.src = PHONE ? 'm/hero-3-t.mp4' : 'm/hero-3-w.mp4';
   var kick = function(){ hv.play().catch(function(){}); };
   kick(); addEventListener('touchstart', kick, {once:true, passive:true}); addEventListener('scroll', kick, {once:true, passive:true});
 
@@ -300,7 +300,7 @@ footer .wm{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(3rem,1
   /* past-project clips: load + play only when on screen, tap to pause/play */
   function load(v){ if(!v.src && v.dataset.src){ v.src = PHONE ? v.dataset.src.replace('.mp4', '-m.mp4') : v.dataset.src; } }
   var vio = new IntersectionObserver(function(es){ es.forEach(function(e){ var v = e.target, c = v.closest('.clip');
-    if(e.isIntersecting){ if(c && c.dataset.paused) return; load(v); v.play().then(function(){ if(c) c.classList.add('on'); }).catch(function(){}); }
+    if(e.isIntersecting){ if(c && (c.dataset.paused || PHONE)) return; load(v); v.play().then(function(){ if(c) c.classList.add('on'); }).catch(function(){}); }
     else { v.pause(); } }); }, {threshold:.35});
   document.querySelectorAll('.clip video, video.lazyplay').forEach(function(v){ vio.observe(v); });
   document.querySelectorAll('.clip .v').forEach(function(box){
