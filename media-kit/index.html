@@ -98,8 +98,8 @@ h2 em{font-style:normal;background:linear-gradient(90deg,var(--paper) 20%,var(--
 .clip{position:relative}
 .clip .v{position:relative;aspect-ratio:9/16;border-radius:4px;overflow:hidden;background:#151515 center/cover;cursor:pointer}
 .clip video{width:100%;height:100%;object-fit:cover}
-.clip .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.12);transition:opacity .3s;border:0;color:#fff;cursor:pointer}
-.clip .play span{width:56px;height:56px;border-radius:50%;background:rgba(10,10,10,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}
+.clip .play{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;padding:10px;background:linear-gradient(0deg,rgba(0,0,0,.28),rgba(0,0,0,0) 30%);transition:opacity .3s;border:0;color:#fff;cursor:pointer}
+.clip .play span{width:40px;height:40px;border-radius:50%;background:rgba(10,10,10,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}
 .clip.on .play{opacity:0}
 .clip .name{margin-top:14px;font-family:Archivo,sans-serif;font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
 
@@ -153,7 +153,7 @@ footer .wm{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(3rem,1
   .stat.wide{grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
   .num{font-size:clamp(32px,10vw,44px)}
   .clips{gap:10px;margin-top:36px}
-  .clip .play span{width:46px;height:46px}
+  .clip .play span{width:36px;height:36px}
   .lede{margin-top:20px}
   .mail{width:100%;justify-content:center;padding:0 16px}
 }
@@ -177,7 +177,7 @@ footer .wm{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(3rem,1
 <!-- 01 HERO -->
 <section id="hero">
   <div class="vid" id="iris">
-    <video id="herov" autoplay muted loop playsinline preload="auto" poster="m/hero-3-w.jpg"></video>
+    <video id="herov" autoplay muted loop playsinline preload="auto"></video>
   </div>
   <div class="shade"></div>
   <div class="copy">
@@ -218,10 +218,10 @@ footer .wm{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(3rem,1
     <div class="wrap">
       <div class="eyebrow r">Past projects</div>
       <div class="clips">
-        <div class="clip r"><div class="v" style="background-image:url(m/c4-heli.jpg)"><video muted loop playsinline preload="none" poster="m/c4-heli.jpg" data-src="m/c4-heli.mp4"></video><button class="play" aria-label="Play C4 Energy clip"><span><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 1l14 8-14 8z" fill="#fff"/></svg></span></button></div><div class="name">C4 Energy</div></div>
-        <div class="clip r d1"><div class="v" style="background-image:url(m/dji-exits.jpg)"><video muted loop playsinline preload="none" poster="m/dji-exits.jpg" data-src="m/dji-exits.mp4"></video><button class="play" aria-label="Play DJI clip"><span><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 1l14 8-14 8z" fill="#fff"/></svg></span></button></div><div class="name">DJI</div></div>
-        <div class="clip r d2"><div class="v" style="background-image:url(m/anker.jpg)"><video muted loop playsinline preload="none" poster="m/anker.jpg" data-src="m/anker.mp4"></video><button class="play" aria-label="Play Anker clip"><span><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 1l14 8-14 8z" fill="#fff"/></svg></span></button></div><div class="name">Anker</div></div>
-        <div class="clip r d3"><div class="v" style="background-image:url(m/bumble.jpg)"><video muted loop playsinline preload="none" poster="m/bumble.jpg" data-src="m/bumble.mp4"></video><button class="play" aria-label="Play Bumble clip"><span><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 1l14 8-14 8z" fill="#fff"/></svg></span></button></div><div class="name">Bumble</div></div>
+        <div class="clip r"><div class="v" style="background-image:url(m/c4-heli.jpg)"><video muted loop playsinline preload="none" poster="m/c4-heli.jpg" data-src="m/c4-heli.mp4"></video><button class="play" aria-label="Play C4 Energy clip"><span><svg width="12" height="14" viewBox="0 0 16 18"><path d="M1 1l14 8-14 8z" fill="#fff"/></svg></span></button></div><div class="name">C4 Energy</div></div>
+        <div class="clip r d1"><div class="v" style="background-image:url(m/dji-exits.jpg)"><video muted loop playsinline preload="none" poster="m/dji-exits.jpg" data-src="m/dji-exits.mp4"></video><button class="play" aria-label="Play DJI clip"><span><svg width="12" height="14" viewBox="0 0 16 18"><path d="M1 1l14 8-14 8z" fill="#fff"/></svg></span></button></div><div class="name">DJI</div></div>
+        <div class="clip r d2"><div class="v" style="background-image:url(m/anker.jpg)"><video muted loop playsinline preload="none" poster="m/anker.jpg" data-src="m/anker.mp4"></video><button class="play" aria-label="Play Anker clip"><span><svg width="12" height="14" viewBox="0 0 16 18"><path d="M1 1l14 8-14 8z" fill="#fff"/></svg></span></button></div><div class="name">Anker</div></div>
+        <div class="clip r d3"><div class="v" style="background-image:url(m/bumble.jpg)"><video muted loop playsinline preload="none" poster="m/bumble.jpg" data-src="m/bumble.mp4"></video><button class="play" aria-label="Play Bumble clip"><span><svg width="12" height="14" viewBox="0 0 16 18"><path d="M1 1l14 8-14 8z" fill="#fff"/></svg></span></button></div><div class="name">Bumble</div></div>
       </div>
     </div>
   </section>
