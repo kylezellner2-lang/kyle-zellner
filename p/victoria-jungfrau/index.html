@@ -244,14 +244,10 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ignoreMobileResize:true});
   const rnd=gsap.utils.random;
-    gsap.fromTo('#hero .ch',{y:()=>-innerHeight*.8,rotation:()=>rnd(-40,40),opacity:0},{y:0,rotation:0,opacity:1,stagger:.032,duration:.9,ease:'power3.out',delay:.2});
-  const settle=()=>{if(scrollY<4)gsap.set('#hero .ch',{x:0,y:0,rotation:0,opacity:1})};
-  gsap.delayedCall(2.6,settle);addEventListener('load',()=>gsap.delayedCall(2.6,settle));
+    gsap.fromTo('#hero .ch',{y:()=>-innerHeight*.8,rotation:()=>rnd(-40,40),opacity:0},{y:0,rotation:0,opacity:1,stagger:.032,duration:.9,ease:'power3.out',delay:.2,overwrite:'auto'});
+  const settle=()=>gsap.set('#hero .ch',{x:0,y:0,rotation:0,opacity:1});
+  gsap.delayedCall(2.8,settle);addEventListener('load',()=>gsap.delayedCall(2.8,settle));
   gsap.from('#hero p',{opacity:0,y:20,duration:.9,delay:1.1});
-  gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=90%',scrub:1,pin:true,anticipatePin:1}})
-    .to('#hero p, #hero .cue',{opacity:0,duration:.2},0)
-    .fromTo('#hero .ch',{y:0,x:0,rotation:0,opacity:1},{y:()=>-innerHeight*rnd(.7,1.2),x:()=>rnd(-120,120),rotation:()=>rnd(-120,120),opacity:0,stagger:{each:.02,from:'random'},ease:'power2.in',duration:.6,immediateRender:false},.05)
-    .to('#hero .shade',{opacity:.55,duration:.4},.6);
 }else{
   document.querySelectorAll('#hero .ch').forEach(e=>e.style.opacity=1);
 }
