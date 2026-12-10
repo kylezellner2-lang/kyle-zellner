@@ -240,6 +240,7 @@ fitTitle();
 <script src="media/gsap.min.js"></script>
 <script src="media/ScrollTrigger.min.js"></script>
 <script>
+if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0);
 if(window.gsap&&window.ScrollTrigger&&!reduced){
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ignoreMobileResize:true});
