@@ -234,7 +234,7 @@ footer .wm{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(3rem,1
         <div class="eyebrow r">What I offer</div>
         <p class="lede r d1" style="margin-top:18px;color:var(--paper)">Every project is different. We work together on a video that shows off your product or tells your&nbsp;story.</p>
         <div class="offer">
-          <div class="grp r"><h3>On my page</h3><ul><li>Promotional videos on my page</li><li>Collaboration posts</li><li>Stories</li></ul></div>
+          <div class="grp r"><h3>On my page</h3><ul><li>Promotional videos on my page</li><li>Trial reel promotion</li><li>Collaboration posts</li><li>Stories</li></ul></div>
           <div class="grp r d1"><h3>UGC</h3><ul><li>Fully edited reels for your pages</li><li>Product reviews</li><li>High-quality photos</li><li>Product ads for your page</li></ul></div>
           <div class="grp r d2"><h3>Full production</h3><ul><li>High-production stunts</li><li>Full story-driven films with a pro&nbsp;crew</li></ul></div>
         </div>
@@ -305,13 +305,13 @@ footer .wm{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(3rem,1
   }
 
   /* past-project clips: load + play only when on screen, tap to pause/play */
-  function load(v){ if(!v.src && v.dataset.src){ v.src = PHONE ? v.dataset.src.replace('.mp4', '-m.mp4') : v.dataset.src; } }
+  function load(v){ if(!v.src && v.dataset.src){ v.src = v.dataset.src; } }
   var vio = new IntersectionObserver(function(es){ es.forEach(function(e){ var v = e.target, c = v.closest('.clip');
-    if(e.isIntersecting){ if(c && (c.dataset.paused || PHONE)) return; load(v); v.play().then(function(){ if(c) c.classList.add('on'); }).catch(function(){}); }
+    if(e.isIntersecting){ if(c && (c.dataset.paused || c.classList.contains('clip'))) return; load(v); v.play().then(function(){ if(c) c.classList.add('on'); }).catch(function(){}); }
     else { v.pause(); } }); }, {threshold:.35});
   document.querySelectorAll('.clip video, video.lazyplay').forEach(function(v){ vio.observe(v); });
   /* phones: a paused clip that is not fully downloaded stops downloading, so the next tap gets the bandwidth */
-  if(PHONE){ document.querySelectorAll('.clip video').forEach(function(v){ v.addEventListener('pause', function(){
+  if(true){ document.querySelectorAll('.clip video').forEach(function(v){ v.addEventListener('pause', function(){
     var full = v.buffered.length && v.duration && v.buffered.end(v.buffered.length - 1) >= v.duration - .2;
     if(!full && v.getAttribute('src')){ v.removeAttribute('src'); v.load(); var c = v.closest('.clip'); if(c){ c.classList.remove('on'); delete c.dataset.paused; } }
   }); }); }
