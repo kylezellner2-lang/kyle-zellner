@@ -271,6 +271,13 @@ footer .wm{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(3rem,1
   hv.src = PHONE ? 'm/hero-3-t.mp4' : 'm/hero-3-w.mp4';
   var kick = function(){ hv.play().catch(function(){}); };
   kick(); addEventListener('touchstart', kick, {once:true, passive:true}); addEventListener('scroll', kick, {once:true, passive:true});
+  /* once the hero is off screen, stop its download so tapped clips get the bandwidth */
+  var heroSrc = hv.src;
+  new IntersectionObserver(function(es){ es.forEach(function(e){
+    var full = hv.buffered.length && hv.duration && hv.buffered.end(hv.buffered.length - 1) >= hv.duration - .2;
+    if(!e.isIntersecting){ hv.pause(); if(!full && hv.getAttribute('src')){ hv.removeAttribute('src'); hv.load(); } }
+    else { if(!hv.getAttribute('src')){ hv.src = heroSrc; } kick(); }
+  }); }).observe(document.getElementById('hero'));
 
   /* split title into letters */
   var chars = [];
