@@ -296,7 +296,7 @@ footer .wm{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(3rem,1
   }
 
   /* past-project clips: load + play only when on screen, tap to pause/play */
-  function load(v){ if(!v.src && v.dataset.src){ v.src = v.dataset.src; } }
+  function load(v){ if(!v.src && v.dataset.src){ v.src = PHONE ? v.dataset.src.replace('.mp4', '-m.mp4') : v.dataset.src; } }
   var vio = new IntersectionObserver(function(es){ es.forEach(function(e){ var v = e.target, c = v.closest('.clip');
     if(e.isIntersecting){ if(c && c.dataset.paused) return; load(v); v.play().then(function(){ if(c) c.classList.add('on'); }).catch(function(){}); }
     else { v.pause(); } }); }, {threshold:.35});
