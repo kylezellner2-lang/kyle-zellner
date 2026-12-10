@@ -41,14 +41,18 @@ body{color:var(--paper);font-family:"Inter Tight",sans-serif;font-weight:300;-we
 .watch a{color:var(--paper);white-space:nowrap}
 
 /* page 2 */
-.fd{width:816px;height:544px;display:block}
-.offer{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:16px}
+.top2{display:grid;grid-template-columns:380px 1fr;gap:34px;align-items:center}
+.top2 img{width:380px;height:auto;border-radius:3px;display:block}
+.top2 .lead{font-size:19px}
+.offer{margin-top:44px!important}
+.offer{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .lead{font-size:16px;line-height:1.45;margin-top:10px;max-width:58ch}
 .g{border-top:1px solid var(--line);padding-top:12px}
 .g h3{font-family:Archivo,sans-serif;font-weight:800;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--sun);margin-bottom:6px}
 .g li{list-style:none;font-size:13.5px;line-height:1.5}
-.contact{position:absolute;left:0;right:0;bottom:0;height:226px;background:var(--paper);color:var(--ink);padding:30px 48px;overflow:hidden}
-.contact h2{font-weight:200;font-size:34px;letter-spacing:-.03em;line-height:1.05;margin-top:10px;max-width:24ch}
+.pg2{display:flex;flex-direction:column}
+.contact{position:relative;flex:1;margin-top:64px;background:var(--paper);color:var(--ink);padding:56px 48px;overflow:hidden}
+.contact h2{font-weight:200;font-size:44px;letter-spacing:-.03em;line-height:1.05;margin-top:10px;max-width:24ch}
 .contact .row{display:flex;gap:10px;margin-top:20px;align-items:center;flex-wrap:wrap}
 .mail{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:14px;font-weight:500;text-decoration:none}
 .mail i{width:7px;height:7px;border-radius:50%;background:var(--sun)}
@@ -96,11 +100,15 @@ body{color:var(--paper);font-family:"Inter Tight",sans-serif;font-weight:300;-we
   </div>
 </section>
 
-<section class="pg">
-  <img class="fd" src="m/freedive-w.jpg" alt="">
-  <div class="in" style="margin-top:26px">
-    <div class="eb">What I offer</div>
-    <p class="lead">Every project is different. We work together on a video that shows off your product or tells your story.</p>
+<section class="pg pg2">
+  <div class="in" style="padding-top:64px">
+    <div class="top2">
+      <img src="m/freedive-w.jpg" alt="">
+      <div>
+        <div class="eb">What I offer</div>
+        <p class="lead">Every project is different. We work together on a video that shows off your product or tells your story.</p>
+      </div>
+    </div>
     <div class="offer">
       <div class="g"><h3>On my page</h3><ul><li>Promotional videos on my page</li><li>Collaboration posts</li><li>Stories</li></ul></div>
       <div class="g"><h3>UGC</h3><ul><li>Fully edited reels for your pages</li><li>Product reviews</li><li>High-quality photos</li><li>Product ads for your page</li></ul></div>
