@@ -310,6 +310,11 @@ footer .wm{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(3rem,1
     if(e.isIntersecting){ if(c && (c.dataset.paused || PHONE)) return; load(v); v.play().then(function(){ if(c) c.classList.add('on'); }).catch(function(){}); }
     else { v.pause(); } }); }, {threshold:.35});
   document.querySelectorAll('.clip video, video.lazyplay').forEach(function(v){ vio.observe(v); });
+  /* phones: a paused clip that is not fully downloaded stops downloading, so the next tap gets the bandwidth */
+  if(PHONE){ document.querySelectorAll('.clip video').forEach(function(v){ v.addEventListener('pause', function(){
+    var full = v.buffered.length && v.duration && v.buffered.end(v.buffered.length - 1) >= v.duration - .2;
+    if(!full && v.getAttribute('src')){ v.removeAttribute('src'); v.load(); var c = v.closest('.clip'); if(c){ c.classList.remove('on'); delete c.dataset.paused; } }
+  }); }); }
   document.querySelectorAll('.clip .v').forEach(function(box){
     box.addEventListener('click', function(){ var v = box.querySelector('video'), c = box.parentNode; load(v);
       if(v.paused){ delete c.dataset.paused; v.play(); c.classList.add('on'); } else { v.pause(); c.dataset.paused = 1; c.classList.remove('on'); } });
