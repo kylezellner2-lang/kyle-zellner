@@ -6,6 +6,8 @@
 <meta name="robots" content="noindex">
 <title>Kyle Zellner · Media Kit</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0c'/%3E%3Cpath d='M14 34c4-12 32-12 36 0' fill='none' stroke='%23ff7a3d' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M18 34l14 16 14-16' fill='none' stroke='%23f4efe7' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="m/hero-3-t.jpg" media="(max-width:640px)">
+<link rel="preload" as="image" href="m/hero-3-w.jpg" media="(min-width:641px)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Inter+Tight:wght@200;300;400;500&display=swap" rel="stylesheet">
@@ -83,7 +85,7 @@ h2 em{font-style:normal;background:linear-gradient(90deg,var(--paper) 20%,var(--
 /* intro */
 #intro h2{font-size:clamp(34px,3.7vw,58px);line-height:1.04}
 #intro .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,96px);align-items:center}
-#intro figure{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:2/3;background:#1a1a1a url(m/gavea.jpg) center/cover}
+#intro figure{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:2/3;background:#1a1a1a}
 #intro figure img{width:100%;height:100%;object-fit:cover}
 
 /* reach (inside about) */
@@ -98,6 +100,9 @@ h2 em{font-style:normal;background:linear-gradient(90deg,var(--paper) 20%,var(--
 .clip{position:relative}
 .clip .v{position:relative;aspect-ratio:9/16;border-radius:4px;overflow:hidden;background:#151515 center/cover;cursor:pointer}
 .clip video{width:100%;height:100%;object-fit:cover}
+.clip .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:opacity .25s}
+.clip.on .cover{opacity:0}
+.clip .play{z-index:2}
 .clip .play{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;padding:10px;background:linear-gradient(0deg,rgba(0,0,0,.28),rgba(0,0,0,0) 30%);transition:opacity .3s;border:0;color:#fff;cursor:pointer}
 .clip .play span{width:40px;height:40px;border-radius:50%;background:rgba(10,10,10,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}
 .clip.on .play{opacity:0}
@@ -178,6 +183,7 @@ footer .wm{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(3rem,1
 <section id="hero">
   <div class="vid" id="iris">
     <video id="herov" autoplay muted loop playsinline preload="auto"></video>
+    <script>(function(){var p=matchMedia('(max-width:640px)').matches,v=document.getElementById('herov');v.poster=p?'m/hero-3-t.jpg':'m/hero-3-w.jpg';v.src=p?'m/hero-3-t.mp4':'m/hero-3-w.mp4';})();</script>
   </div>
   <div class="shade"></div>
   <div class="copy">
@@ -209,7 +215,7 @@ footer .wm{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(3rem,1
           <div class="stat wide r d2"><div class="num txt">Majority following&nbsp;US</div></div>
         </div>
       </div>
-      <figure class="r d2"><img src="m/gavea.jpg" alt="Kyle Zellner on a trail below a granite peak in Rio de Janeiro" loading="lazy" width="1200" height="1800"></figure>
+      <figure class="r d2"><img src="m/gavea.jpg" alt="Kyle Zellner smiling on a trail below a granite peak in Rio de Janeiro" loading="lazy" width="1000" height="1500"></figure>
     </div>
   </section>
 
@@ -218,10 +224,10 @@ footer .wm{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(3rem,1
     <div class="wrap">
       <div class="eyebrow r">Past projects</div>
       <div class="clips">
-        <div class="clip r"><div class="v" style="background-image:url(m/c4-heli.jpg)"><video muted loop playsinline preload="none" poster="m/c4-heli.jpg" data-src="m/c4-heli.mp4"></video><button class="play" aria-label="Play C4 Energy clip"><span><svg width="12" height="14" viewBox="0 0 16 18"><path d="M1 1l14 8-14 8z" fill="#fff"/></svg></span></button></div><div class="name">C4 Energy</div></div>
-        <div class="clip r d1"><div class="v" style="background-image:url(m/dji-exits.jpg)"><video muted loop playsinline preload="none" poster="m/dji-exits.jpg" data-src="m/dji-exits.mp4"></video><button class="play" aria-label="Play DJI clip"><span><svg width="12" height="14" viewBox="0 0 16 18"><path d="M1 1l14 8-14 8z" fill="#fff"/></svg></span></button></div><div class="name">DJI</div></div>
-        <div class="clip r d2"><div class="v" style="background-image:url(m/anker.jpg)"><video muted loop playsinline preload="none" poster="m/anker.jpg" data-src="m/anker.mp4"></video><button class="play" aria-label="Play Anker clip"><span><svg width="12" height="14" viewBox="0 0 16 18"><path d="M1 1l14 8-14 8z" fill="#fff"/></svg></span></button></div><div class="name">Anker</div></div>
-        <div class="clip r d3"><div class="v" style="background-image:url(m/bumble.jpg)"><video muted loop playsinline preload="none" poster="m/bumble.jpg" data-src="m/bumble.mp4"></video><button class="play" aria-label="Play Bumble clip"><span><svg width="12" height="14" viewBox="0 0 16 18"><path d="M1 1l14 8-14 8z" fill="#fff"/></svg></span></button></div><div class="name">Bumble</div></div>
+        <div class="clip r"><div class="v"><img class="cover" src="m/c4-heli.jpg" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="m/c4-heli.mp4"></video><button class="play" aria-label="Play C4 Energy clip"><span><svg width="12" height="14" viewBox="0 0 16 18"><path d="M1 1l14 8-14 8z" fill="#fff"/></svg></span></button></div><div class="name">C4 Energy</div></div>
+        <div class="clip r d1"><div class="v"><img class="cover" src="m/dji.jpg" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="m/dji.mp4"></video><button class="play" aria-label="Play DJI clip"><span><svg width="12" height="14" viewBox="0 0 16 18"><path d="M1 1l14 8-14 8z" fill="#fff"/></svg></span></button></div><div class="name">DJI</div></div>
+        <div class="clip r d2"><div class="v"><img class="cover" src="m/anker.jpg" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="m/anker.mp4"></video><button class="play" aria-label="Play Anker clip"><span><svg width="12" height="14" viewBox="0 0 16 18"><path d="M1 1l14 8-14 8z" fill="#fff"/></svg></span></button></div><div class="name">Anker</div></div>
+        <div class="clip r d3"><div class="v"><img class="cover" src="m/bumble.jpg" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="m/bumble.mp4"></video><button class="play" aria-label="Play Bumble clip"><span><svg width="12" height="14" viewBox="0 0 16 18"><path d="M1 1l14 8-14 8z" fill="#fff"/></svg></span></button></div><div class="name">Bumble</div></div>
       </div>
     </div>
   </section>
@@ -267,8 +273,6 @@ footer .wm{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(3rem,1
 
   /* hero source: phone gets the vertical cut, never a cropped wide one */
   var hv = document.getElementById('herov');
-  hv.poster = PHONE ? 'm/hero-3-t.jpg' : 'm/hero-3-w.jpg';
-  hv.src = PHONE ? 'm/hero-3-t.mp4' : 'm/hero-3-w.mp4';
   var kick = function(){ hv.play().catch(function(){}); };
   kick(); addEventListener('touchstart', kick, {once:true, passive:true}); addEventListener('scroll', kick, {once:true, passive:true});
   /* once the hero is off screen, stop its download so tapped clips get the bandwidth */
