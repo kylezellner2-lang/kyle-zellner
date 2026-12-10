@@ -69,13 +69,19 @@ h1,h2,.lede,#hero p{text-wrap:balance}
 
 #offer{background:var(--ink);color:var(--bg)}
 #offer h2{color:var(--bg)}
-.gets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:64px;border-top:1px solid rgba(255,255,255,.16)}
+.gets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.16)}
 .get{padding:40px 36px 8px 0}
 .get+.get{padding-left:36px;border-left:1px solid rgba(255,255,255,.16)}
 .get .big{display:block;font-size:clamp(64px,7.4vw,116px);line-height:.95;color:var(--accent2);white-space:nowrap}
 .get p{margin-top:18px;font-size:18px;max-width:17rem;color:rgba(255,255,255,.88)}
-#offer .lede{margin-top:56px}
-#offer .lede{color:#fff;margin-top:40px}
+#offer .lede{color:#fff;margin-top:48px}
+.offer{margin-top:64px}
+.offer.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:88px;align-items:center}
+.offer .fp img{width:100%;height:auto;border-radius:4px;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.offer.feat .gets{grid-template-columns:1fr}
+.offer.feat .get,.offer.feat .get+.get{display:grid;grid-template-columns:clamp(150px,17vw,250px) minmax(0,1fr);gap:24px;align-items:baseline;padding:28px 0;border-left:0;border-bottom:1px solid rgba(255,255,255,.16)}
+.offer.feat .get p{margin-top:0}
+.offer.feat .get .big{font-size:clamp(56px,5.8vw,92px)}
 
 .film{position:relative;margin-top:56px;aspect-ratio:1920/956;border-radius:4px;overflow:hidden;background:var(--bg2)}
 .film video{width:100%;height:100%;object-fit:cover}
@@ -102,6 +108,7 @@ footer img{height:46px;width:auto}
   .person{gap:0 16px}.person .k{min-width:64px}
   .close{gap:48px}
   .get{padding:32px 20px 8px 0}.get+.get{padding-left:20px}
+  .offer.feat{gap:48px}
 }
 @media (max-width:767px){
   :root{--gut:20px}
@@ -121,7 +128,10 @@ footer img{height:46px;width:auto}
   #offer .lede{margin-top:30px}
   .film{margin-top:36px}
   .photos{grid-template-columns:1fr!important;gap:10px;margin-top:10px}
-  .gets{margin-top:36px}
+  .offer{margin-top:36px}
+  .offer.feat{grid-template-columns:1fr;gap:28px}
+  .offer.feat .get,.offer.feat .get+.get{grid-template-columns:132px minmax(0,1fr);gap:14px;padding:20px 0}
+  .offer.feat .get .big{font-size:48px}
   #assets h2{white-space:normal;font-size:min(10vw,44px)}
   #assets h2 br{display:inline}
   .close{grid-template-columns:1fr;gap:28px}
@@ -171,12 +181,17 @@ footer img{height:46px;width:auto}
 <section class="slide" id="offer">
   <div class="inner">
     <h2 class="r">What we can offer</h2>
+    <div class="offer feat">
+    <div class="fp r"><img src="media/kyle-gavea.jpg" alt="" width="984" height="1476" loading="lazy"></div>
+    <div>
     <div class="gets">
       <div class="get r"><span class="big">2</span><p>professionally edited reels</p></div>
       <div class="get r d1"><span class="big">15&ndash;20</span><p>high quality photos</p></div>
       <div class="get r d2"><span class="big">+</span><p>stories from Yusef and me, tagging and promoting the&nbsp;hotel</p></div>
     </div>
     <p class="lede r">The reels and photos are yours to keep and use on your social channels, website and in&nbsp;publications.</p>
+    </div>
+    </div>
   </div>
 </section>
 
