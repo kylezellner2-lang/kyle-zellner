@@ -29,7 +29,7 @@ section[id]{scroll-margin-top:72px}
 .slide{position:relative;padding:136px var(--gut)}
 .inner{position:relative;width:100%;max-width:1180px;margin:0 auto}
 h1,h2,.big{font-family:var(--fd);font-weight:400;line-height:1.02;letter-spacing:-.01em}
-h1,h2,.big,.stat b,.dates{font-variant-numeric:lining-nums tabular-nums}
+h1,h2,.big,.stat b{font-variant-numeric:lining-nums tabular-nums}
 h2{font-size:clamp(40px,5vw,76px);max-width:15ch}
 .lede{font-size:clamp(17px,1.45vw,20px);max-width:33rem;margin-top:24px;color:var(--ink)}
 .k{font-family:var(--fl);font-weight:600;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
@@ -54,6 +54,7 @@ h1,h2,.lede,#hero p{text-wrap:balance}
 @keyframes cue{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 
 .who{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:88px;align-items:center}
+.who.solo{grid-template-columns:minmax(0,1fr);max-width:720px;margin-left:0}
 .reel{position:relative;aspect-ratio:9/16;border-radius:4px;overflow:hidden;background:var(--bg2);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
 .reel video{width:100%;height:100%;object-fit:cover}
 .who .reel{max-width:400px;width:100%}
@@ -68,16 +69,12 @@ h1,h2,.lede,#hero p{text-wrap:balance}
 
 #offer{background:var(--ink);color:var(--bg)}
 #offer h2{color:var(--bg)}
-.offer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:104px;align-items:center;margin-top:64px}
-.phone{position:relative;width:300px;padding:13px;border-radius:48px;background:#0b0b0b;box-shadow:0 0 0 1.5px #3a3a38,0 40px 80px -30px rgba(0,0,0,.8)}
-.phone:before{content:"";position:absolute;left:50%;top:5px;width:56px;height:4px;margin-left:-28px;border-radius:4px;background:#2a2a28}
-.phone:after{content:"";position:absolute;right:-4px;top:120px;width:3px;height:64px;border-radius:0 3px 3px 0;background:#3a3a38}
-.phone .screen{aspect-ratio:9/16;border-radius:36px;overflow:hidden;background:#222}
-.phone video{width:100%;height:100%;object-fit:cover}
-.gets{border-top:1px solid rgba(255,255,255,.16)}
-.get{display:grid;grid-template-columns:clamp(150px,15.5vw,230px) minmax(0,1fr);gap:28px;align-items:baseline;padding:26px 0;border-bottom:1px solid rgba(255,255,255,.16)}
-.get .big{font-size:clamp(56px,5.6vw,88px);line-height:.95;color:var(--accent2);white-space:nowrap}
-.get p{font-size:19px;max-width:21rem;color:rgba(255,255,255,.88)}
+.gets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:64px;border-top:1px solid rgba(255,255,255,.16)}
+.get{padding:40px 36px 8px 0}
+.get+.get{padding-left:36px;border-left:1px solid rgba(255,255,255,.16)}
+.get .big{display:block;font-size:clamp(64px,7.4vw,116px);line-height:.95;color:var(--accent2);white-space:nowrap}
+.get p{margin-top:18px;font-size:18px;max-width:17rem;color:rgba(255,255,255,.88)}
+#offer .lede{margin-top:56px}
 #offer .lede{color:#fff;margin-top:40px}
 
 .film{position:relative;margin-top:56px;aspect-ratio:1920/956;border-radius:4px;overflow:hidden;background:var(--bg2)}
@@ -87,11 +84,6 @@ h1,h2,.lede,#hero p{text-wrap:balance}
 #assets h2{max-width:none;white-space:nowrap;font-size:clamp(34px,4.5vw,68px)}
 #assets h2 br{display:none}
 
-#stay{background:var(--bg2)}
-.stay{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:72px;align-items:end}
-.dates{font-family:var(--fd);font-weight:400;font-size:clamp(56px,6.6vw,104px);line-height:.98;letter-spacing:-.015em}
-.dates em{font-style:normal;color:var(--accent)}
-.stay .k{display:block;margin-bottom:22px}
 
 .close{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:center}
 .close img{width:100%;max-width:400px;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
@@ -108,9 +100,8 @@ footer img{height:46px;width:auto}
   .who{gap:44px}
   .cue{display:none}
   .person{gap:0 16px}.person .k{min-width:64px}
-  .offer{gap:56px}
-  .phone{width:250px;border-radius:42px;padding:11px}.phone .screen{border-radius:32px}
-  .close,.stay{gap:48px}
+  .close{gap:48px}
+  .get{padding:32px 20px 8px 0}.get+.get{padding-left:20px}
 }
 @media (max-width:767px){
   :root{--gut:20px}
@@ -123,19 +114,17 @@ footer img{height:46px;width:auto}
   .who .reel{max-width:250px}
   .stat{margin-top:34px}.stat b{font-size:72px}
   .person{gap:0 18px}.person .k{min-width:70px}
-  .offer{grid-template-columns:1fr;gap:40px;margin-top:40px}
-  .phone{width:min(240px,66vw);margin:0 auto;border-radius:40px;padding:10px}.phone .screen{border-radius:31px}
-  .phone:after{top:96px;height:52px}
-  .get{grid-template-columns:132px minmax(0,1fr);gap:14px;padding:20px 0}
+  .gets{grid-template-columns:1fr}
+  .get,.get+.get{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;padding:20px 0;border-left:0;border-bottom:1px solid rgba(255,255,255,.16)}
   .get .big{font-size:52px}
-  .get p{font-size:16px}
+  .get p{margin-top:0;font-size:16px}
   #offer .lede{margin-top:30px}
   .film{margin-top:36px}
-  .photos{grid-template-columns:1fr;gap:10px;margin-top:10px}
+  .photos{grid-template-columns:1fr!important;gap:10px;margin-top:10px}
+  .gets{margin-top:36px}
   #assets h2{white-space:normal;font-size:min(10vw,44px)}
   #assets h2 br{display:inline}
-  .stay,.close{grid-template-columns:1fr;gap:28px}
-  .dates{font-size:clamp(48px,14vw,64px)}
+  .close{grid-template-columns:1fr;gap:28px}
   .close img{max-width:220px}
   .btn{padding:0 22px;font-size:14px;letter-spacing:.08em}
   footer{font-size:12px}
@@ -159,7 +148,7 @@ footer img{height:46px;width:auto}
   <div class="shade"></div>
   <div class="copy"><div>
     <h1 aria-label="Kyle Zellner x Victoria-Jungfrau"><span class="ln split">Kyle Zellner</span><span class="ln"><span class="ch x">&times;</span><span class="split">Victoria-Jungfrau</span></span></h1>
-    <p>I'm a content creator from the United States, and I'll be in Interlaken from January 4th.</p>
+    <p>I'm a content creator from the United States, and I'll be in Interlaken from January 4th to 8th, 2027.</p>
   </div></div>
   <div class="cue">Scroll</div>
 </section>
@@ -182,35 +171,12 @@ footer img{height:46px;width:auto}
 <section class="slide" id="offer">
   <div class="inner">
     <h2 class="r">What we can offer</h2>
-    <div class="offer">
-      <div class="phone r"><div class="screen"><video muted loop playsinline preload="none" poster="media/story.jpg" style="background:url(media/story.jpg) center/cover" src="media/story.mp4"></video></div></div>
-      <div>
-        <div class="gets">
-          <div class="get r"><span class="big">2</span><p>professionally edited reels</p></div>
-          <div class="get r d1"><span class="big">15&ndash;20</span><p>high quality photos</p></div>
-          <div class="get r d2"><span class="big">+</span><p>stories from Yusef and me, tagging and promoting the&nbsp;hotel</p></div>
-        </div>
-        <p class="lede r">The reels and photos are yours to keep and use on your social channels, website and in&nbsp;publications.</p>
-      </div>
+    <div class="gets">
+      <div class="get r"><span class="big">2</span><p>professionally edited reels</p></div>
+      <div class="get r d1"><span class="big">15&ndash;20</span><p>high quality photos</p></div>
+      <div class="get r d2"><span class="big">+</span><p>stories from Yusef and me, tagging and promoting the&nbsp;hotel</p></div>
     </div>
-  </div>
-</section>
-
-<section class="slide" id="assets">
-  <div class="inner">
-    <h2 class="r">High quality photo +<br> video assets</h2>
-    <div class="film r"><video muted loop playsinline preload="none" poster="media/stay-film.jpg" style="background:url(media/stay-film.jpg) center/cover" src="media/stay-film.mp4" data-m="media/stay-film-m.mp4"></video></div>
-    <div class="photos">
-      <img class="r" src="media/stay-photo-1.jpg" alt="" width="1920" height="954" loading="lazy">
-      <img class="r d1" src="media/stay-photo-2.jpg" alt="" width="1600" height="900" loading="lazy">
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="stay">
-  <div class="inner stay">
-    <div class="r"><span class="k">Interlaken</span><div class="dates">January<br>4 <em>&ndash;</em> 8, 2027</div></div>
-    <p class="lede r d1">For this, we'd ask for 5 days and 4 nights, full room and board for the three of us. We're happy to share one room if you have one with 3 beds, otherwise 2 rooms would be&nbsp;perfect.</p>
+    <p class="lede r">The reels and photos are yours to keep and use on your social channels, website and in&nbsp;publications.</p>
   </div>
 </section>
 
@@ -219,7 +185,7 @@ footer img{height:46px;width:auto}
     <img class="r" src="media/portrait.jpg" alt="Kyle Zellner" loading="lazy">
     <div>
       <h2 class="r">Let me know if this could&nbsp;work</h2>
-      <a class="btn r d1" href="mailto:kylezellner2@gmail.com?subject=Victoria-Jungfrau%20x%20Kyle%20Zellner">kylezellner2@gmail.com</a>
+      <a class="btn r d1" href="mailto:management@kylezellner.com?subject=Victoria-Jungfrau%20x%20Kyle%20Zellner">management@kylezellner.com</a>
       <div class="links r d2"><a href="https://kylezellner.com" target="_blank" rel="noopener">kylezellner.com</a><a href="https://www.instagram.com/kyle.zellner/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/people/Kylezellner/61590668937779/" target="_blank" rel="noopener">Facebook</a></div>
     </div>
   </div>
@@ -255,7 +221,7 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
   setTimeout(()=>{el.textContent=to.toFixed(dec)},dur+250)}),{threshold:.5});
 document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
 
-const clipSel='.reel video, .phone video, .film video';
+const clipSel='.reel video, .film video';
 if(matchMedia('(max-width: 767px)').matches)document.querySelectorAll('video[data-m]').forEach(v=>v.setAttribute('src',v.dataset.m));
 const pre=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const v=e.target;pre.unobserve(v);v.preload='auto';try{v.load()}catch(_){}}),{rootMargin:'150% 0px'});
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
