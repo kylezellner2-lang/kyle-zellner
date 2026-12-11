@@ -154,11 +154,11 @@ footer{padding-bottom:max(84px,env(safe-area-inset-bottom))}
   .lede{max-width:30rem}
   .ideas,.ideas.two{grid-template-columns:1fr}
   .art{aspect-ratio:16/9}
-  .lane #reach .inner,.lane .past,.lane #together .inner,.lane #ideas h2,.lane #ideas .lede,#ideas .offer,.lane .close .lede,.lane .ideas,.lane .clips{padding-right:112px}
+  .lane #reach .inner,.lane .past,.lane #together .inner,.lane #ideas h2,.lane #ideas .lede,.lane .close .lede,.lane .ideas,.lane .clips{padding-right:112px}
 }
 @media (max-width:767px){
   :root{--gut:20px}
-  .lane #reach .inner,.lane .past,.lane #together .inner,.lane #ideas h2,.lane #ideas .lede,#ideas .offer,.lane .close .lede,.lane .ideas{padding-right:88px}
+  .lane #reach .inner,.lane .past,.lane #together .inner,.lane #ideas h2,.lane #ideas .lede,.lane .close .lede,.lane .ideas{padding-right:88px}
   .bar{height:56px}.bar .me{font-size:11px}.bar .brand img{height:var(--logohp)}.bar .brand{font-size:15px}
   .slide{padding:76px var(--gut)}
   #hero h1{font-size:var(--h1p)}
@@ -198,14 +198,6 @@ footer{padding-bottom:max(84px,env(safe-area-inset-bottom))}
   #obj .streaks{display:none}
 }
 @media print{.r{opacity:1!important;transform:none!important;filter:none!important}#objlayer,#fx,.bar,.progress,.road{display:none}}
-
-/* 06 offer: standard block (Kyle Dec 11 2026) */
-.offer{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;margin-top:44px;padding:0;max-width:min(62rem,calc(100% - 250px))}
-.offer li{display:flex;gap:18px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);font-size:clamp(17px,1.45vw,20px);line-height:1.45}
-.offer li span{font-family:var(--hfont);font-weight:800;opacity:.55;min-width:1.4em}
-.offer-img{margin:44px 0 0;max-width:min(62rem,calc(100% - 250px))}.offer-img img{width:100%;height:auto;display:block;border-radius:var(--rad)}
-@media (max-width:1023px){.offer{grid-template-columns:1fr;max-width:none}.offer-img{max-width:none}}
-@media (max-width:767px){.offer{margin-top:28px}.offer li{padding:14px 0;gap:14px}}
 </style>
 </head>
 <body class="drive">
@@ -271,16 +263,18 @@ footer{padding-bottom:max(84px,env(safe-area-inset-bottom))}
 <!-- 06 -->
 <section class="slide" id="ideas">
   <div class="inner">
-    <h2 class="r">What we can make&nbsp;together</h2>
-    <p class="lede r d1">For Cars.com, I'd film the drive to the dropzone and the jump that&nbsp;follows.</p>
-    <ol class="offer">
-      <li class="r"><span>1</span>A cinematic ad with Cars.com built into the&nbsp;shoot</li>
-      <li class="r d1"><span>2</span>A cinematic reel telling the story of how we use&nbsp;Cars.com</li>
-      <li class="r d2"><span>3</span>A skydive with your product in&nbsp;hand</li>
-      <li class="r d3"><span>4</span>UGC videos for your&nbsp;page</li>
-      <li class="r d3"><span>5</span>High-quality&nbsp;photos</li>
-      <li class="r d3"><span>6</span>Product placement in my own&nbsp;content</li>
-    </ol>
+    <h2 class="r">A few places we could&nbsp;start</h2>
+    <p class="lede r d1">These are starting points. We'd shape the final idea together.</p>
+    <div class="ideas two">
+      <div class="idea r">
+        <div class="art a1" aria-hidden="true"><span class="num">1</span><i class="rd"></i><div class="car"><img src="media/lambo.webp" alt="" width="1100" height="285"><img class="whc wr" src="media/wheel-r.webp" alt=""><img class="whc wf" src="media/wheel-f.webp" alt=""></div></div>
+        <p>Finding my next jump-day car on Cars.com, then driving it straight to the&nbsp;dropzone.</p>
+      </div>
+      <div class="idea r d1">
+        <div class="art a2" aria-hidden="true"><span class="num">2</span><i class="tg"></i><div class="car"><img src="media/lambo.webp" alt="" width="1100" height="285"><img class="whc wr" src="media/wheel-r.webp" alt=""><img class="whc wf" src="media/wheel-f.webp" alt=""></div></div>
+        <p>Picking a car on Cars.com on the ride up, and landing right next to&nbsp;it.</p>
+      </div>
+    </div>
   </div>
 </section>
 
