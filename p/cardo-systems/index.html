@@ -140,11 +140,11 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
   .lede{max-width:30rem}
   .ideas,.ideas.two{grid-template-columns:1fr}
   .art{aspect-ratio:16/9}
-  .lane #reach .inner,.lane .past,.lane #together .inner,.lane #ideas h2,.lane #ideas .lede,.lane .close .lede,.lane .ideas,.lane .clips{padding-right:112px}
+  .lane #reach .inner,.lane .past,.lane #together .inner,.lane #ideas h2,.lane #ideas .lede,.lane #ideas .offer,.lane .close .lede,.lane .ideas,.lane .clips{padding-right:112px}
 }
 @media (max-width:767px){
   :root{--gut:20px}
-  .lane #reach .inner,.lane .past,.lane #together .inner,.lane #ideas h2,.lane #ideas .lede,.lane .close .lede,.lane .ideas{padding-right:88px}
+  .lane #reach .inner,.lane .past,.lane #together .inner,.lane #ideas h2,.lane #ideas .lede,.lane #ideas .offer,.lane .close .lede,.lane .ideas{padding-right:88px}
   .bar{height:56px}.bar .me{font-size:11px}.bar .brand img{height:var(--logohp)}.bar .brand{font-size:15px}
   .slide{padding:76px var(--gut)}
   #hero h1{font-size:var(--h1p)}
@@ -183,6 +183,16 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
   #obj .streaks{display:none}
 }
 @media print{.r{opacity:1!important;transform:none!important;filter:none!important}#objlayer,#fx,.bar,.progress,.road{display:none}}
+
+/* 06 offer */
+.offer{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;margin-top:44px;padding:0;max-width:min(62rem,calc(100% - 250px))}
+.offer li{display:flex;gap:18px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);font-size:clamp(17px,1.45vw,20px);line-height:1.45}
+.offer li span{font-family:var(--hfont);font-weight:800;opacity:.55;min-width:1.4em}
+.offer-img{margin:44px 0 0;max-width:min(62rem,calc(100% - 250px))}.offer-img img{width:100%;height:auto;display:block;border-radius:var(--rad)}
+@media (max-width:1023px){.offer{grid-template-columns:1fr;max-width:none}.offer-img{max-width:none}}
+@media (max-width:767px){.offer{margin-top:28px}.offer li{padding:14px 0;gap:14px}}
+footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:360px){#ideas h2{font-size:calc(var(--h2p) * .85)}}
 </style>
 </head>
 <body class="lane">
@@ -213,7 +223,7 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
   <div class="inner">
     <div class="stats">
       <div class="stat r"><b><span data-count="400">400</span>K+</b><span>combined followers</span></div>
-      <div class="stat r d1"><b><span data-count="478">478</span>M</b><span>views in the last six&nbsp;months</span></div>
+      <div class="stat r d1"><b><span data-count="360">360</span>M+</b><span>views in the last six&nbsp;months</span></div>
     </div>
   </div>
 </section>
@@ -223,9 +233,9 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
   <div class="inner">
     <p class="past r">Past projects: <em>Anker, Bumble, C4&nbsp;Energy, DJI, Insta360</em></p>
     <div class="clips">
-      <div class="clip r"><video muted loop playsinline preload="metadata" poster="media/bumble.jpg" src="media/bumble.mp4"></video><span>Bumble</span></div>
-      <div class="clip r d1"><video muted loop playsinline preload="metadata" poster="media/anker.jpg" src="media/anker.mp4"></video><span>Anker</span></div>
-      <div class="clip r d2"><video muted loop playsinline preload="metadata" poster="media/c4-heli.jpg" src="media/c4-heli.mp4"></video><span>C4&nbsp;Energy</span></div>
+      <div class="clip r"><video autoplay muted loop playsinline preload="none" poster="media/bumble.jpg" data-src="media/bumble.mp4"></video><span>Bumble</span></div>
+      <div class="clip r d1"><video autoplay muted loop playsinline preload="none" poster="media/anker.jpg" data-src="media/anker.mp4"></video><span>Anker</span></div>
+      <div class="clip r d2"><video autoplay muted loop playsinline preload="none" poster="media/c4-heli.jpg" data-src="media/c4-heli.mp4"></video><span>C4&nbsp;Energy</span></div>
     </div>
   </div>
 </section>
@@ -242,24 +252,22 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
 
 <!-- 05 -->
 <section id="wide">
-  <div class="frame"><video muted loop playsinline preload="metadata" poster="media/sunset-w.jpg" src="media/sunset-w.mp4"></video></div>
+  <div class="frame"><video autoplay muted loop playsinline preload="none" poster="media/sunset-w.jpg" data-src="media/sunset-w.mp4"></video></div>
 </section>
 
 <!-- 06 -->
 <section class="slide" id="ideas">
   <div class="inner">
-    <h2 class="r">A few places we could&nbsp;start</h2>
-    <p class="lede r d1">These are starting points. We'd shape the final idea together.</p>
-    <div class="ideas two">
-      <div class="idea r">
-        <div class="art a1" aria-hidden="true"><span class="num">1</span><img src="media/packtalk.webp" alt="" loading="lazy"><i class="lk"></i><img src="media/packtalk.webp" alt="" loading="lazy"></div>
-        <p>A jump with a friend where we talk through the whole freefall over Cardo, and our real conversation is the&nbsp;audio.</p>
-      </div>
-      <div class="idea r d1">
-        <div class="art a2" aria-hidden="true"><span class="num">2</span><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="52" y1="28" x2="86" y2="26"/><line x1="52" y1="28" x2="48" y2="70"/><line x1="52" y1="28" x2="82" y2="72"/><line x1="86" y1="26" x2="48" y2="70"/><line x1="86" y1="26" x2="82" y2="72"/><line x1="48" y1="70" x2="82" y2="72"/></svg><img src="media/packtalk.webp" alt="" loading="lazy"><img src="media/packtalk.webp" alt="" loading="lazy"><img src="media/packtalk.webp" alt="" loading="lazy"><img src="media/packtalk.webp" alt="" loading="lazy"></div>
-        <p>Planning the jump over Cardo on the loud ride up, right until the door&nbsp;opens.</p>
-      </div>
-    </div>
+    <h2 class="r">What I can make&nbsp;for&nbsp;you</h2>
+    <p class="lede r d1">For Cardo, I'd film a jump with a friend where we talk the whole way&nbsp;down.</p>
+    <ol class="offer">
+      <li class="r"><span>1</span>A cinematic ad with Cardo built into the&nbsp;shoot</li>
+      <li class="r d1"><span>2</span>A cinematic reel telling the story of how we use&nbsp;Cardo</li>
+      <li class="r d2"><span>3</span>A skydive with your product in&nbsp;hand</li>
+      <li class="r d3"><span>4</span>UGC videos for your&nbsp;page</li>
+      <li class="r d3"><span>5</span>High-quality&nbsp;photos</li>
+      <li class="r d3"><span>6</span>Product placement in my own&nbsp;content</li>
+    </ol>
   </div>
 </section>
 
@@ -275,7 +283,7 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
   </div>
 </section>
 
-<footer>Kyle Zellner</footer>
+<footer>Kyle Zellner · <a href="mailto:kylezellner2@gmail.com">kylezellner2@gmail.com</a></footer>
 
 <script>
 const CFG={"bw": 200, "bh": 101.6, "mode": "rock", "desk": 0.7, "tab": 0.5, "phone": 0.37, "intro": "type", "burst": ["#0090b9", "#ffffff", "#5cc8e6"]};
@@ -459,5 +467,6 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
 })();
 addEventListener('load',()=>{if(window.ScrollTrigger)ScrollTrigger.refresh()});
 </script>
+<script>/* clips load one screen ahead; first touch or scroll starts visible clips (Low Power Mode iPhones) */(function(){function load(v){if(!v.getAttribute("src")&&v.dataset.src)v.src=v.dataset.src}var lio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);lio.unobserve(e.target)}})},{rootMargin:"0px 0px 100% 0px"});document.querySelectorAll("video[data-src]").forEach(function(v){lio.observe(v)});function go(){document.querySelectorAll("video").forEach(function(v){var r=v.getBoundingClientRect();if(v.paused&&r.bottom>0&&r.top<innerHeight){load(v);var p=v.play();if(p&&p.catch)p.catch(function(){})}})}["touchstart","touchend","pointerdown","scroll","click"].forEach(function(e){addEventListener(e,go,{passive:true})})})();</script>
 </body>
 </html>
