@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kyle Zellner x OUKITECH NEO</title>
-<meta name="claude:search" content="A scrolling pitch deck from an adventure content creator to a 360 camera brand. A small camera spins down the page past past-project clips and three video ideas for travel, an invisible selfie stick and reframing one take into many angles. Dark navy with orange and sky blue accents, vertical video cards and a contact section.">
+<title>Kyle Zellner x OUKITEL NEO</title>
+<meta name="claude:search" content="A scrolling pitch deck from an adventure content creator to a 360 camera brand. A small camera spins down the page past past-project clips and a standard offer list. Dark navy with orange and sky blue accents, vertical video cards and a contact section.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e2a44'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23fff' text-anchor='middle'%3EKZ%3C/text%3E%3C/svg%3E">
@@ -187,6 +187,14 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
   .r{opacity:1;transform:none;filter:none}
 }
 @media print{.r{opacity:1!important;transform:none!important;filter:none!important}#canlayer,#fx,.bar,.progress{display:none}}
+
+/* 06 offer: standard block (Kyle Dec 11 2026) */
+.offer{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;margin-top:44px;padding:0;max-width:min(62rem,calc(100% - 250px))}
+.offer li{display:flex;gap:18px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);font-size:clamp(17px,1.45vw,20px);line-height:1.45}
+.offer li span{font-family:var(--hfont);font-weight:800;opacity:.55;min-width:1.4em}
+.offer-img{margin:44px 0 0;max-width:min(62rem,calc(100% - 250px))}.offer-img img{width:100%;height:auto;display:block;border-radius:var(--rad)}
+@media (max-width:1023px){.offer{grid-template-columns:1fr;max-width:none}.offer-img{max-width:none}}
+@media (max-width:767px){.offer{margin-top:28px}.offer li{padding:14px 0;gap:14px}}
 </style>
 <script data-goatcounter="https://kylezellner.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="preload" as="image" href="media/hero-3-t.jpg" media="(max-width: 767px), (orientation: portrait)">
@@ -256,27 +264,17 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
 <!-- 06 -->
 <section class="slide" id="ideas">
   <div class="inner">
-    <h2 class="r">A few places we could start</h2>
-    <p class="lede r d1">We can take this as far as we want to.</p>
-    <div class="ideas">
-      <div class="idea r">
-        <div class="v"><video muted loop playsinline preload="none" poster="media/idea-travel.jpg" style="background:url(media/idea-travel.jpg) center/cover" src="media/idea-travel.mp4"></video></div>
-        <div class="t"><h3><i>1</i>One trip, one&nbsp;camera</h3>
-        <p>A trip where the only camera I bring is the NEO in my&nbsp;pocket.</p></div>
-      </div>
-      <div class="idea r d1">
-        <div class="v"><video muted loop playsinline preload="none" poster="media/idea-stick.jpg" style="background:url(media/idea-stick.jpg) center/cover" src="media/idea-stick.mp4"></video></div>
-        <div class="t"><h3><i>2</i>The invisible selfie stick</h3>
-        <p>It looks like someone was filming me, then I show it was just me and the&nbsp;NEO.</p></div>
-      </div>
-      <div class="idea r d2">
-        <div class="v"><video muted loop playsinline preload="none" poster="media/idea-angle.jpg" style="background:url(media/idea-angle.jpg) center/cover" src="media/idea-angle.mp4"></video></div>
-        <div class="t"><h3><i>3</i>Film once, pick the angle&nbsp;later</h3>
-        <p>One take, then I pick the angles in the&nbsp;edit.</p></div>
-      </div>
-    </div>
-    <p class="lede last r">We could do one of these as a Reel, all three, or a dedicated YouTube&nbsp;video.</p>
-    <p class="lede r">Happy to start working on something&nbsp;together.</p>
+    <h2 class="r">What I can make for&nbsp;you</h2>
+    <p class="lede r d1">For the NEO, I'd film skydives in the Swiss&nbsp;Alps.</p>
+    <ol class="offer">
+      <li class="r"><span>1</span>A cinematic ad with the NEO built into the&nbsp;shoot</li>
+      <li class="r d1"><span>2</span>A cinematic reel telling the story of how we use the&nbsp;NEO</li>
+      <li class="r d2"><span>3</span>A skydive with the NEO in&nbsp;hand</li>
+      <li class="r d3"><span>4</span>UGC videos for your&nbsp;page</li>
+      <li class="r d3"><span>5</span>High-quality&nbsp;photos</li>
+      <li class="r d3"><span>6</span>Product placement in my own&nbsp;content</li>
+    </ol>
+    <p class="lede last r">Happy to start working on something&nbsp;together.</p>
   </div>
 </section>
 
