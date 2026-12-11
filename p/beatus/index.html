@@ -204,6 +204,14 @@ h1,h2,.lede,#hero p{text-wrap:balance}
   .rnav{position:absolute;top:calc(100% - 150px);left:0;right:0;justify-content:space-between;margin:0;pointer-events:none}
   .rnav button{pointer-events:auto}
 }
+@media (max-width:767px),(orientation:portrait){
+  #hero{height:auto;min-height:0;padding-top:60px;background:var(--bg);color:var(--ink)}
+  #hero video{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:1600/784;object-fit:cover}
+  #hero .shade,#hero .cue{display:none}
+  #hero .copy{position:relative;padding:28px var(--gut) 36px}
+  #hero h1{text-shadow:none}
+}
+@media (min-width:768px) and (orientation:portrait){#hero{padding-top:72px}}
 
 .close{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:center}
 .close img{width:100%;max-width:400px;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
@@ -260,8 +268,7 @@ footer img{height:46px;width:auto}
 @media print{.r{opacity:1!important;transform:none!important;filter:none!important}.bar,.progress{display:none}}
 </style>
 <script data-goatcounter="https://kylezellner.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<link rel="preload" as="image" href="media/hero-callie-t.jpg" media="(max-width: 767px), (orientation: portrait)">
-<link rel="preload" as="image" href="media/hero-callie-w.jpg" media="(min-width: 768px) and (orientation: landscape)">
+<link rel="preload" as="image" href="media/hero-callie-w.jpg">
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -357,7 +364,7 @@ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const $=s=>document.querySelector(s);
 
 (function(){const v=$('#hv'),m=matchMedia('(max-width: 767px), (orientation: portrait)'),W='hero-callie-w',T='hero-callie-t';
-  function set(){const t=m.matches?T:W;if(v.dataset.k===t)return;v.dataset.k=t;v.poster='media/'+t+'.jpg';
+  function set(){const t=W;if(v.dataset.k===t)return;v.dataset.k=t;v.poster='media/'+t+'.jpg';
     if(reduced){v.removeAttribute('autoplay');return}
     v.src='media/'+t+'.mp4';const p=v.play();if(p&&p.catch)p.catch(()=>{})}
   set();m.addEventListener?m.addEventListener('change',set):m.addListener(set)})();
