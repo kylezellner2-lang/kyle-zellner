@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kyle Zellner x BEATUS</title>
+<title>Collaboration Proposal x BEATUS</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f7f5f2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23fff' text-anchor='middle'%3EKZ%3C/text%3E%3C/svg%3E">
@@ -28,6 +28,7 @@ section[id]{scroll-margin-top:72px}
 
 .slide{position:relative;padding:136px var(--gut)}
 .inner{position:relative;width:100%;max-width:1180px;margin:0 auto}
+@media (min-width:1700px){.inner{max-width:1360px}}
 h1,h2,.big{font-family:var(--fd);font-weight:400;line-height:1.02;letter-spacing:-.01em}
 h1,h2,.big,.stat b{font-variant-numeric:lining-nums tabular-nums}
 h2{font-size:clamp(40px,5vw,76px);max-width:15ch}
@@ -44,7 +45,7 @@ h1,h2,.lede,#hero p{text-wrap:balance}
 #hero .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 42%,rgba(21,21,21,.72) 100%)}
 #hero .copy{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:0 var(--gut) max(64px,env(safe-area-inset-bottom))}
 #hero .copy>div{max-width:1180px;margin:0 auto}
-#hero h1{font-size:min(7.6vw,13vh,128px);text-shadow:0 2px 28px rgba(0,0,0,.28)}
+#hero h1{font-size:min(4.4vw,7.5vh,64px);text-shadow:0 2px 28px rgba(0,0,0,.28)}
 #hero h1 .ln{display:block;width:max-content;white-space:nowrap}
 #hero h1 .x{font-family:var(--fl);font-weight:400;font-size:.6em;vertical-align:.12em;margin-right:.22em;opacity:.9}
 .ch{display:inline-block;will-change:transform,opacity}
@@ -59,7 +60,7 @@ h1,h2,.lede,#hero p{text-wrap:balance}
 .reel video{width:100%;height:100%;object-fit:cover}
 .who .reel{max-width:400px;width:100%}
 .stat{margin-top:52px;display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
-.stat b{font-family:var(--fd);font-weight:400;font-size:clamp(64px,7vw,108px);line-height:.9;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--accent)}
+.stat b{font-family:var(--fd);font-weight:400;font-size:clamp(64px,7vw,108px);line-height:.9;letter-spacing:-.02em;font-variant-numeric:lining-nums proportional-nums;color:var(--accent)}
 .stat>span{font-size:17px;color:var(--mute)}
 .people{margin-top:34px;border-top:1px solid var(--line)}
 .person{display:flex;align-items:center;flex-wrap:wrap;gap:2px 22px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -89,7 +90,120 @@ h1,h2,.lede,#hero p{text-wrap:balance}
 .photos img{width:100%;height:auto;border-radius:4px;background:var(--bg2)}
 #assets h2{max-width:none;white-space:nowrap;font-size:clamp(34px,4.5vw,68px)}
 #assets h2 br{display:none}
+.car{position:relative;margin-top:36px}
+.car .track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}
+.car .track::-webkit-scrollbar{display:none}
+.car img{flex:none;height:min(560px,62vh);width:auto;border-radius:4px;scroll-snap-align:start;background:var(--bg2);object-fit:cover}
+.cb{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#111;font-size:34px;line-height:48px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.18);transition:opacity .2s}
+.cb.prev{left:-20px}.cb.next{right:-20px}.cb[disabled]{opacity:0;pointer-events:none}
+@media (max-width:767px){.car{margin:24px calc(-1 * var(--gut)) 0}.car .track{gap:10px;padding:0 var(--gut);scroll-padding:0 var(--gut)}.car img{height:56vh;max-width:84vw}.cb{display:none}}
+.tw{margin-top:14px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
 
+
+.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:28px;margin-top:48px;max-width:980px}
+.pc{display:flex;flex-direction:column;align-items:center;text-align:center}
+.pc .av{display:block;width:112px;height:112px;padding:4px;border-radius:50%;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+.pc .av img,.pc .av .ini{display:block;width:100%;height:100%;border-radius:50%;border:3px solid var(--bg);object-fit:cover;background:var(--bg2)}
+.pc .av .ini{display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:40px;color:var(--mute)}
+.pc span.av{background:var(--line)}
+.pc .nm{margin-top:14px;font-weight:600;font-size:18px}
+.pc .ti{margin-top:2px;font-family:var(--fl);font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.pc .hd{margin-top:2px;font-size:14px;color:var(--mute)}
+.pc .fc{margin-top:10px;font-variant-numeric:lining-nums proportional-nums;font-family:var(--fd);font-weight:400;font-size:40px;line-height:1;color:var(--accent)}
+.pc .fl{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+.pc .pl{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px;margin-top:6px}
+.pc .pl a{display:inline-flex;align-items:center;min-height:40px;font-size:14px;color:var(--accent);text-decoration:none;font-weight:500}
+#who .stat{margin-top:44px}
+@media (min-width:900px){
+  #who .inner{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(40px,5vw,88px);grid-template-areas:"h crew" "l crew" "s crew";align-items:start}
+  #who h2{grid-area:h}#who .lede{grid-area:l}#who .stat{grid-area:s;margin-top:40px}
+  #who .crew{grid-area:crew;align-self:center;margin-top:0;max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  #who .pc .av{width:clamp(112px,10vw,148px);height:clamp(112px,10vw,148px)}
+  #who .pc .pl{flex-wrap:nowrap;gap:0 11px}#who .pc .pl a{font-size:13px}
+  #who .pc .nm{font-size:20px}#who .pc .fc{font-size:clamp(40px,3.6vw,54px)}
+}
+
+.dv{margin-top:56px;display:grid;gap:72px}
+.part .k{display:block;color:var(--accent2);margin-bottom:8px}
+.promo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:72px;align-items:center}
+.promo .get{padding:24px 0 0;border:0}
+#offer .gets{grid-template-columns:repeat(4,minmax(0,1fr))}
+#offer .gets .big{font-size:clamp(52px,5.4vw,88px)}
+.phone{position:relative;width:280px;padding:12px;border-radius:46px;background:#0b0b0b;box-shadow:0 0 0 1.5px #3a3a38,0 40px 80px -30px rgba(0,0,0,.8)}
+.phone:before{content:"";position:absolute;left:50%;top:5px;width:56px;height:4px;margin-left:-28px;border-radius:4px;background:#2a2a28}
+.phone .screen{aspect-ratio:9/16;border-radius:34px;overflow:hidden;background:#222}
+.phone video,.phone img{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:900px){#offer .gets{grid-template-columns:repeat(2,minmax(0,1fr))}#offer .gets .get:nth-child(3){padding-left:0;border-left:0}}
+@media (max-width:767px){
+  .crew{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 6px;margin-top:32px}
+  .pc .av{width:84px;height:84px;padding:3px}.pc .fc{font-size:28px}.pc .nm{font-size:16px;margin-top:10px}.pc .ti{font-size:9px;letter-spacing:.1em}.pc .hd{font-size:11px}.pc .fl{font-size:10px}.pc .pl{flex-direction:column;gap:0}.pc .pl a{min-height:30px;font-size:12px}
+  .promo .get{display:block!important;padding-top:10px}.promo .get p{margin-top:8px}
+  .promo{grid-template-columns:1fr;gap:28px}.phone{width:min(230px,62vw);margin:0 auto;border-radius:40px;padding:10px}.phone .screen{border-radius:30px}
+  .dv{gap:48px;margin-top:36px}
+  #offer .gets{grid-template-columns:1fr}#offer .gets .get,#offer .gets .get+.get{padding:22px 0 6px;border-left:0;border-bottom:1px solid rgba(255,255,255,.16)}
+}
+
+.nw{white-space:nowrap}
+.phwrap{position:relative;display:flex;flex-direction:column;align-items:center}
+.promo{column-gap:350px!important}
+.saber{position:absolute;left:calc(100% - 70px);top:34%;width:150px;height:3px;border-radius:3px;background:#fff;transform:scaleX(0);transform-origin:left center;opacity:0;
+  box-shadow:0 0 4px #fff,0 0 10px var(--accent2),0 0 22px var(--accent2),0 0 40px var(--accent2);z-index:3;pointer-events:none}
+.saber:before{content:"";position:absolute;left:-5px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--accent2),0 0 20px var(--accent2)}
+.saber.on{animation:saber 2s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes saber{0%{opacity:1;transform:scaleX(0)}20%,100%{opacity:1;transform:scaleX(1)}}
+.htl{position:absolute;left:calc(100% + 86px);top:34%;transform:translateY(-50%);width:230px;opacity:0;z-index:3;pointer-events:none}
+.htl.on{animation:htl 2s ease forwards}
+@keyframes htl{0%,12%{opacity:0;transform:translate(-10px,-50%)}26%,100%{opacity:1;transform:translate(0,-50%)}}
+.htl .h{display:block;font-family:var(--fd);font-size:26px;line-height:1.1;color:#fff;text-shadow:0 0 18px rgba(0,0,0,.4)}
+.htl .c{display:block;margin-top:6px;font-family:var(--fl);font-weight:600;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent2)}
+@media (min-width:1024px) and (max-width:1100px){.promo{column-gap:330px!important}}
+@media (min-width:768px) and (max-width:1023px){
+  .promo{grid-template-columns:1fr;gap:28px;column-gap:0!important}.promo .get{display:block!important;padding-top:10px}
+  .saber{left:50%;top:calc(100% - 116px);width:3px;height:58px;margin-left:-1.5px;transform:scaleY(0);transform-origin:top center}
+  .saber:before{left:50%;top:-5px;margin:0 0 0 -5px}
+  .saber.on{animation-name:saberm}
+  @keyframes saberm{0%{opacity:1;transform:scaleY(0)}20%,100%{opacity:1;transform:scaleY(1)}}
+  .phwrap{padding-bottom:104px}
+  .htl{left:0;right:0;top:calc(100% - 52px);bottom:auto;width:auto;text-align:center;transform:none}
+  @keyframes htlm{0%,12%{opacity:0;transform:translateY(8px)}26%,100%{opacity:1;transform:none}}
+  .htl.on{animation-name:htlm}
+}
+@media (max-width:767px){
+  .saber{left:50%;top:calc(100% - 116px);width:3px;height:58px;margin-left:-1.5px;transform:scaleY(0);transform-origin:top center}
+  .saber:before{left:50%;top:-5px;margin:0 0 0 -5px}
+  @keyframes saber{0%{opacity:1;transform:scaleY(0)}22%{opacity:1;transform:scaleY(1)}85%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1)}}
+  .saber.on{animation-name:saberm}
+  @keyframes saberm{0%{opacity:1;transform:scaleY(0)}20%,100%{opacity:1;transform:scaleY(1)}}
+  .phwrap{padding-bottom:104px}
+  .htl{left:0;right:0;top:calc(100% - 52px);bottom:auto;width:auto;text-align:center;transform:none}
+  @keyframes htlm{0%,12%{opacity:0;transform:translateY(8px)}26%,100%{opacity:1;transform:none}}
+  .htl.on{animation-name:htlm}
+  .htl .h{font-size:22px}
+}
+@media (max-width:480px){.pc .pl{gap:0 10px}.pc .pl a{font-size:13px}.htl .h{font-size:15px}}
+.phone .screen{position:relative}
+.snd{position:absolute;right:10px;bottom:12px;z-index:2;padding:7px 12px;border:0;border-radius:20px;background:rgba(0,0,0,.55);color:#fff;font:600 11px/1 var(--fl);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.snd.on{background:var(--accent)}
+.swirl{position:absolute;left:calc(100% - 60px);top:34%;width:170px;height:90px;transform:translateY(-50%);overflow:visible;z-index:3;pointer-events:none;opacity:0}
+.swirl path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px var(--accent2)) drop-shadow(0 0 18px var(--accent2))}
+.swirl.on{opacity:1;animation:swspin 1.6s cubic-bezier(.3,.7,.2,1) forwards}
+.swirl.on path{animation:swdraw 1.6s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes swdraw{to{stroke-dashoffset:0}}
+@keyframes swspin{0%{transform:translateY(-50%) rotate(-25deg) scale(.6)}100%{transform:translateY(-50%) rotate(0) scale(1)}}
+.rlab{left:calc(100% + 120px)}
+.rnav{display:flex;gap:10px;margin-top:16px}
+.rnav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+#offer .rnav button{border-color:rgba(255,255,255,.3);color:inherit}
+@media (max-width:1023px){
+  .rpromo{grid-template-columns:1fr;gap:28px;column-gap:0!important}
+  .swirl{left:50%;top:calc(100% - 150px);width:120px;height:64px;margin-left:-60px;transform:rotate(90deg)}
+  @keyframes swspin{0%{transform:rotate(65deg) scale(.6)}100%{transform:rotate(90deg) scale(1)}}
+  .rpromo .phwrap{padding-bottom:150px}
+  .rlab{left:0;right:0;top:calc(100% - 52px);width:auto;text-align:center;transform:none}
+  .rlab.on{animation-name:htlm}
+  .rnav{position:absolute;top:calc(100% - 150px);left:0;right:0;justify-content:space-between;margin:0;pointer-events:none}
+  .rnav button{pointer-events:auto}
+}
 
 .close{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:center}
 .close img{width:100%;max-width:400px;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
@@ -146,8 +260,8 @@ footer img{height:46px;width:auto}
 @media print{.r{opacity:1!important;transform:none!important;filter:none!important}.bar,.progress{display:none}}
 </style>
 <script data-goatcounter="https://kylezellner.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<link rel="preload" as="image" href="media/hero-3-t.jpg" media="(max-width: 767px), (orientation: portrait)">
-<link rel="preload" as="image" href="media/hero-3-w.jpg" media="(min-width: 768px) and (orientation: landscape)">
+<link rel="preload" as="image" href="media/hero-callie-t.jpg" media="(max-width: 767px), (orientation: portrait)">
+<link rel="preload" as="image" href="media/hero-callie-w.jpg" media="(min-width: 768px) and (orientation: landscape)">
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -157,41 +271,71 @@ footer img{height:46px;width:auto}
   <video id="hv" muted autoplay loop playsinline preload="auto"></video>
   <div class="shade"></div>
   <div class="copy"><div>
-    <h1 aria-label="Kyle Zellner x BEATUS"><span class="ln split">Kyle Zellner</span><span class="ln"><span class="ch x">&times;</span><span class="split">BEATUS</span></span></h1>
-    <p>I'm a content creator from the United States, and I'll be in Merligen from January 4th to 8th, 2027.</p>
+    <h1 aria-label="Collaboration Proposal x BEATUS"><span class="ln split">Collaboration Proposal</span><span class="ln"><span class="ch x">&times;</span><span class="split">BEATUS</span></span></h1>
   </div></div>
   <div class="cue">Scroll</div>
 </section>
 
 <section class="slide" id="who">
-  <div class="inner who">
-    <div class="reel r"><video muted loop playsinline preload="none" poster="media/kyle-yusef.jpg" style="background:url(media/kyle-yusef.jpg) center/cover" src="media/kyle-yusef.mp4"></video></div>
-    <div>
+  <div class="inner">
       <h2 class="r">Who's coming</h2>
-      <p class="lede r d1">I'll be there with Yusef, another content creator from the United States, and a videographer from our production&nbsp;team.</p>
-      <div class="stat r d2"><b><span data-count="1.2" data-dec="1">1.2</span>M+</b><span>combined following</span></div>
-      <div class="people r d3">
-        <div class="person"><span class="k">Kyle</span><a href="https://www.instagram.com/kyle.zellner/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/people/Kylezellner/61590668937779/" target="_blank" rel="noopener">Facebook</a></div>
-        <div class="person"><span class="k">Yusef</span><a href="https://www.instagram.com/yusefireown/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61581064614071" target="_blank" rel="noopener">Facebook</a><a href="https://x.com/yusefireown" target="_blank" rel="noopener">X</a><a href="https://www.tiktok.com/@yusefireown" target="_blank" rel="noopener">TikTok</a></div>
+      <p class="lede r d1">We're a professional content and production team, led by our creative director Callie, who's partnered with hotels in over 30 countries around the world. Yusef and I are extreme sports athletes showcasing locations worldwide, with a videographer and a full post-production team handling editing wherever we&nbsp;go.</p>
+      <div class="crew r d2">
+      <div class="pc"><a class="av" href="https://www.instagram.com/callie.rounds/" target="_blank" rel="noopener"><img src="media/avatar-callie.jpg" alt="Callie" width="150" height="150" loading="lazy"></a><span class="nm">Callie</span><span class="ti">Creative director</span><span class="hd">@callie.rounds</span><b class="fc">561K</b><span class="fl">followers</span><div class="pl"><a href="https://www.instagram.com/callie.rounds/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61555761849246" target="_blank" rel="noopener">Facebook</a></div></div>
+      <div class="pc"><a class="av" href="https://www.instagram.com/kyle.zellner/" target="_blank" rel="noopener"><img src="media/avatar-kyle.jpg" alt="Kyle" width="150" height="150" loading="lazy"></a><span class="nm">Kyle</span><span class="ti">Extreme sports athlete</span><span class="hd">@kyle.zellner</span><b class="fc">402K</b><span class="fl">followers</span><div class="pl"><a href="https://www.instagram.com/kyle.zellner/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/people/Kylezellner/61590668937779/" target="_blank" rel="noopener">Facebook</a></div></div>
+      <div class="pc"><a class="av" href="https://www.instagram.com/yusefireown/" target="_blank" rel="noopener"><img src="media/avatar-yusef.jpg" alt="Yusef" width="150" height="150" loading="lazy"></a><span class="nm">Yusef</span><span class="ti">Extreme sports athlete</span><span class="hd">@yusefireown</span><b class="fc">843K</b><span class="fl">followers</span><div class="pl"><a href="https://www.instagram.com/yusefireown/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61581064614071" target="_blank" rel="noopener">Facebook</a><a href="https://x.com/yusefireown" target="_blank" rel="noopener">X</a><a href="https://www.tiktok.com/@yusefireown" target="_blank" rel="noopener">TikTok</a></div></div>
       </div>
-    </div>
+      <div class="stat r d3"><b><span data-count="1.8" data-dec="1">1.8</span>M+</b><span>combined following</span></div>
   </div>
 </section>
 
 <section class="slide" id="offer">
   <div class="inner">
-    <h2 class="r">What we can offer</h2>
-    <div class="offer feat">
-    <div class="fp r"><img src="media/kyle-gavea.jpg" alt="" width="984" height="1476" loading="lazy"></div>
-    <div>
-    <div class="gets">
-      <div class="get r"><span class="big">2</span><p>professionally edited reels</p></div>
-      <div class="get r d1"><span class="big">15&ndash;20</span><p>high quality photos</p></div>
-      <div class="get r d2"><span class="big">+</span><p>stories from Yusef and me, tagging and promoting the&nbsp;hotel</p></div>
+    <h2 class="r">Deliverables</h2>
+    <div class="dv">
+      <div class="part promo">
+        <div class="phwrap"><div class="phone r"><div class="screen"><video muted playsinline preload="none" data-stories="[{&quot;f&quot;: &quot;story-3c&quot;, &quot;t&quot;: 0, &quot;h&quot;: &quot;Cyprianerhof Dolomit Resort&quot;, &quot;c&quot;: &quot;Italy&quot;}, {&quot;f&quot;: &quot;story-5c&quot;, &quot;t&quot;: 0, &quot;h&quot;: &quot;Vaquera House&quot;, &quot;c&quot;: &quot;Colorado, USA&quot;}, {&quot;f&quot;: &quot;story-6c&quot;, &quot;t&quot;: 0, &quot;h&quot;: &quot;Tratterhof Mountain Sky Hotel&quot;, &quot;c&quot;: &quot;Italy&quot;}, {&quot;f&quot;: &quot;story-4c&quot;, &quot;t&quot;: 0, &quot;h&quot;: &quot;Dusit Thani Himalayan Resort&quot;, &quot;c&quot;: &quot;Nepal&quot;}]" poster="media/story-3c-s.jpg" style="background:url(media/story-3c-s.jpg) center/cover" src="media/story-3c.mp4#t=0"></video></div></div><span class="saber" aria-hidden="true"></span><p class="htl" aria-live="polite"><span class="h"></span><span class="c"></span></p></div>
+        <div>
+          <span class="k r">Promotion</span>
+          <div class="get r d1"><span class="big">5&ndash;7</span><p>stories per creator</p></div>
+          <p class="lede r d2">Each of us will share daily stories tagging and promoting the hotel, showing what it&rsquo;s like from a first-person&nbsp;POV.</p>
+        </div>
+      </div>
+      <div class="part">
+        <span class="k r">High-quality assets</span>
+        <div class="gets">
+          <div class="get r"><span class="big">2</span><p>professionally edited reels featuring whichever parts of your hotel, activities or experiences you&rsquo;d like to highlight</p></div>
+          <div class="get r d1"><span class="big">15+</span><p>edited photos</p></div>
+          <div class="get r d2"><span class="big">All</span><p>raw video and photo content for your marketing channels</p></div>
+          <div class="get r d3"><span class="big">&infin;</span><p>unlimited usage, forever, on your website, Instagram, Facebook, TikTok and&nbsp;more</p></div>
+        </div>
+      </div>
+      <div class="part promo rpromo">
+        <div class="phwrap"><div class="phone r"><div class="screen"><video id="rv" muted playsinline preload="none" data-reels="[{&quot;f&quot;:&quot;reel-woody-spa-pool-jan2023&quot;,&quot;h&quot;:&quot;Hotel Santer&quot;,&quot;c&quot;:&quot;Italy&quot;},{&quot;f&quot;:&quot;reel-woody-spa-pool-jun2023&quot;,&quot;h&quot;:&quot;Hotel Santer&quot;,&quot;c&quot;:&quot;Italy&quot;},{&quot;f&quot;:&quot;reel-woody-rolls-royce-drive&quot;,&quot;h&quot;:&quot;Hotel Santer&quot;,&quot;c&quot;:&quot;Italy&quot;}]" poster="media/reel-woody-spa-pool-jan2023.jpg" src="media/reel-woody-spa-pool-jan2023.mp4"></video><button class="snd" type="button" aria-label="Sound on">Sound</button></div></div>
+          <svg class="swirl" viewBox="0 0 170 90" aria-hidden="true"><path pathLength="1" d="M2 45 C 28 45, 36 14, 60 14 C 84 14, 90 44, 74 56 C 60 66, 44 52, 56 36 C 70 18, 110 26, 168 45"/></svg>
+          <p class="htl rlab" aria-live="polite"><span class="h"></span><span class="c"></span></p>
+          <div class="rnav"><button type="button" class="rp" aria-label="Previous reel">&lsaquo;</button><button type="button" class="rn" aria-label="Next reel">&rsaquo;</button></div></div>
+        <div>
+          <span class="k r">Example reels</span>
+          <p class="lede r d1">Examples of the kind of reels you&rsquo;d get. Tap Sound to listen, arrows to switch.</p>
+        </div>
+      </div>
     </div>
-    <p class="lede r">The reels and photos are yours to keep and use on your social channels, website and in&nbsp;publications.</p>
-    </div>
-    </div>
+  </div>
+</section>
+
+<section class="slide" id="assets">
+  <div class="inner">
+    <h2 class="r">High-quality photo +<br> video assets</h2>
+    <p class="tw r">From our team</p>
+    <div class="car r"><div class="track">
+      <img src="media/team-11.jpg" alt="" width="729" height="550" loading="lazy" style="aspect-ratio:729/550">
+      <img src="media/team-01.jpg" alt="" width="900" height="1600" loading="lazy" style="aspect-ratio:900/1600">
+      <img src="media/team-02.jpg" alt="" width="1500" height="1062" loading="lazy" style="aspect-ratio:1500/1062">
+      <img src="media/team-03.jpg" alt="" width="1500" height="993" loading="lazy" style="aspect-ratio:1500/993">
+      <img src="media/team-06.jpg" alt="" width="1281" height="1600" loading="lazy" style="aspect-ratio:1281/1600">
+      <img src="media/team-08.jpg" alt="" width="1500" height="844" loading="lazy" style="aspect-ratio:1500/844">
+    </div><button class="cb prev" aria-label="Previous photo">&#8249;</button><button class="cb next" aria-label="Next photo">&#8250;</button></div>
   </div>
 </section>
 
@@ -199,9 +343,8 @@ footer img{height:46px;width:auto}
   <div class="inner close">
     <img class="r" src="media/portrait.jpg" alt="Kyle Zellner" loading="lazy">
     <div>
-      <h2 class="r">Let me know if this could&nbsp;work</h2>
+      <h2 class="r">We&rsquo;d love to work&nbsp;together</h2>
       <a class="btn r d1" href="mailto:management@kylezellner.com?subject=BEATUS%20x%20Kyle%20Zellner">management@kylezellner.com</a>
-      <div class="links r d2"><a href="https://kylezellner.com" target="_blank" rel="noopener">kylezellner.com</a><a href="https://www.instagram.com/kyle.zellner/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/people/Kylezellner/61590668937779/" target="_blank" rel="noopener">Facebook</a></div>
     </div>
   </div>
 </section>
@@ -213,7 +356,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const $=s=>document.querySelector(s);
 
-(function(){const v=$('#hv'),m=matchMedia('(max-width: 767px), (orientation: portrait)'),W='hero-3-w',T='hero-3-t';
+(function(){const v=$('#hv'),m=matchMedia('(max-width: 767px), (orientation: portrait)'),W='hero-callie-w',T='hero-callie-t';
   function set(){const t=m.matches?T:W;if(v.dataset.k===t)return;v.dataset.k=t;v.poster='media/'+t+'.jpg';
     if(reduced){v.removeAttribute('autoplay');return}
     v.src='media/'+t+'.mp4';const p=v.play();if(p&&p.catch)p.catch(()=>{})}
@@ -221,7 +364,7 @@ const $=s=>document.querySelector(s);
 
 function fitTitle(){const h=$('#hero h1');h.style.fontSize='100px';const box=h.parentNode.clientWidth;
   const w=Math.max(...[...h.querySelectorAll('.ln')].map(l=>l.getBoundingClientRect().width));
-  const cap=innerWidth<768?64:Math.min(128,innerHeight*.14);
+  const cap=innerWidth<768?34:Math.min(64,innerHeight*.075);
   h.style.fontSize=Math.min(cap,100*box/w*.97).toFixed(1)+'px'}
 fitTitle();addEventListener('resize',fitTitle);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTitle);
 
@@ -236,12 +379,32 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
   setTimeout(()=>{el.textContent=to.toFixed(dec)},dur+250)}),{threshold:.5});
 document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
 
-const clipSel='.reel video, .film video';
+const clipSel='.reel video, .film video, .phone video';
 if(matchMedia('(max-width: 767px)').matches)document.querySelectorAll('video[data-m]').forEach(v=>v.setAttribute('src',v.dataset.m));
-const pre=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const v=e.target;pre.unobserve(v);v.preload='auto';try{v.load()}catch(_){}}),{rootMargin:'150% 0px'});
+const pre=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const v=e.target;pre.unobserve(v);v.preload='auto';if(!v.dataset.stories){try{v.load()}catch(_){}}}),{rootMargin:'150% 0px'});
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
   if(e.isIntersecting&&!reduced){v.preload='auto';const p=v.play();if(p&&p.catch)p.catch(()=>{})}else{v.pause()}}),{threshold:.35});
 document.querySelectorAll(clipSel).forEach(v=>{pre.observe(v);vio.observe(v)});
+document.querySelectorAll('.car').forEach(c=>{const tr=c.querySelector('.track'),p=c.querySelector('.prev'),n=c.querySelector('.next');
+  const upd=()=>{p.disabled=tr.scrollLeft<8;n.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-8};
+  const step=d=>tr.scrollBy({left:d*tr.clientWidth*.8});p.onclick=()=>step(-1);n.onclick=()=>step(1);tr.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,300);upd()});
+document.querySelectorAll('video[data-reels]').forEach(v=>{const L=JSON.parse(v.dataset.reels),w=v.closest('.phwrap'),sw=w.querySelector('.swirl'),lab=w.querySelector('.rlab'),H=lab.querySelector('.h'),C=lab.querySelector('.c'),b=w.querySelector('.snd');let i=0;
+  const show=()=>{H.textContent=L[i].h;C.innerHTML=L[i].c;[sw,lab].forEach(el=>{el.classList.remove('on');void el.getBoundingClientRect();el.classList.add('on')})};
+  const go=k=>{i=(k+L.length)%L.length;v.poster='media/'+L[i].f+'.jpg';v.src='media/'+L[i].f+'.mp4';show();const p=v.play();if(p&&p.catch)p.catch(()=>{})};
+  let first=true;v.addEventListener('playing',()=>{if(first){first=false;show()}});v.addEventListener('ended',()=>go(i+1));
+  w.querySelector('.rp').onclick=()=>go(i-1);w.querySelector('.rn').onclick=()=>go(i+1);
+  b.onclick=()=>{v.muted=!v.muted;b.classList.toggle('on',!v.muted);b.textContent=v.muted?'Sound':'Mute';if(!v.muted){const p=v.play();if(p&&p.catch)p.catch(()=>{})}}});
+document.querySelectorAll('video[data-stories]').forEach(v=>{const L=JSON.parse(v.dataset.stories),w=v.closest('.phwrap');
+  const sab=w.querySelector('.saber'),lab=w.querySelector('.htl'),H=lab.querySelector('.h'),C=lab.querySelector('.c');let i=0,busy=false;
+  L.forEach(s=>{const x=new Image();x.src='media/'+s.f+'-s.jpg'});
+  const show=()=>{H.textContent=L[i].h;C.textContent=L[i].c;[sab,lab].forEach(el=>{el.classList.remove('on');void el.offsetWidth;el.classList.add('on')})};
+  const go=k=>{i=k;const s=L[i];v.poster='media/'+s.f+'-s.jpg';v.style.background='url(media/'+s.f+'-s.jpg) center/cover';v.src='media/'+s.f+'.mp4#t='+s.t;show();
+    const p=v.play();if(p&&p.catch)p.catch(()=>{})};
+  let vis=false;new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis&&v.paused&&!reduced){const p=v.play();if(p&&p.catch)p.catch(()=>{})}}),{threshold:.35}).observe(v);
+  v.addEventListener('canplay',()=>{if(vis&&v.paused&&!reduced){const p=v.play();if(p&&p.catch)p.catch(()=>{})}});
+  let first=true;v.addEventListener('playing',()=>{if(first){first=false;show()}});v.addEventListener('loadedmetadata',()=>{if(Math.abs(v.currentTime-L[i].t)>.3)v.currentTime=L[i].t});
+  v.addEventListener('timeupdate',()=>{if(busy||v.currentTime<L[i].t+2)return;busy=true;go((i+1)%L.length);setTimeout(()=>busy=false,400)});
+  v.addEventListener('ended',()=>go((i+1)%L.length));});
 
 const bar=$('#progress');
 function onScroll(){const h=document.documentElement,p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';sweep()}
@@ -263,7 +426,6 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
     gsap.fromTo('#hero .ch',{y:()=>-innerHeight*.8,rotation:()=>rnd(-40,40),opacity:0},{y:0,rotation:0,opacity:1,stagger:.032,duration:.9,ease:'power3.out',delay:.2,overwrite:'auto'});
   const settle=()=>gsap.set('#hero .ch',{x:0,y:0,rotation:0,opacity:1});
   gsap.delayedCall(2.8,settle);addEventListener('load',()=>gsap.delayedCall(2.8,settle));
-  gsap.from('#hero p',{opacity:0,y:20,duration:.9,delay:1.1});
 }else{
   document.querySelectorAll('#hero .ch').forEach(e=>e.style.opacity=1);
 }
