@@ -223,6 +223,9 @@ h1,h2,.lede,#hero p{text-wrap:balance}
   .offer.feat .get .big{font-size:44px;line-height:1}
   .offer.feat .get p{font-size:16px;max-width:none}
 }
+.phone .screen.tap{cursor:pointer}
+.phone .screen.tap:after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;z-index:2;pointer-events:none;
+  background:rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M8 5v14l11-7z'/%3E%3C/svg%3E") 54% 50%/28px no-repeat;box-shadow:0 0 0 1.5px rgba(255,255,255,.55)}
 
 .close{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:center}
 .close img{width:100%;max-width:400px;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
@@ -443,8 +446,13 @@ const clipSel='.reel video, .film video, .phone video';
 if(matchMedia('(max-width: 767px)').matches)document.querySelectorAll('video[data-m]').forEach(v=>v.setAttribute('src',v.dataset.m));
 const arm=v=>{if(v.dataset.src&&!v.getAttribute('src')){v.src=v.dataset.src;if(v.dataset.reels)JSON.parse(v.dataset.reels).forEach(s=>{new Image().src='media/'+s.f+'.jpg'})}};
 const pre=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const v=e.target;pre.unobserve(v);arm(v);v.preload='auto';{try{v.load()}catch(_){}}}),{rootMargin:'35% 0px'});
+const scr=v=>v.closest('.screen');
+const tryPlay=v=>{arm(v);if(!v.dataset.unmuted)v.muted=true;v.autoplay=true;v.preload='auto';const p=v.play();
+  if(p&&p.catch)p.catch(er=>{if(er&&er.name==='NotAllowedError'&&scr(v))scr(v).classList.add('tap')})};
+document.querySelectorAll('video').forEach(v=>v.addEventListener('playing',()=>{if(scr(v))scr(v).classList.remove('tap')}));
+document.querySelectorAll('.phone .screen').forEach(s=>s.addEventListener('click',ev=>{if(ev.target.closest('.snd'))return;const v=s.querySelector('video');if(v&&v.paused)tryPlay(v)}));
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
-  if(e.isIntersecting&&!reduced){arm(v);v.preload='auto';const p=v.play();if(p&&p.catch)p.catch(()=>{})}else{v.pause()}}),{threshold:.35});
+  if(e.isIntersecting&&!reduced){tryPlay(v)}else{v.pause()}}),{threshold:.35});
 document.querySelectorAll(clipSel).forEach(v=>{pre.observe(v);vio.observe(v)});
 document.querySelectorAll('.car').forEach(c=>{const tr=c.querySelector('.track'),p=c.querySelector('.prev'),n=c.querySelector('.next'),im=[...tr.querySelectorAll('img')],cm=c.querySelector('.cm'),th=c.querySelector('.cl i'),cn=c.querySelector('.cn b');let q=0;
   const upd=()=>{q=0;const max=tr.scrollWidth-tr.clientWidth,x=tr.scrollLeft;p.disabled=x<8;n.disabled=x>=max-8;
@@ -459,9 +467,12 @@ document.querySelectorAll('video[data-reels]').forEach(v=>{const L=JSON.parse(v.
   const go=k=>{i=(k+L.length)%L.length;v.poster='media/'+L[i].f+'.jpg';v.style.background='url(media/'+L[i].f+'.jpg) center/cover';v.src='media/'+L[i].f+'.mp4';show();const p=v.play();if(p&&p.catch)p.catch(()=>{})};
   let first=true;v.addEventListener('playing',()=>{if(first){first=false;show()}});v.addEventListener('ended',()=>go(i+1));
   w.querySelector('.rp').onclick=()=>go(i-1);w.querySelector('.rn').onclick=()=>go(i+1);
-  b.onclick=()=>{v.muted=!v.muted;b.classList.toggle('on',!v.muted);b.textContent=v.muted?'Sound':'Mute';if(!v.muted){const p=v.play();if(p&&p.catch)p.catch(()=>{})}}});
-(function(){let done=false;const go=()=>{if(done)return;done=true;document.querySelectorAll('video').forEach(v=>{const r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight&&v.paused){if(typeof arm==='function')arm(v);const p=v.play();if(p&&p.catch)p.catch(()=>{done=false})}})};
-  ['touchstart','touchend','click','scroll'].forEach(e=>addEventListener(e,()=>{done=false;go()},{passive:true}))})();
+  b.onclick=()=>{v.muted=!v.muted;if(v.muted){delete v.dataset.unmuted}else{v.dataset.unmuted='1'}b.classList.toggle('on',!v.muted);b.textContent=v.muted?'Sound':'Mute';if(!v.muted){const p=v.play();if(p&&p.catch)p.catch(()=>{})}}});
+(function(){const vis=v=>{const r=v.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};let unlocked=false;
+  const unlock=()=>{if(unlocked||reduced)return;unlocked=true;document.querySelectorAll('video').forEach(v=>{arm(v);if(!v.dataset.unmuted)v.muted=true;
+    if(vis(v)){tryPlay(v)}else{const p=v.play();if(p&&p.then)p.then(()=>{if(!vis(v))v.pause()}).catch(()=>{})}})};
+  ['touchend','click'].forEach(e=>addEventListener(e,unlock,{passive:true}));
+  addEventListener('scroll',()=>{if(reduced)return;document.querySelectorAll('video').forEach(v=>{if(vis(v)&&v.paused&&!v.ended)tryPlay(v)})},{passive:true})})();
 document.querySelectorAll('video[data-seq]').forEach(v=>{const L=JSON.parse(v.dataset.seq),st=+v.dataset.step||2,w=v.closest('.phwrap');
   const sab=w.querySelector('.saber'),lab=w.querySelector('.htl'),H=lab.querySelector('.h'),C=lab.querySelector('.c');let i=-1;
   const tick=()=>{const k=Math.floor(v.currentTime/st)%L.length;if(k===i)return;i=k;H.textContent=L[i].h;C.textContent=L[i].c;[sab,lab].forEach(el=>{el.classList.remove('on');void el.offsetWidth;el.classList.add('on')})};
