@@ -191,7 +191,7 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
 }
 @media print{.r{opacity:1!important;transform:none!important;filter:none!important}#canlayer,#fx,.bar,.progress,#alt{display:none}}
 
-/* 06 offer: standard block (Kyle Dec 11 2026) */
+/* 06 offer */
 .offer{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;margin-top:44px;padding:0;max-width:min(62rem,calc(100% - 250px))}
 .offer li{display:flex;gap:18px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);font-size:clamp(17px,1.45vw,20px);line-height:1.45}
 .offer li span{font-family:var(--hfont);font-weight:800;opacity:.55;min-width:1.4em}
@@ -242,10 +242,10 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
   <div class="inner">
     <p class="past r">Past projects: <em>Anker, Bumble, C4 Energy, DJI, Insta360</em></p>
     <div class="clips">
-      <div class="clip r"><video muted loop playsinline preload="none" poster="media/c4-heli.jpg" style="background:url(media/c4-heli.jpg) center/cover" src="media/c4-heli.mp4"></video><span>C4 Energy</span></div>
-      <div class="clip r d1"><video muted loop playsinline preload="none" poster="media/anker.jpg" style="background:url(media/anker.jpg) center/cover" src="media/anker.mp4"></video><span>Anker</span></div>
-      <div class="clip r d2"><video muted loop playsinline preload="none" poster="media/c4-balloon.jpg" style="background:url(media/c4-balloon.jpg) center/cover" src="media/c4-balloon.mp4"></video><span>C4 Energy</span></div>
-      <div class="clip r d3"><video muted loop playsinline preload="none" poster="media/dji-exits.jpg" style="background:url(media/dji-exits.jpg) center/cover" src="media/dji-exits.mp4"></video><span>DJI</span></div>
+      <div class="clip r"><video autoplay muted loop playsinline preload="none" poster="media/c4-heli.jpg" style="background:url(media/c4-heli.jpg) center/cover" src="media/c4-heli.mp4"></video><span>C4 Energy</span></div>
+      <div class="clip r d1"><video autoplay muted loop playsinline preload="none" poster="media/anker.jpg" style="background:url(media/anker.jpg) center/cover" src="media/anker.mp4"></video><span>Anker</span></div>
+      <div class="clip r d2"><video autoplay muted loop playsinline preload="none" poster="media/c4-balloon.jpg" style="background:url(media/c4-balloon.jpg) center/cover" src="media/c4-balloon.mp4"></video><span>C4 Energy</span></div>
+      <div class="clip r d3"><video autoplay muted loop playsinline preload="none" poster="media/dji-exits.jpg" style="background:url(media/dji-exits.jpg) center/cover" src="media/dji-exits.mp4"></video><span>DJI</span></div>
     </div>
   </div>
 </section>
@@ -261,7 +261,7 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 
 <!-- 05 -->
 <section id="wide">
-  <div class="frame"><video muted loop playsinline preload="none" poster="media/sunset-w.jpg" style="background:url(media/sunset-w.jpg) center/cover" src="media/sunset-w.mp4"></video></div>
+  <div class="frame"><video autoplay muted loop playsinline preload="none" poster="media/sunset-w.jpg" style="background:url(media/sunset-w.jpg) center/cover" src="media/sunset-w.mp4"></video></div>
 </section>
 
 <!-- 06 -->
@@ -446,5 +446,6 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
 })();
 addEventListener('load',()=>{if(window.ScrollTrigger)ScrollTrigger.refresh()});
 </script>
+<script>/* start visible clips on first touch or scroll (Low Power Mode iPhones) */(function(){function go(){document.querySelectorAll("video").forEach(function(v){var r=v.getBoundingClientRect();if(v.paused&&r.bottom>0&&r.top<innerHeight){var p=v.play();if(p&&p.catch)p.catch(function(){})}})}["touchstart","touchend","pointerdown","scroll","click"].forEach(function(e){addEventListener(e,go,{passive:true})})})();</script>
 </body>
 </html>
