@@ -222,9 +222,9 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
   <div class="inner">
     <p class="past r">Past projects: <em>Anker, Bumble, C4&nbsp;Energy, DJI, Insta360</em></p>
     <div class="clips">
-      <div class="clip r"><video autoplay muted loop playsinline preload="metadata" poster="media/bumble.jpg" src="media/bumble.mp4"></video><span>Bumble</span></div>
-      <div class="clip r d1"><video autoplay muted loop playsinline preload="metadata" poster="media/anker.jpg" src="media/anker.mp4"></video><span>Anker</span></div>
-      <div class="clip r d2"><video autoplay muted loop playsinline preload="metadata" poster="media/c4-heli.jpg" src="media/c4-heli.mp4"></video><span>C4&nbsp;Energy</span></div>
+      <div class="clip r"><video autoplay muted loop playsinline preload="none" poster="media/bumble.jpg" data-src="media/bumble.mp4"></video><span>Bumble</span></div>
+      <div class="clip r d1"><video autoplay muted loop playsinline preload="none" poster="media/anker.jpg" data-src="media/anker.mp4"></video><span>Anker</span></div>
+      <div class="clip r d2"><video autoplay muted loop playsinline preload="none" poster="media/c4-heli.jpg" data-src="media/c4-heli.mp4"></video><span>C4&nbsp;Energy</span></div>
     </div>
   </div>
 </section>
@@ -241,7 +241,7 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 
 <!-- 05 -->
 <section id="wide">
-  <div class="frame"><video autoplay muted loop playsinline preload="metadata" poster="media/sunset-w.jpg" src="media/sunset-w.mp4"></video></div>
+  <div class="frame"><video autoplay muted loop playsinline preload="none" poster="media/sunset-w.jpg" data-src="media/sunset-w.mp4"></video></div>
 </section>
 
 <!-- 06 -->
@@ -456,6 +456,6 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
 })();
 addEventListener('load',()=>{if(window.ScrollTrigger)ScrollTrigger.refresh()});
 </script>
-<script>/* start visible clips on first touch or scroll (Low Power Mode iPhones) */(function(){function go(){document.querySelectorAll("video").forEach(function(v){var r=v.getBoundingClientRect();if(v.paused&&r.bottom>0&&r.top<innerHeight){var p=v.play();if(p&&p.catch)p.catch(function(){})}})}["touchstart","touchend","pointerdown","scroll","click"].forEach(function(e){addEventListener(e,go,{passive:true})})})();</script>
+<script>/* clips load one screen ahead; first touch or scroll starts visible clips (Low Power Mode iPhones) */(function(){function load(v){if(!v.getAttribute("src")&&v.dataset.src)v.src=v.dataset.src}var lio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);lio.unobserve(e.target)}})},{rootMargin:"0px 0px 100% 0px"});document.querySelectorAll("video[data-src]").forEach(function(v){lio.observe(v)});function go(){document.querySelectorAll("video").forEach(function(v){var r=v.getBoundingClientRect();if(v.paused&&r.bottom>0&&r.top<innerHeight){load(v);var p=v.play();if(p&&p.catch)p.catch(function(){})}})}["touchstart","touchend","pointerdown","scroll","click"].forEach(function(e){addEventListener(e,go,{passive:true})})})();</script>
 </body>
 </html>
