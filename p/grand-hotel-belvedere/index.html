@@ -218,6 +218,11 @@ h1,h2,.lede,#hero p{text-wrap:balance}
   #who h2{display:none}    #who .lede,#who .who>div>p:first-child{margin-top:0}
 }
 @media (min-width:768px) and (orientation:portrait){#hero{padding-top:72px}}
+@media (max-width:767px){
+    .offer.feat .get,.offer.feat .get+.get{grid-template-columns:76px minmax(0,1fr);gap:16px;padding:22px 0}
+  .offer.feat .get .big{font-size:44px;line-height:1}
+  .offer.feat .get p{font-size:16px;max-width:none}
+}
 
 .close{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:center}
 .close img{width:100%;max-width:400px;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
@@ -251,16 +256,16 @@ footer .fm{color:var(--ink);text-decoration:underline;text-underline-offset:3px;
   .stat{margin-top:34px}.stat b{font-size:72px}
   .person{gap:0 18px}.person .k{min-width:70px}
   .gets{grid-template-columns:1fr}
-  .get,.get+.get{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;padding:20px 0;border-left:0;border-bottom:1px solid rgba(255,255,255,.16)}
-  .get .big{font-size:52px}
-  .get p{margin-top:0;font-size:16px}
+  .get,.get+.get{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:baseline;padding:20px 0;border-left:0;border-bottom:1px solid rgba(255,255,255,.16)}
+  .get .big{font-size:44px;line-height:1}
+  .get p{margin-top:0;font-size:16px;max-width:none}
   #offer .lede{margin-top:30px}
   .film{margin-top:36px}
   .photos{grid-template-columns:1fr!important;gap:10px;margin-top:10px}
   .offer{margin-top:36px}
   .offer.feat{grid-template-columns:1fr;gap:28px}
-  .offer.feat .get,.offer.feat .get+.get{grid-template-columns:132px minmax(0,1fr);gap:14px;padding:20px 0}
-  .offer.feat .get .big{font-size:48px}
+  .offer.feat .get,.offer.feat .get+.get{grid-template-columns:84px minmax(0,1fr);gap:14px;padding:20px 0}
+  .offer.feat .get .big{font-size:44px;line-height:1}
   #assets h2{white-space:normal;font-size:min(10vw,44px)}
   #assets h2 br{display:inline}
   .close{grid-template-columns:1fr;gap:28px}
@@ -308,7 +313,7 @@ footer .fm{color:var(--ink);text-decoration:underline;text-underline-offset:3px;
     <h2 class="r">Deliverables</h2>
     <div class="dv">
       <div class="part promo">
-        <div class="phwrap"><div class="phone r"><div class="screen"><video muted loop playsinline preload="none" data-seq="[{&quot;h&quot;: &quot;Cyprianerhof Dolomit Resort&quot;, &quot;c&quot;: &quot;Italy&quot;}, {&quot;h&quot;: &quot;Vaquera House&quot;, &quot;c&quot;: &quot;Colorado, USA&quot;}, {&quot;h&quot;: &quot;Tratterhof Mountain Sky Hotel&quot;, &quot;c&quot;: &quot;Italy&quot;}, {&quot;h&quot;: &quot;Dusit Thani Himalayan Resort&quot;, &quot;c&quot;: &quot;Nepal&quot;}]" data-step="2" poster="media/stories-loop.jpg" style="background:url(media/stories-loop.jpg) center/cover" src="media/stories-loop.mp4"></video></div></div><span class="saber" aria-hidden="true"></span><p class="htl" aria-live="polite"><span class="h"></span><span class="c"></span></p></div>
+        <div class="phwrap"><div class="phone r"><div class="screen"><video autoplay muted loop playsinline preload="none" data-seq="[{&quot;h&quot;: &quot;Cyprianerhof Dolomit Resort&quot;, &quot;c&quot;: &quot;Italy&quot;}, {&quot;h&quot;: &quot;Vaquera House&quot;, &quot;c&quot;: &quot;Colorado, USA&quot;}, {&quot;h&quot;: &quot;Tratterhof Mountain Sky Hotel&quot;, &quot;c&quot;: &quot;Italy&quot;}, {&quot;h&quot;: &quot;Dusit Thani Himalayan Resort&quot;, &quot;c&quot;: &quot;Nepal&quot;}]" data-step="2" poster="media/stories-loop.jpg" style="background:url(media/stories-loop.jpg) center/cover" src="media/stories-loop.mp4"></video></div></div><span class="saber" aria-hidden="true"></span><p class="htl" aria-live="polite"><span class="h"></span><span class="c"></span></p></div>
         <div>
           <span class="k r">Promotion</span>
           <div class="get r d1"><span class="big">5&ndash;7</span><p>stories per creator</p></div>
@@ -325,13 +330,13 @@ footer .fm{color:var(--ink);text-decoration:underline;text-underline-offset:3px;
         </div>
       </div>
       <div class="part promo rpromo">
-        <div class="phwrap"><div class="phone r"><div class="screen"><video id="rv" style="background:url(media/reel-woody-spa-pool-jan2023.jpg) center/cover" muted playsinline preload="none" data-reels="[{&quot;f&quot;:&quot;reel-woody-spa-pool-jan2023&quot;,&quot;h&quot;:&quot;Hotel Santer&quot;,&quot;c&quot;:&quot;Italy&quot;},{&quot;f&quot;:&quot;reel-woody-spa-pool-jun2023&quot;,&quot;h&quot;:&quot;Hotel Santer&quot;,&quot;c&quot;:&quot;Italy&quot;},{&quot;f&quot;:&quot;reel-woody-rolls-royce-drive&quot;,&quot;h&quot;:&quot;Hotel Santer&quot;,&quot;c&quot;:&quot;Italy&quot;}]" poster="media/reel-woody-spa-pool-jan2023.jpg" src="media/reel-woody-spa-pool-jan2023.mp4"></video><button class="snd" type="button" aria-label="Sound on">Sound</button></div></div>
+        <div class="phwrap"><div class="phone r"><div class="screen"><video id="rv" autoplay style="background:url(media/reel-santre-1.jpg) center/cover" muted playsinline preload="none" data-reels="[{&quot;f&quot;: &quot;reel-santre-1&quot;, &quot;h&quot;: &quot;Santre&quot;, &quot;c&quot;: &quot;Dolomites, Italy&quot;}, {&quot;f&quot;: &quot;reel-santre-2&quot;, &quot;h&quot;: &quot;Santre&quot;, &quot;c&quot;: &quot;Dolomites, Italy&quot;}, {&quot;f&quot;: &quot;reel-santre-3&quot;, &quot;h&quot;: &quot;Santre&quot;, &quot;c&quot;: &quot;Dolomites, Italy&quot;}]" poster="media/reel-santre-1.jpg" src="media/reel-santre-1.mp4"></video><button class="snd" type="button" aria-label="Sound on">Sound</button></div></div>
           <svg class="swirl" viewBox="0 0 170 90" aria-hidden="true"><path pathLength="1" d="M2 45 C 28 45, 36 14, 60 14 C 84 14, 90 44, 74 56 C 60 66, 44 52, 56 36 C 70 18, 110 26, 168 45"/></svg>
           <p class="htl rlab" aria-live="polite"><span class="h"></span><span class="c"></span></p>
           <div class="rnav"><button type="button" class="rp" aria-label="Previous reel">&lsaquo;</button><button type="button" class="rn" aria-label="Next reel">&rsaquo;</button></div></div>
         <div>
           <span class="k r">Example reels</span>
-          <p class="lede r d1">Examples of the kind of reels you&rsquo;d get. Tap Sound to listen, arrows to switch.</p>
+          <p class="lede r d1">Here are a few examples of the reels you&rsquo;d get.</p>
         </div>
       </div>
     </div>
@@ -343,12 +348,12 @@ footer .fm{color:var(--ink);text-decoration:underline;text-underline-offset:3px;
     <h2 class="r">High-quality photo +<br> video assets</h2>
     <p class="tw r">From our team</p>
     <div class="car r"><div class="track">
-      <img src="media/team-11.jpg" alt="" width="729" height="550" loading="lazy" style="aspect-ratio:729/550">
-      <img src="media/team-01.jpg" alt="" width="900" height="1600" loading="lazy" style="aspect-ratio:900/1600">
-      <img src="media/team-02.jpg" alt="" width="1500" height="1062" loading="lazy" style="aspect-ratio:1500/1062">
-      <img src="media/team-03.jpg" alt="" width="1500" height="993" loading="lazy" style="aspect-ratio:1500/993">
-      <img src="media/team-06.jpg" alt="" width="1281" height="1600" loading="lazy" style="aspect-ratio:1281/1600">
-      <img src="media/team-08.jpg" alt="" width="1500" height="844" loading="lazy" style="aspect-ratio:1500/844">
+      <img src="media/santre-1.jpg" alt="" width="1280" height="1600" loading="lazy" style="aspect-ratio:1280/1600">
+      <img src="media/santre-2.jpg" alt="" width="1280" height="1600" loading="lazy" style="aspect-ratio:1280/1600">
+      <img src="media/santre-3.jpg" alt="" width="900" height="1600" loading="lazy" style="aspect-ratio:900/1600">
+      <img src="media/santre-4.jpg" alt="" width="1280" height="1600" loading="lazy" style="aspect-ratio:1280/1600">
+      <img src="media/santre-5.jpg" alt="" width="900" height="1600" loading="lazy" style="aspect-ratio:900/1600">
+      <img src="media/santre-6.jpg" alt="" width="900" height="1600" loading="lazy" style="aspect-ratio:900/1600">
     </div><button class="cb prev" aria-label="Previous photo">&#8249;</button><button class="cb next" aria-label="Next photo">&#8250;</button></div>
   </div>
 </section>
@@ -408,6 +413,8 @@ document.querySelectorAll('video[data-reels]').forEach(v=>{const L=JSON.parse(v.
   let first=true;v.addEventListener('playing',()=>{if(first){first=false;show()}});v.addEventListener('ended',()=>go(i+1));
   w.querySelector('.rp').onclick=()=>go(i-1);w.querySelector('.rn').onclick=()=>go(i+1);
   b.onclick=()=>{v.muted=!v.muted;b.classList.toggle('on',!v.muted);b.textContent=v.muted?'Sound':'Mute';if(!v.muted){const p=v.play();if(p&&p.catch)p.catch(()=>{})}}});
+(function(){let done=false;const go=()=>{if(done)return;done=true;document.querySelectorAll('video').forEach(v=>{const r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight&&v.paused){const p=v.play();if(p&&p.catch)p.catch(()=>{done=false})}})};
+  ['touchstart','touchend','click','scroll'].forEach(e=>addEventListener(e,()=>{done=false;go()},{passive:true}))})();
 document.querySelectorAll('video[data-seq]').forEach(v=>{const L=JSON.parse(v.dataset.seq),st=+v.dataset.step||2,w=v.closest('.phwrap');
   const sab=w.querySelector('.saber'),lab=w.querySelector('.htl'),H=lab.querySelector('.h'),C=lab.querySelector('.c');let i=-1;
   const tick=()=>{const k=Math.floor(v.currentTime/st)%L.length;if(k===i)return;i=k;H.textContent=L[i].h;C.textContent=L[i].c;[sab,lab].forEach(el=>{el.classList.remove('on');void el.offsetWidth;el.classList.add('on')})};
