@@ -142,11 +142,11 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
   .lede{max-width:30rem}
   .ideas,.ideas.two{grid-template-columns:1fr}
   .art{aspect-ratio:16/9}
-  .lane #reach .inner,.lane .past,.lane #together .inner,.lane #ideas h2,.lane #ideas .lede,.lane .close .lede,.lane .ideas,.lane .clips{padding-right:112px}
+  .lane #reach .inner,.lane .past,.lane #together .inner,.lane #ideas h2,.lane #ideas .lede,#ideas .offer,.lane .close .lede,.lane .ideas,.lane .clips{padding-right:112px}
 }
 @media (max-width:767px){
   :root{--gut:20px}
-  .lane #reach .inner,.lane .past,.lane #together .inner,.lane #ideas h2,.lane #ideas .lede,.lane .close .lede,.lane .ideas{padding-right:88px}
+  .lane #reach .inner,.lane .past,.lane #together .inner,.lane #ideas h2,.lane #ideas .lede,#ideas .offer,.lane .close .lede,.lane .ideas{padding-right:88px}
   .bar{height:56px}.bar .me{font-size:11px}.bar .brand img{height:var(--logohp)}.bar .brand{font-size:15px}
   .slide{padding:76px var(--gut)}
   #hero h1{font-size:var(--h1p)}
@@ -180,6 +180,15 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
   #obj .streaks{display:none}
 }
 @media print{.r{opacity:1!important;transform:none!important;filter:none!important}#objlayer,#fx,.bar,.progress,.road{display:none}}
+
+/* 06 offer: standard block (Kyle Dec 11 2026) */
+.offer{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;margin-top:44px;padding:0;max-width:min(62rem,calc(100% - 250px))}
+.offer li{display:flex;gap:18px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);font-size:clamp(17px,1.45vw,20px);line-height:1.45}
+.offer li span{font-family:var(--hfont);font-weight:800;opacity:.55;min-width:1.4em}
+.offer-img{margin:44px 0 0;max-width:min(62rem,calc(100% - 250px))}.offer-img img{width:100%;height:auto;display:block;border-radius:var(--rad)}
+@media (max-width:1023px){.offer{grid-template-columns:1fr;max-width:none}.offer-img{max-width:none}}
+@media (max-width:767px){.offer{margin-top:28px}.offer li{padding:14px 0;gap:14px}}
+footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body class="lane">
@@ -245,22 +254,16 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
 <!-- 06 -->
 <section class="slide" id="ideas">
   <div class="inner">
-    <h2 class="r">A few places we could start</h2>
-    <p class="lede r d1">These are starting points. We'd shape the final idea together.</p>
-    <div class="ideas">
-      <div class="idea r">
-        <div class="art a1" aria-hidden="true"><span class="num">1</span><svg class="gb" viewBox="0 0 100 100"><use href="#globeart"/></svg><svg class="pn" viewBox="0 0 24 34"><use href="#pinart" fill="#000"/><circle cx="12" cy="11.5" r="4" fill="#fff"/></svg></div>
-        <p>Landing a jump somewhere new and posting it from the landing area, already online with&nbsp;Airalo.</p>
-      </div>
-      <div class="idea r d1">
-        <div class="art a2" aria-hidden="true"><span class="num">2</span><div class="bars"><i></i><i></i><i></i><i></i></div></div>
-        <p>Arriving in a new country and heading straight to the dropzone, already&nbsp;connected.</p>
-      </div>
-      <div class="idea r d2">
-        <div class="art a3" aria-hidden="true"><span class="num">3</span><svg viewBox="0 0 24 34"><use href="#pinart" fill="#ffc906"/><circle cx="12" cy="11.5" r="4" fill="#fff"/></svg><svg viewBox="0 0 24 34"><use href="#pinart" fill="#f08441"/><circle cx="12" cy="11.5" r="4" fill="#fff"/></svg><svg viewBox="0 0 24 34"><use href="#pinart" fill="#e0434d"/><circle cx="12" cy="11.5" r="4" fill="#fff"/></svg><svg viewBox="0 0 24 34"><use href="#pinart" fill="#c64a61"/><circle cx="12" cy="11.5" r="4" fill="#fff"/></svg><svg viewBox="0 0 24 34"><use href="#pinart" fill="#a75584"/><circle cx="12" cy="11.5" r="4" fill="#fff"/></svg></div>
-        <p>Jumping in different countries, and Airalo is how I'm online in every&nbsp;one.</p>
-      </div>
-    </div>
+    <h2 class="r">What I can make for&nbsp;you</h2>
+    <p class="lede r d1">For Airalo, I'd film a jump trip to a new country, online from the moment I&nbsp;land.</p>
+    <ol class="offer">
+      <li class="r"><span>1</span>A cinematic ad with Airalo built into the&nbsp;shoot</li>
+      <li class="r d1"><span>2</span>A cinematic reel telling the story of how we use&nbsp;Airalo</li>
+      <li class="r d2"><span>3</span>A skydive with your product in&nbsp;hand</li>
+      <li class="r d3"><span>4</span>UGC videos for your&nbsp;page</li>
+      <li class="r d3"><span>5</span>High-quality&nbsp;photos</li>
+      <li class="r d3"><span>6</span>Product placement in my own&nbsp;content</li>
+    </ol>
   </div>
 </section>
 
@@ -276,7 +279,7 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
   </div>
 </section>
 
-<footer>Kyle Zellner</footer>
+<footer>Kyle Zellner · <a href="mailto:kylezellner2@gmail.com">kylezellner2@gmail.com</a></footer>
 
 <script>
 const CFG={"bw": 100, "bh": 130, "mode": "globe", "desk": 1.1, "tab": 0.95, "phone": 0.74, "intro": "pop", "confetti": true, "burst": ["#ffc906", "#f08441", "#e0434d", "#a75584", "#ff8832"], "places": ["Switzerland", "Brazil", "USA", "Sweden", "Turkey", "Lithuania", "South Africa", "Mexico"]};
