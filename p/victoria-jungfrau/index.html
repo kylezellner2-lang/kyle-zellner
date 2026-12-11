@@ -256,7 +256,7 @@ footer .fm{color:var(--ink);text-decoration:underline;text-underline-offset:3px;
   .stat{margin-top:34px}.stat b{font-size:72px}
   .person{gap:0 18px}.person .k{min-width:70px}
   .gets{grid-template-columns:1fr}
-  .get,.get+.get{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:baseline;padding:20px 0;border-left:0;border-bottom:1px solid rgba(255,255,255,.16)}
+  .get,.get+.get{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;min-height:96px;padding:20px 0;border-left:0;border-bottom:1px solid rgba(255,255,255,.16)}
   .get .big{font-size:44px;line-height:1}
   .get p{margin-top:0;font-size:16px;max-width:none}
   #offer .lede{margin-top:30px}
@@ -264,7 +264,9 @@ footer .fm{color:var(--ink);text-decoration:underline;text-underline-offset:3px;
   .photos{grid-template-columns:1fr!important;gap:10px;margin-top:10px}
   .offer{margin-top:36px}
   .offer.feat{grid-template-columns:1fr;gap:28px}
-  .offer.feat .get,.offer.feat .get+.get{grid-template-columns:84px minmax(0,1fr);gap:14px;padding:20px 0}
+  .offer.feat .get,.offer.feat .get+.get{grid-template-columns:84px minmax(0,1fr);gap:14px;padding:20px 0;align-items:center;min-height:96px}
+  .get .big{display:flex;align-items:center;height:48px;line-height:1}
+  #offer .gets{grid-auto-rows:1fr}    .get p{line-height:1.45}
   .offer.feat .get .big{font-size:44px;line-height:1}
   #assets h2{white-space:normal;font-size:min(10vw,44px)}
   #assets h2 br{display:inline}
