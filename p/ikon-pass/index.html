@@ -131,7 +131,7 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
   #alt{display:none}
   .stats{gap:30px}
   .stat>span{max-width:11rem}
-  #reach .inner,.past,#together .inner,#ideas h2,#ideas .lede,.close .lede{padding-right:106px}
+  #reach .inner,.past,#together .inner,#ideas h2,#ideas .lede,#ideas .offer,.close .lede{padding-right:106px}
   .clips{max-width:none;padding-right:106px}
   #canhome{height:32vh}
   .idea .t{padding:16px 16px 20px}
@@ -141,7 +141,7 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
 }
 @media (max-width:767px){
   :root{--gut:20px}
-  #reach .inner,.past,#together .inner,#ideas h2,#ideas .lede,.close .lede{padding-right:88px}
+  #reach .inner,.past,#together .inner,#ideas h2,#ideas .lede,#ideas .offer,.close .lede{padding-right:88px}
   .bar{height:56px}.bar .me{font-size:12px}.bar img{height:28px}
   .slide{padding:76px var(--gut)}
   #hero h1{font-size:min(10.6vw,56px)}
@@ -177,6 +177,14 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
   #can .streaks{display:none}
 }
 @media print{.r{opacity:1!important;transform:none!important;filter:none!important}#canlayer,#fx,.bar,.progress,#alt{display:none}}
+
+/* 06 offer: standard block (Kyle Dec 11 2026) */
+.offer{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;margin-top:44px;padding:0;max-width:min(62rem,calc(100% - 250px))}
+.offer li{display:flex;gap:18px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);font-size:clamp(17px,1.45vw,20px);line-height:1.45}
+.offer li span{font-family:var(--hfont);font-weight:800;opacity:.55;min-width:1.4em}
+.offer-img{margin:44px 0 0;max-width:min(62rem,calc(100% - 250px))}.offer-img img{width:100%;height:auto;display:block;border-radius:var(--rad)}
+@media (max-width:1023px){.offer{grid-template-columns:1fr;max-width:none}.offer-img{max-width:none}}
+@media (max-width:767px){.offer{margin-top:28px}.offer li{padding:14px 0;gap:14px}}
 </style>
 <script data-goatcounter="https://kylezellner.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="preload" as="image" href="media/hero-3-t.jpg" media="(max-width: 767px), (orientation: portrait)">
@@ -243,26 +251,16 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
 <!-- 06 -->
 <section class="slide" id="ideas">
   <div class="inner">
-    <h2 class="r">A few places we could start</h2>
-    <p class="lede r d1">We can take this as far as we want to.</p>
-    <div class="ideas">
-      <div class="idea r">
-        <div class="v"><video muted loop playsinline preload="none" poster="media/ski-pov.jpg" style="background:url(media/ski-pov.jpg) center/cover" src="media/ski-pov.mp4"></video></div>
-        <div class="t"><h3><i>1</i>Jump in, ski down</h3>
-        <p>I skydive in over one of your mountains, land on the snow and ski the rest of the way down.</p></div>
-      </div>
-      <div class="idea r d1">
-        <div class="v"><video muted loop playsinline preload="none" poster="media/ski-chair.jpg" style="background:url(media/ski-chair.jpg) center/cover" src="media/ski-chair.mp4"></video></div>
-        <div class="t"><h3><i>2</i>One pass, wherever I am</h3>
-        <p>A cinematic edit of me using the pass in different places, with skiing and snowboarding clips. I'm heading to Switzerland, so I could ski your mountains there.</p></div>
-      </div>
-      <div class="idea r d2">
-        <div class="v"><video muted loop playsinline preload="none" poster="media/ski-flip.jpg" style="background:url(media/ski-flip.jpg) center/cover" src="media/ski-flip.mp4"></video></div>
-        <div class="t"><h3><i>3</i>Back on skis</h3>
-        <p>I was throwing backflips on skis as a kid, years before I ever jumped out of a plane. I'd love to film going back to it on one of your mountains.</p></div>
-      </div>
-    </div>
-    <p class="lede last r">Happy to start working on something together.</p>
+    <h2 class="r">What we can make&nbsp;together</h2>
+    <p class="lede r d1">For Ikon Pass, I'd shoot on your mountains in Switzerland this&nbsp;winter.</p>
+    <ol class="offer">
+      <li class="r"><span>1</span>A cinematic ad with the Ikon Pass built into the&nbsp;shoot</li>
+      <li class="r d1"><span>2</span>A cinematic reel telling the story of how we use the Ikon&nbsp;Pass</li>
+      <li class="r d2"><span>3</span>A skydive with your product in&nbsp;hand</li>
+      <li class="r d3"><span>4</span>UGC videos for your&nbsp;page</li>
+      <li class="r d3"><span>5</span>High-quality&nbsp;photos</li>
+      <li class="r d3"><span>6</span>Product placement in my own&nbsp;content</li>
+    </ol>
   </div>
 </section>
 

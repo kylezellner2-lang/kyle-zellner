@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kyle Zellner x OUKITECH NEO</title>
+<title>Kyle Zellner x OUKITEL NEO</title>
 <meta name="claude:search" content="A scrolling pitch deck from an adventure content creator to a 360 camera brand. A small camera spins down the page past past-project clips and three video ideas for travel, an invisible selfie stick and reframing one take into many angles. Dark navy with orange and sky blue accents, vertical video cards and a contact section.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* OUKITECH's own palette, taken from their NEO creator brief (Dec 2026): navy #0e2a44, body #3d5166, greys #75879a / #a6b4c2,
+/* OUKITEL's own palette, taken from their NEO creator brief (Dec 2026): navy #0e2a44, body #3d5166, greys #75879a / #a6b4c2,
    orange-red #e2541f, sky blue #03a1ea, logo green #64b53c. Their type is OPPOSans; Inter is the free stand-in. */
 :root{--bg:#fff;--soft:#f4f8fb;--sky:#eaf6fd;--navy:#0e2a44;--fg:#0e2a44;--body:#3d5166;--mute:#75879a;--blue:#03a1ea;--orange:#e2541f;--green:#64b53c;--line:rgba(14,42,68,.1);--gut:32px;--lane:0px;
   --f:"Inter","OPPOSans",system-ui,-apple-system,sans-serif}
@@ -31,7 +31,7 @@ section[id]{scroll-margin-top:56px}
 .bar .me span{color:var(--orange);margin-left:10px;font-weight:400}
 .bar img{height:17px;width:auto}
 
-/* the NEO: the real product (OUKITECH's own render, four sides) built as a 3D object that turns all the way round */
+/* the NEO: the real product (OUKITEL's own render, four sides) built as a 3D object that turns all the way round */
 #canlayer{position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:none}
 #can{position:absolute;left:0;top:0;width:84px;height:210px;margin:-105px 0 0 -42px;opacity:0;will-change:transform,opacity;perspective:900px}
 #can .spin{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
@@ -187,6 +187,14 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
   .r{opacity:1;transform:none;filter:none}
 }
 @media print{.r{opacity:1!important;transform:none!important;filter:none!important}#canlayer,#fx,.bar,.progress{display:none}}
+
+/* 06 offer: standard block (Kyle Dec 11 2026) */
+.offer{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;margin-top:44px;padding:0;max-width:min(62rem,calc(100% - 250px))}
+.offer li{display:flex;gap:18px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);font-size:clamp(17px,1.45vw,20px);line-height:1.45}
+.offer li span{font-family:var(--hfont);font-weight:800;opacity:.55;min-width:1.4em}
+.offer-img{margin:44px 0 0;max-width:min(62rem,calc(100% - 250px))}.offer-img img{width:100%;height:auto;display:block;border-radius:var(--rad)}
+@media (max-width:1023px){.offer{grid-template-columns:1fr;max-width:none}.offer-img{max-width:none}}
+@media (max-width:767px){.offer{margin-top:28px}.offer li{padding:14px 0;gap:14px}}
 </style>
 <script data-goatcounter="https://kylezellner.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="preload" as="image" href="media/hero-3-t.jpg" media="(max-width: 767px), (orientation: portrait)">
@@ -195,7 +203,7 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
 <body>
 <canvas id="fx"></canvas>
 <div class="progress" id="progress"></div>
-<header class="bar"><div class="me">Kyle Zellner<span>&times;</span></div><img src="media/oukitech-logo.png" alt="OUKITECH" width="900" height="109"></header>
+<header class="bar"><div class="me">Kyle Zellner<span>&times;</span></div><img src="media/oukitech-logo.png" alt="OUKITEL" width="900" height="109"></header>
 
 <div id="canlayer" aria-hidden="true"><div id="can">
   <div class="spin">
@@ -212,7 +220,7 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
   <div class="shade"></div>
   <div id="canhome"></div>
   <div class="copy"><div>
-    <h1 aria-label="Kyle Zellner x OUKITECH NEO"><span class="ln split">Kyle Zellner</span><span class="ln"><span class="ch x">&times;</span> <span class="split">OUKITECH NEO</span></span></h1>
+    <h1 aria-label="Kyle Zellner x OUKITEL NEO"><span class="ln split">Kyle Zellner</span><span class="ln"><span class="ch x">&times;</span> <span class="split">OUKITEL NEO</span></span></h1>
     <p>I'm an extreme sports content creator from San Diego. I jump out of anything that flies, and I film it for brands.</p>
   </div></div>
   <div class="cue">Scroll</div>
@@ -243,7 +251,7 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
 <!-- 04 -->
 <section class="slide" id="together">
   <div class="inner">
-    <h2 class="r">How I'd work with OUKITECH</h2>
+    <h2 class="r">How I'd work with OUKITEL</h2>
     <p class="lede r d1">I'd love to do this as a partnership. We plan it together, and I take it from idea to finished film: choreographed, cinematic camera work and an edit with real flow.</p>
   </div>
 </section>
@@ -256,27 +264,16 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
 <!-- 06 -->
 <section class="slide" id="ideas">
   <div class="inner">
-    <h2 class="r">A few places we could start</h2>
-    <p class="lede r d1">We can take this as far as we want to.</p>
-    <div class="ideas">
-      <div class="idea r">
-        <div class="v"><video muted loop playsinline preload="none" poster="media/idea-travel.jpg" style="background:url(media/idea-travel.jpg) center/cover" src="media/idea-travel.mp4"></video></div>
-        <div class="t"><h3><i>1</i>One trip, one&nbsp;camera</h3>
-        <p>A trip where the only camera I bring is the NEO in my&nbsp;pocket.</p></div>
-      </div>
-      <div class="idea r d1">
-        <div class="v"><video muted loop playsinline preload="none" poster="media/idea-stick.jpg" style="background:url(media/idea-stick.jpg) center/cover" src="media/idea-stick.mp4"></video></div>
-        <div class="t"><h3><i>2</i>The invisible selfie stick</h3>
-        <p>It looks like someone was filming me, then I show it was just me and the&nbsp;NEO.</p></div>
-      </div>
-      <div class="idea r d2">
-        <div class="v"><video muted loop playsinline preload="none" poster="media/idea-angle.jpg" style="background:url(media/idea-angle.jpg) center/cover" src="media/idea-angle.mp4"></video></div>
-        <div class="t"><h3><i>3</i>Film once, pick the angle&nbsp;later</h3>
-        <p>One take, then I pick the angles in the&nbsp;edit.</p></div>
-      </div>
-    </div>
-    <p class="lede last r">We could do one of these as a Reel, all three, or a dedicated YouTube&nbsp;video.</p>
-    <p class="lede r">Happy to start working on something&nbsp;together.</p>
+    <h2 class="r">What we can make&nbsp;together</h2>
+    <p class="lede r d1">For OUKITEL, I'd film skydives and heli jumps in Switzerland with the NEO as my only&nbsp;camera.</p>
+    <ol class="offer">
+      <li class="r"><span>1</span>A cinematic ad with the NEO built into the&nbsp;shoot</li>
+      <li class="r d1"><span>2</span>A cinematic reel telling the story of how we use the&nbsp;NEO</li>
+      <li class="r d2"><span>3</span>A skydive with the NEO in&nbsp;hand</li>
+      <li class="r d3"><span>4</span>UGC videos for your&nbsp;page</li>
+      <li class="r d3"><span>5</span>High-quality&nbsp;photos</li>
+      <li class="r d3"><span>6</span>Product placement in my own&nbsp;content</li>
+    </ol>
   </div>
 </section>
 
@@ -286,7 +283,7 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
     <img class="r" src="media/portrait.jpg" alt="Kyle Zellner" loading="lazy">
     <div>
       <div class="head"><h2 class="r">Let's talk</h2><div id="slot"></div></div>
-      <a class="btn" href="mailto:management@kylezellner.com?subject=OUKITECH%20NEO%20x%20Kyle%20Zellner">management@kylezellner.com</a>
+      <a class="btn" href="mailto:kylezellner2@gmail.com?subject=OUKITEL%20NEO%20x%20Kyle%20Zellner">kylezellner2@gmail.com</a>
       <div class="links"><a class="site" href="https://kylezellner.com">kylezellner.com</a><a class="site" href="https://www.instagram.com/kyle.zellner/">Instagram</a><a class="site" href="https://www.facebook.com/people/Kylezellner/61590668937779/">Facebook</a></div>
     </div>
   </div>
@@ -333,7 +330,7 @@ const bar=$('#progress');
 function onScroll(){const h=document.documentElement,p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';sweep()}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-/* burst in OUKITECH colours when the NEO lands */
+/* burst in OUKITEL colours when the NEO lands */
 const FX=(function(){
   const cv=$('#fx'),cx=cv.getContext('2d');let W,H,D,P=[],running=false;const COL=['#03a1ea','#64b53c','#e2541f','#bfe6fa'];
   function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0)}

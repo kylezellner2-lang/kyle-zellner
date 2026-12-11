@@ -147,13 +147,13 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
   #alt{display:none}
   .stats{gap:30px}
   .stat>span{max-width:11rem}
-  #reach .inner,.past,#together .inner,#ideas h2,#ideas .lede,.close .lede{padding-right:106px}
+  #reach .inner,.past,#together .inner,#ideas h2,#ideas .lede,#ideas .offer,.close .lede{padding-right:106px}
   .ideas{grid-template-columns:1fr 1fr}
   .lede{max-width:30rem}
 }
 @media (max-width:767px){
   :root{--gut:20px}
-  #reach .inner,.past,#together .inner,#ideas h2,#ideas .lede,.close .lede{padding-right:88px}
+  #reach .inner,.past,#together .inner,#ideas h2,#ideas .lede,#ideas .offer,.close .lede{padding-right:88px}
   .bar{height:56px}.bar .me{font-size:11px}.bar img{height:14px}
   .slide{padding:76px var(--gut)}
   #hero h1{font-size:min(11.4vw,56px)}
@@ -187,6 +187,14 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
   #can .streaks{display:none}
 }
 @media print{.r{opacity:1!important;transform:none!important;filter:none!important}#canlayer,#fx,.bar,.progress,#alt{display:none}}
+
+/* 06 offer: standard block (Kyle Dec 11 2026) */
+.offer{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;margin-top:44px;padding:0;max-width:min(62rem,calc(100% - 250px))}
+.offer li{display:flex;gap:18px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);font-size:clamp(17px,1.45vw,20px);line-height:1.45}
+.offer li span{font-family:var(--hfont);font-weight:800;opacity:.55;min-width:1.4em}
+.offer-img{margin:44px 0 0;max-width:min(62rem,calc(100% - 250px))}.offer-img img{width:100%;height:auto;display:block;border-radius:var(--rad)}
+@media (max-width:1023px){.offer{grid-template-columns:1fr;max-width:none}.offer-img{max-width:none}}
+@media (max-width:767px){.offer{margin-top:28px}.offer li{padding:14px 0;gap:14px}}
 </style>
 <script data-goatcounter="https://kylezellner.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="preload" as="image" href="media/hero-3-t.jpg" media="(max-width: 767px)">
@@ -256,18 +264,16 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
 <!-- 06 -->
 <section class="slide" id="ideas">
   <div class="inner">
-    <h2 class="r">A few places we could start</h2>
-    <p class="lede r d1">These are starting points. We'd shape the final idea together.</p>
-    <div class="ideas">
-      <div class="idea r">
-        <div class="art st1" aria-hidden="true"><span class="num">1</span><span class="door"><i></i><i></i><i></i></span><img src="media/hat.webp" alt="" loading="lazy"></div>
-        <p>A Stetson on for the whole jump, from the plane through freefall to the landing.</p>
-      </div>
-      <div class="idea r d1">
-        <div class="art st2" aria-hidden="true"><span class="num">2</span><span class="cano"><svg viewBox="0 0 100 60" aria-hidden="true"><path d="M6 22 C20 4 80 4 94 22 L88 26 C70 16 30 16 12 26 Z" fill="#3f1e1f" stroke="#3f1e1f" stroke-width="1"/><g stroke="rgba(60,55,55,.55)" stroke-width=".5" fill="none"><path d="M12 25 L46 69"/><path d="M30 19 L48 69"/><path d="M70 19 L52 69"/><path d="M88 25 L54 69"/></g></svg></span><img src="media/hat.webp" alt="" loading="lazy"></div>
-        <p>Not playing it safe: the story of leaving a sales job to jump full time.</p>
-      </div>
-    </div>
+    <h2 class="r">What we can make&nbsp;together</h2>
+    <p class="lede r d1">For Stetson, I'd film a jump day with the hat on, from the plane to the&nbsp;landing.</p>
+    <ol class="offer">
+      <li class="r"><span>1</span>A cinematic ad with Stetson built into the&nbsp;shoot</li>
+      <li class="r d1"><span>2</span>A cinematic reel telling the story of how we use&nbsp;Stetson</li>
+      <li class="r d2"><span>3</span>A skydive with your product in&nbsp;hand</li>
+      <li class="r d3"><span>4</span>UGC videos for your&nbsp;page</li>
+      <li class="r d3"><span>5</span>High-quality&nbsp;photos</li>
+      <li class="r d3"><span>6</span>Product placement in my own&nbsp;content</li>
+    </ol>
   </div>
 </section>
 
