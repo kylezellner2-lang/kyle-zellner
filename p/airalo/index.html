@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
 <style>
-:root{--gut:32px;--bg:#faf5f2;--fg:#000000;--mute:#656565;--line:rgba(0,0,0,.1);--card:#ffffff;--arta:#fff6ee;--artb:#ffe3cd;--stroke:rgba(255,136,50,.75);--btnbg:#000000;--btnfg:#ffffff;--lede:#2a2a2a;--accent:#ff8832;--statc:#000000;--barbg:#faf5f2;--barfg:#000000;--hf:'Alexandria',Helvetica,sans-serif;--bf:'Satoshi',-apple-system,Helvetica,sans-serif;--hw:700;--ht:none;--hlh:1.06;--hls:-.03em;--lw:400;--h2:clamp(32px,4vw,60px);--h2w:18ch;--h2p:clamp(30px,8.2vw,42px);--h1d:min(6.6vw,12.5vh,114px);--h1p:min(10.6vw,52px);--stat:clamp(52px,6.6vw,100px);--statp:62px;--rad:20px;--ow:100px;--oh:130px;--oar:100/130;--oshadow:rgba(224,67,77,.3);--slotw:64px;--slotwp:50px;--logoh:24px;--logohp:20px;}
+:root{--gut:32px;--bg:#faf5f2;--fg:#000000;--mute:#656565;--line:rgba(0,0,0,.1);--card:#ffffff;--arta:#fff6ee;--artb:#ffe3cd;--stroke:rgba(255,136,50,.75);--btnbg:#000000;--btnfg:#ffffff;--lede:#2a2a2a;--accent:#ff8832;--statc:#000000;--barbg:#faf5f2;--barfg:#000000;--hf:'Alexandria',Helvetica,sans-serif;--bf:'Satoshi',-apple-system,Helvetica,sans-serif;--hw:700;--ht:none;--hlh:1.06;--hls:-.03em;--lw:400;--h2:clamp(32px,4vw,60px);--h2w:18ch;--h2p:clamp(30px,8.2vw,42px);--h1d:min(5.4vw,10.4vh,94px);--h1p:min(9vw,44px);--stat:clamp(52px,6.6vw,100px);--statp:62px;--rad:20px;--ow:100px;--oh:130px;--oar:100/130;--oshadow:rgba(224,67,77,.3);--slotw:64px;--slotwp:50px;--logoh:24px;--logohp:20px;}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--fg);font-family:var(--bf);font-weight:400;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -150,11 +150,11 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
   .lede{max-width:30rem}
   .ideas,.ideas.two{grid-template-columns:1fr}
   .art{aspect-ratio:16/9}
-  .lane #reach .inner,.lane .past,.lane #together .inner,.lane #ideas h2,.lane #ideas .lede,#ideas .offer,.lane .close .lede,.lane .ideas,.lane .clips{padding-right:112px}
+  .lane #reach .inner,.lane .past,.lane #together .inner,.lane #ideas h2,.lane #ideas .lede,.lane #ideas .offer,.lane #proposal .inner,.lane .close .lede,.lane .ideas,.lane .clips{padding-right:112px}
 }
 @media (max-width:767px){
   :root{--gut:20px}
-  .lane #reach .inner,.lane .past,.lane #together .inner,.lane #ideas h2,.lane #ideas .lede,#ideas .offer,.lane .close .lede,.lane .ideas{padding-right:88px}
+  .lane #reach .inner,.lane .past,.lane #together .inner,.lane #ideas h2,.lane #ideas .lede,.lane #ideas .offer,.lane #proposal .inner,.lane .close .lede,.lane .ideas{padding-right:88px}
   .bar{height:56px}.bar .me{font-size:11px}.bar .brand img{height:var(--logohp)}.bar .brand{font-size:15px}
   .slide{padding:76px var(--gut)}
   #hero h1{font-size:var(--h1p)}
@@ -196,7 +196,11 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
 .offer-img{margin:44px 0 0;max-width:min(62rem,calc(100% - 250px))}.offer-img img{width:100%;height:auto;display:block;border-radius:var(--rad)}
 @media (max-width:1023px){.offer{grid-template-columns:1fr;max-width:none}.offer-img{max-width:none}}
 @media (max-width:767px){.offer{margin-top:28px}.offer li{padding:14px 0;gap:14px}}
+.offer.steps{grid-template-columns:1fr;max-width:min(36rem,calc(100% - 250px))}
+@media (max-width:1023px){.offer.steps{max-width:none}}
 footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:767px) and (max-height:620px){#objhome{top:24%;height:22vh}}
+@media (max-width:340px){h2{font-size:26px}}
 </style>
 </head>
 <body class="lane">
@@ -217,7 +221,7 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
   <div id="objhome"></div>
   <div class="copy"><div>
     <h1 aria-label="Kyle Zellner x Airalo"><span class="ln split">Kyle Zellner</span><span class="ln split">&times; Airalo</span></h1>
-    <p>I'm an extreme sports content creator from San Diego. I jump out of anything that flies, and I film it for brands.</p>
+    <p>I'm an extreme sports content creator based in San Diego. I partner with brands to create content people actually&nbsp;watch.</p>
   </div></div>
   <div class="cue">Scroll</div>
 </section>
@@ -235,7 +239,7 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 <!-- 03 -->
 <section class="slide" id="work">
   <div class="inner">
-    <p class="past r">Past projects: <em>Anker, Bumble, C4&nbsp;Energy, DJI, Insta360</em></p>
+    <p class="past r"><em>Past projects</em></p>
     <div class="clips">
       <div class="clip r"><video autoplay muted loop playsinline preload="none" poster="media/bumble.jpg" data-src="media/bumble.mp4"></video><span>Bumble</span></div>
       <div class="clip r d1"><video autoplay muted loop playsinline preload="none" poster="media/anker.jpg" data-src="media/anker.mp4"></video><span>Anker</span></div>
@@ -248,9 +252,8 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 <section class="slide" id="together">
   <div class="inner">
     <h2 class="r">How I'd work with Airalo</h2>
-    <p class="lede r d1">I'm constantly traveling around for skydiving, and the first thing I need in a new destination is&nbsp;connection.</p>
-    <p class="lede r d2">I'd love to partner with Airalo. We can plan a unique concept together, and I'll deliver a choreographed, cinematic&nbsp;film.</p>
-    <p class="lede r d3">Happy to start working on something together.</p>
+    <p class="lede r d1">I'd love to partner with Airalo. We can plan a unique concept together and create something that fits your&nbsp;brand.</p>
+    <p class="lede r d2">Happy to start working on something together.</p>
   </div>
 </section>
 
@@ -263,14 +266,25 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 <section class="slide" id="ideas">
   <div class="inner">
     <h2 class="r">What I&nbsp;offer</h2>
-    <p class="lede r d1">For Airalo, I'd film a jump trip to a new country, online from the moment I&nbsp;land.</p>
     <ol class="offer">
-      <li class="r"><span>1</span>A cinematic ad with Airalo built into the&nbsp;shoot</li>
-      <li class="r d1"><span>2</span>A cinematic reel telling the story of how we use&nbsp;Airalo</li>
-      <li class="r d2"><span>3</span>A skydive with your product in&nbsp;hand</li>
-      <li class="r d3"><span>4</span>UGC videos for your&nbsp;page</li>
-      <li class="r d3"><span>5</span>High-quality&nbsp;photos</li>
-      <li class="r d3"><span>6</span>Product placement in my own&nbsp;content</li>
+      <li class="r"><span>1</span>Cinematic advertisements featuring your&nbsp;brand</li>
+      <li class="r d1"><span>2</span>Cinematic reels that tell your brand's&nbsp;story</li>
+      <li class="r d2"><span>3</span>Product placement in my skydives and&nbsp;content</li>
+      <li class="r d3"><span>4</span>Custom stunts built around your&nbsp;brand</li>
+      <li class="r d3"><span>5</span>UGC videos for your&nbsp;pages</li>
+      <li class="r d3"><span>6</span>High-quality photography</li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide" id="proposal">
+  <div class="inner">
+    <h2 class="r">A custom proposal for&nbsp;Airalo</h2>
+    <p class="lede r d1">Every partnership starts with your goals. Tell me what matters most to Airalo right now and the budget you have in mind, and I'll put together a custom proposal for&nbsp;you.</p>
+    <ol class="offer steps">
+      <li class="r d1"><span>1</span>Share your goals and&nbsp;budget</li>
+      <li class="r d2"><span>2</span>I send a custom&nbsp;proposal</li>
+      <li class="r d3"><span>3</span>We plan it together and&nbsp;create</li>
     </ol>
   </div>
 </section>
@@ -358,7 +372,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
   ScrollTrigger.config({ignoreMobileResize:true});
   const rnd=gsap.utils.random,I=CFG.intro;
   const tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=90%',scrub:1,pin:true,anticipatePin:1}});
-  tl.to('#hero p, #hero .cue',{opacity:0,duration:.2},0);
+  const later=f=>gsap.delayedCall(2.1,f);later(()=>tl.to('#hero p, #hero .cue',{opacity:0,duration:.2},0));
   if(I==='fall'){
     gsap.from('#hero .ch',{y:()=>-innerHeight*.8,rotation:()=>rnd(-50,50),opacity:0,stagger:.035,duration:.9,ease:'power3.out',delay:.2});
     tl.fromTo('#hero .ch',{y:0,x:0,rotation:0,opacity:1},{y:()=>-innerHeight*rnd(.7,1.2),x:()=>rnd(-120,120),rotation:()=>rnd(-120,120),opacity:0,stagger:{each:.02,from:'random'},ease:'power2.in',duration:.6,immediateRender:false},.05);
@@ -370,7 +384,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
     tl.fromTo('#hero .ch',{x:0,opacity:1},{x:(i)=>i*14,opacity:0,stagger:{each:.012,from:'end'},ease:'power1.in',duration:.6,immediateRender:false},.05);
   }else if(I==='pop'){
     gsap.from('#hero .wd',{scale:.2,opacity:0,y:40,stagger:.12,duration:.8,ease:'back.out(2.2)',delay:.2});
-    tl.fromTo('#hero .wd',{scale:1,opacity:1,y:0},{scale:.6,opacity:0,y:()=>-innerHeight*.3,stagger:.06,ease:'power2.in',duration:.6,immediateRender:false},.05);
+    later(()=>tl.fromTo('#hero .wd',{scale:1,opacity:1,y:0},{scale:.6,opacity:0,y:()=>-innerHeight*.3,stagger:.06,ease:'power2.in',duration:.6,immediateRender:false},.05));
   }else if(I==='drive'){
     gsap.from('#hero .wd',{x:()=>-innerWidth,skewX:-18,duration:.9,stagger:.12,ease:'power3.out',delay:.2});
     tl.fromTo('#hero .wd',{x:0,skewX:0,opacity:1},{x:()=>innerWidth,skewX:-18,opacity:0,stagger:.06,ease:'power2.in',duration:.6,immediateRender:false},.05);
