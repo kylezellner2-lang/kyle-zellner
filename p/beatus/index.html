@@ -275,11 +275,47 @@ footer .fm{color:var(--ink);text-decoration:underline;text-underline-offset:3px;
   .btn{padding:0 22px;font-size:14px;letter-spacing:.08em}
   footer{font-size:12px}
 }
+.stat>span{font-family:var(--fl);font-weight:600;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.crew .pc{opacity:0;transform:translateY(16px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.crew.in .pc{opacity:1;transform:none}
+.crew.in .pc:nth-child(2){transition-delay:.12s}.crew.in .pc:nth-child(3){transition-delay:.24s}.crew.in .pc:nth-child(4){transition-delay:.36s}
+.get p{text-wrap:pretty}
+.cm{display:flex;align-items:center;gap:16px;margin-top:18px}
+.cl{position:relative;flex:1;height:2px;border-radius:2px;background:var(--line);overflow:hidden}
+.cl i{position:absolute;left:0;top:0;height:100%;width:20%;border-radius:2px;background:var(--accent);will-change:transform}
+.cn{display:none;font-family:var(--fl);font-weight:600;font-size:12px;letter-spacing:.18em;color:var(--mute);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.cn b{font-weight:600;color:var(--ink)}
+.cb{top:calc(50% - 10px)}
+@media (max-width:1023px){
+    .rnav{top:calc((100% - 150px)/2 - 20px)}
+}
+@media (min-width:768px) and (max-width:1023px){
+  .rnav{left:50%;right:auto;width:416px;margin-left:-208px}
+}
+@media (max-width:767px){
+    .slide{padding-top:64px;padding-bottom:64px}
+    .pc .pl{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:0 6px;margin-top:8px}
+  .pc .pl a{min-height:28px;font-size:11px}
+    #who .stat{margin-top:28px;padding-top:28px;border-top:1px solid var(--line);flex-direction:column;align-items:center;gap:10px;text-align:center}
+  .stat>span{font-size:12px}
+    #offer .gets .get,#offer .gets .get+.get{padding:20px 0}
+    .car .track{overscroll-behavior-x:contain}
+  .car img{scroll-snap-stop:always}
+  .car img{object-position:var(--pm,50% 50%)}    .cm{padding:0 var(--gut);margin-top:16px}
+  .cn{display:block}
+    #contact{padding-top:0}
+  #contact .inner{padding-top:56px;border-top:1px solid var(--line)}
+  .close{justify-items:center;text-align:center}
+  .close img{max-width:240px}
+  #contact h2{margin-left:auto;margin-right:auto}
+}
+@media (max-width:480px){.htl .h{font-size:18px}}
+@media (max-width:340px){.rnav button{width:34px;height:34px;font-size:20px}}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
-  .r{opacity:1;transform:none;filter:none}
+  .r,.crew .pc{opacity:1;transform:none;filter:none}
 }
-@media print{.r{opacity:1!important;transform:none!important;filter:none!important}.bar,.progress{display:none}}
+@media print{.r,.crew .pc{opacity:1!important;transform:none!important;filter:none!important}.bar,.progress,.cm{display:none}}
 </style>
 <script data-goatcounter="https://kylezellner.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="preload" as="image" href="media/hero-callie-w.jpg">
@@ -299,8 +335,8 @@ footer .fm{color:var(--ink);text-decoration:underline;text-underline-offset:3px;
 
 <section class="slide" id="who">
   <div class="inner">
-      <h2 class="r">Who's coming</h2>
-      <p class="lede r d1">We're a professional content and production team, led by our creative director Callie, who's partnered with hotels in over 30 countries around the world. Yusef and I are extreme sports athletes showcasing locations worldwide, with a videographer and a full post-production team handling editing wherever we&nbsp;go.</p>
+      <h2 class="r">Who&rsquo;s coming</h2>
+      <p class="lede r d1">We&rsquo;re a professional content and production team, led by our creative director Callie, who&rsquo;s partnered with hotels in over 30 countries around the world. Yusef and I are extreme sports athletes showcasing locations worldwide, with a videographer and a full post-production team handling editing wherever we&nbsp;go.</p>
       <div class="crew r d2">
       <div class="pc"><a class="av" href="https://www.instagram.com/callie.rounds/" target="_blank" rel="noopener"><img src="media/avatar-callie.jpg" alt="Callie" width="150" height="150" loading="lazy"></a><span class="nm">Callie</span><span class="ti">Creative director</span><span class="hd">@callie.rounds</span><b class="fc">561K</b><span class="fl">followers</span><div class="pl"><a href="https://www.instagram.com/callie.rounds/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61555761849246" target="_blank" rel="noopener">Facebook</a></div></div>
       <div class="pc"><a class="av" href="https://www.instagram.com/kyle.zellner/" target="_blank" rel="noopener"><img src="media/avatar-kyle.jpg" alt="Kyle" width="150" height="150" loading="lazy"></a><span class="nm">Kyle</span><span class="ti">Extreme sports athlete</span><span class="hd">@kyle.zellner</span><b class="fc">402K</b><span class="fl">followers</span><div class="pl"><a href="https://www.instagram.com/kyle.zellner/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/people/Kylezellner/61590668937779/" target="_blank" rel="noopener">Facebook</a></div></div>
@@ -351,13 +387,13 @@ footer .fm{color:var(--ink);text-decoration:underline;text-underline-offset:3px;
     <p class="tw r">From our team</p>
     <div class="car r"><div class="track">
       <img src="media/team-01.jpg" alt="" width="900" height="1600" loading="lazy" style="aspect-ratio:900/1600">
-      <img src="media/team-03.jpg" alt="" width="1500" height="993" loading="lazy" style="aspect-ratio:1500/993">
+      <img src="media/team-03.jpg" alt="" width="1500" height="993" loading="lazy" style="aspect-ratio:1500/993;--pm:76% 50%">
       <img src="media/team-06.jpg" alt="" width="1281" height="1600" loading="lazy" style="aspect-ratio:1281/1600">
       <img src="media/team-02.jpg" alt="" width="1500" height="1062" loading="lazy" style="aspect-ratio:1500/1062">
       <img src="media/santre-1.jpg" alt="" width="1280" height="1600" loading="lazy" style="aspect-ratio:1280/1600">
       <img src="media/team-09.jpg" alt="" width="1500" height="844" loading="lazy" style="aspect-ratio:1500/844">
       <img src="media/santre-pool-overhead.jpg" alt="" width="720" height="1280" loading="lazy" style="aspect-ratio:720/1280">
-    </div><button class="cb prev" aria-label="Previous photo">&#8249;</button><button class="cb next" aria-label="Next photo">&#8250;</button></div>
+    </div><button class="cb prev" aria-label="Previous photo">&#8249;</button><button class="cb next" aria-label="Next photo">&#8250;</button><div class="cm" aria-hidden="true"><span class="cl"><i></i></span><span class="cn"><b>1</b> / 7</span></div></div>
   </div>
 </section>
 
@@ -407,9 +443,14 @@ const pre=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
   if(e.isIntersecting&&!reduced){v.preload='auto';const p=v.play();if(p&&p.catch)p.catch(()=>{})}else{v.pause()}}),{threshold:.35});
 document.querySelectorAll(clipSel).forEach(v=>{pre.observe(v);vio.observe(v)});
-document.querySelectorAll('.car').forEach(c=>{const tr=c.querySelector('.track'),p=c.querySelector('.prev'),n=c.querySelector('.next');
-  const upd=()=>{p.disabled=tr.scrollLeft<8;n.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-8};
-  const step=d=>tr.scrollBy({left:d*tr.clientWidth*.8});p.onclick=()=>step(-1);n.onclick=()=>step(1);tr.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,300);upd()});
+document.querySelectorAll('.car').forEach(c=>{const tr=c.querySelector('.track'),p=c.querySelector('.prev'),n=c.querySelector('.next'),im=[...tr.querySelectorAll('img')],cm=c.querySelector('.cm'),th=c.querySelector('.cl i'),cn=c.querySelector('.cn b');let q=0;
+  const upd=()=>{q=0;const max=tr.scrollWidth-tr.clientWidth,x=tr.scrollLeft;p.disabled=x<8;n.disabled=x>=max-8;
+    if(!cm||!im.length)return;if(max<=0){cm.style.visibility='hidden';return}cm.style.visibility='';
+    const f=tr.clientWidth/tr.scrollWidth,k=clamp(x/max);th.style.width=(f*100).toFixed(2)+'%';th.style.transform='translateX('+(k*(1/f-1)*100).toFixed(2)+'%)';
+    let a=im.length-1;if(x<max-2){let d=1e9;im.forEach((el,j)=>{const g=Math.abs(el.offsetLeft-im[0].offsetLeft-x);if(g<d){d=g;a=j}})}
+    cn.textContent=a+1};
+  const step=d=>tr.scrollBy({left:d*tr.clientWidth*.8});p.onclick=()=>step(-1);n.onclick=()=>step(1);
+  tr.addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(upd)},{passive:true});['resize','load'].forEach(ev=>addEventListener(ev,upd));setTimeout(upd,300);upd()});
 document.querySelectorAll('video[data-reels]').forEach(v=>{const L=JSON.parse(v.dataset.reels),w=v.closest('.phwrap'),sw=w.querySelector('.swirl'),lab=w.querySelector('.rlab'),H=lab.querySelector('.h'),C=lab.querySelector('.c'),b=w.querySelector('.snd');let i=0;
   const show=()=>{H.textContent=L[i].h;C.innerHTML=L[i].c;[sw,lab].forEach(el=>{el.classList.remove('on');void el.getBoundingClientRect();el.classList.add('on')})};
   const go=k=>{i=(k+L.length)%L.length;v.poster='media/'+L[i].f+'.jpg';v.style.background='url(media/'+L[i].f+'.jpg) center/cover';v.src='media/'+L[i].f+'.mp4';show();const p=v.play();if(p&&p.catch)p.catch(()=>{})};
