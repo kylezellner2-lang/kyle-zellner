@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-:root{--gut:32px;--bg:#0d0d0d;--fg:#fcfcfc;--mute:#9a9a9a;--line:rgba(255,255,255,.1);--card:#1b1b1b;--arta:#333333;--artb:#171717;--stroke:rgba(0,144,185,.7);--btnbg:#0090b9;--btnfg:#ffffff;--lede:rgba(255,255,255,.86);--accent:#0090b9;--statc:#0090b9;--barbg:#0d0d0d;--barfg:#fcfcfc;--hf:'Josefin Sans',Futura,sans-serif;--bf:'Inter',-apple-system,Helvetica,sans-serif;--hw:700;--ht:uppercase;--hlh:1.04;--hls:.02em;--lw:300;--h2:clamp(34px,4.2vw,64px);--h2w:17ch;--h2p:clamp(31px,8.8vw,44px);--h1d:min(6.6vw,12.5vh,116px);--h1p:min(10.6vw,52px);--stat:clamp(54px,7vw,106px);--statp:64px;--rad:10px;--ow:200px;--oh:101.6px;--oar:900/457;--oshadow:rgba(0,144,185,.45);--slotw:150px;--slotwp:110px;--logoh:20px;--logohp:17px;}
+:root{--gut:32px;--bg:#0d0d0d;--fg:#fcfcfc;--mute:#9a9a9a;--line:rgba(255,255,255,.1);--card:#1b1b1b;--arta:#333333;--artb:#171717;--stroke:rgba(0,144,185,.7);--btnbg:#0090b9;--btnfg:#ffffff;--lede:rgba(255,255,255,.86);--accent:#0090b9;--statc:#0090b9;--barbg:#0d0d0d;--barfg:#fcfcfc;--hf:'Josefin Sans',Futura,sans-serif;--bf:'Inter',-apple-system,Helvetica,sans-serif;--hw:700;--ht:uppercase;--hlh:1.04;--hls:.02em;--lw:300;--h2:clamp(34px,4.2vw,64px);--h2w:17ch;--h2p:clamp(31px,8.8vw,44px);--h1d:min(5.4vw,10.2vh,95.1px);--h1p:min(8.7vw,42.6px);--stat:clamp(54px,7vw,106px);--statp:64px;--rad:10px;--ow:200px;--oh:101.6px;--oar:900/457;--oshadow:rgba(0,144,185,.45);--slotw:150px;--slotwp:110px;--logoh:20px;--logohp:17px;}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--fg);font-family:var(--bf);font-weight:400;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -77,24 +77,55 @@ p,.stat>span{text-wrap:pretty}
 .stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:48px;max-width:68%}
 .stat b{display:block;font-size:var(--stat);line-height:1;font-variant-numeric:tabular-nums;color:var(--statc)}
 .stat>span{display:block;margin-top:14px;color:var(--mute);font-size:15px;max-width:14rem}
+.social{display:flex;align-items:center;gap:10px;align-self:start;height:var(--stat)}
+.social a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:var(--mute);box-shadow:inset 0 0 0 1px var(--line);transition:color .2s,box-shadow .2s,transform .2s}
+.social a:hover{color:var(--fg);box-shadow:inset 0 0 0 1px var(--mute);transform:translateY(-2px)}
+.social a:focus-visible,.clip .play:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.social svg{width:20px;height:20px}
 
 /* 03 past work */
 #work{padding-top:0}
 .past{color:var(--mute);font-size:16px}
 .past em{font-style:normal;color:var(--fg);font-weight:600}
+.bn{white-space:nowrap}
+@media (max-width:340px){.bn{white-space:normal}}
+@media (max-width:767px){#proposal h2{text-wrap:balance}}
 .clips{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
 .clip{position:relative;aspect-ratio:9/16;border-radius:var(--rad);overflow:hidden;background:#0c0c0c;box-shadow:0 0 0 1px var(--line);color:#fff}
 .clip:nth-child(2){transform:translateY(44px)}
 .clip video{width:100%;height:100%;object-fit:cover}
 .clip:after{content:"";position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,0));pointer-events:none}
 .clip span{position:absolute;left:16px;bottom:14px;z-index:1;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.clip .play{position:absolute;inset:0;z-index:2;width:100%;height:100%;border:0;border-radius:inherit;background:none;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.clip .play i{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .2s ease}
+.clip .play:hover i{transform:scale(1.07)}
+.clip .play svg{width:26px;height:26px}
+.clip .play .pa{display:none}
+.clip.playing .play i{left:auto;right:12px;top:12px;margin:0;width:40px;height:40px}
+.clip.playing .play svg{width:16px;height:16px}
+.clip.playing .play .pl{display:none}
+.clip.playing .play .pa{display:block}
 #work .inner{padding-bottom:44px}
 
-/* 05 wide clip grows to full width */
-#wide{padding:0}
-#wide .frame{position:relative;z-index:4;width:100%;aspect-ratio:16/9;overflow:hidden;transform-origin:50% 50%;will-change:transform}
-#wide video{width:100%;height:100%;object-fit:cover}
-#wide.pinned{height:100vh;height:100svh;display:flex;align-items:center}
+/* 04 the partnership text sits on the wide clip */
+#together{position:relative;overflow:hidden;background:#17110f;color:#fff}
+#together .stage{position:relative;z-index:4;width:100%;aspect-ratio:16/9}
+#together .frame{position:absolute;inset:0;overflow:hidden;transform-origin:50% 50%;will-change:transform}
+#together video{width:100%;height:100%;object-fit:cover}
+#together .scrim{position:absolute;inset:0 0 -2px;pointer-events:none;background:linear-gradient(180deg,rgba(23,17,15,0) 40%,rgba(23,17,15,.58) 68%,#17110f 99%)}
+#together .over{position:relative;z-index:6;margin-top:-17vw;padding:0 var(--gut) 76px}
+#together .lede{color:rgba(255,255,255,.95);max-width:30rem}
+#together h2,#together .lede{text-shadow:0 1px 16px rgba(0,0,0,.4)}
+.tl .l{display:block;white-space:nowrap;will-change:transform,opacity}
+@media (min-width:1024px) and (min-aspect-ratio:5/4){
+  #together{display:grid;background:var(--bg)}
+  #together .stage,#together .over{grid-area:1/1}
+  #together .stage{align-self:center}
+  #together .over{margin:0;padding:64px var(--gut) 0;display:flex;align-items:center}
+  #together h2{max-width:12ch}
+  #together .scrim{inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.66) 44%,rgba(0,0,0,0) 78%)}
+  #together.pinned{height:100vh;height:100svh}
+}
 
 /* 06 ideas */
 .ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
@@ -102,6 +133,17 @@ p,.stat>span{text-wrap:pretty}
 .art{position:relative;aspect-ratio:16/11;overflow:hidden;background:radial-gradient(60% 70% at 62% 50%,var(--arta) 0%,var(--artb) 100%)}
 .num{position:absolute;left:18px;top:6px;font-size:clamp(110px,12vw,170px);line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--stroke)}
 .art img,.art svg{position:absolute;max-width:none}
+.art svg.oa{inset:0;width:100%;height:100%;color:var(--fg)}
+.oa .bob,.oa .rec,.oa .pulse{transform-box:fill-box;transform-origin:50% 50%}
+.oa .bob{animation:bob 3.6s ease-in-out infinite}
+.oa .rec{animation:rec 1.6s steps(1) infinite}
+.oa .pulse{animation:pulse 2.4s ease-in-out infinite}
+.oa .rain path{animation:rain 1.5s linear infinite}
+.oa .rain path:nth-child(2){animation-delay:.35s}.oa .rain path:nth-child(3){animation-delay:.7s}
+@keyframes bob{0%,100%{transform:translateY(-4px)}50%{transform:translateY(5px)}}
+@keyframes rec{0%{opacity:1}55%{opacity:.15}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+@keyframes rain{0%{opacity:0;transform:translateY(10px)}35%{opacity:.6}100%{opacity:0;transform:translateY(-14px)}}
 .idea p{padding:22px 24px 28px;font-size:17px;line-height:1.5}
 .idea:not(.in) .art *{animation-play-state:paused!important}
 .ideas.two{grid-template-columns:repeat(2,1fr)}
@@ -111,6 +153,7 @@ p,.stat>span{text-wrap:pretty}
 .close{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:center}
 .close>div{min-width:0}
 .close>img{width:100%;max-width:420px;aspect-ratio:4/5;object-fit:cover;border-radius:var(--rad)}
+#contact h2{font-size:clamp(48px,7vw,104px);max-width:none}
 .head{display:flex;align-items:flex-end;flex-wrap:wrap;gap:24px 36px}
 #slot{flex:none;width:var(--slotw);aspect-ratio:var(--oar);border-radius:8px;border:1px dashed var(--mute);margin-bottom:8px;transition:border-color .6s}
 #slot.on{border-color:transparent}
@@ -123,36 +166,29 @@ p,.stat>span{text-wrap:pretty}
 footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-area-inset-bottom));color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
 
 #objhome{right:4%;top:56%;width:22vw;aspect-ratio:900/457;transform:translateY(-50%)}
-.bar .brand{text-transform:lowercase;letter-spacing:.01em}
 #obj .rings{position:absolute;left:73%;top:42%;width:0;height:0}
-#obj .rings i,.rg{position:absolute;border:1.5px solid var(--accent);border-radius:50%;animation:ring 2.6s ease-out infinite}
-#obj .rings i{left:-70px;top:-70px;width:140px;height:140px}
-#obj .rings i:nth-child(2),.rg.b{animation-delay:.85s}#obj .rings i:nth-child(3){animation-delay:1.7s}
+#obj .rings i{position:absolute;left:-70px;top:-70px;width:140px;height:140px;border:1.5px solid var(--accent);border-radius:50%;animation:ring 2.6s ease-out infinite}
+#obj .rings i:nth-child(2){animation-delay:.85s}#obj .rings i:nth-child(3){animation-delay:1.7s}
 @keyframes ring{0%{transform:scale(.15);opacity:.9}100%{transform:scale(1);opacity:0}}
+.bar .brand{text-transform:lowercase;letter-spacing:.01em}
 .stat b{padding-top:.08em}
-.a1 img{top:50%;width:22%;margin-top:-5.6%}
-.a1 img:nth-of-type(1){left:36%;transform:scaleX(-1)}.a1 img:nth-of-type(2){left:71%}
-.lk{position:absolute;left:59.5%;width:10%;top:50%;height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,var(--accent) 0 6px,transparent 6px 12px);animation:flow .6s linear infinite}
-@keyframes flow{to{background-position:12px 0}}
-.a2 img{width:16%}
-.a2 img:nth-of-type(1){left:44%;top:22%}.a2 img:nth-of-type(2){left:78%;top:20%}.a2 img:nth-of-type(3){left:40%;top:64%}.a2 img:nth-of-type(4){left:74%;top:66%}
-.a2 svg{inset:0;width:100%;height:100%}
-.a2 line{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 5;vector-effect:non-scaling-stroke;animation:dash .8s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-10}}
 
 /* desktop: cards and clips stop short of the object's lane (width set by script) */
-@media (min-width:1024px){.lane .clips,.lane .ideas{margin-right:var(--lane,0px)}}
+@media (min-width:1024px){.lane .clips,.lane .ideas,.lane #proposal .close{margin-right:var(--lane,0px)}}
 @media (max-width:1023px){
   .stats{gap:30px;max-width:none}
   .stat>span{max-width:11rem}
   .lede{max-width:30rem}
   .ideas,.ideas.two{grid-template-columns:1fr}
   .art{aspect-ratio:16/9}
-  .lane #reach .inner,.lane .past,.lane #together .inner,.lane #ideas h2,.lane #ideas .lede,.lane #ideas .offer,.lane .close .lede,.lane .ideas,.lane .clips{padding-right:112px}
+  .close{grid-template-columns:1fr;gap:36px}
+  .close>div{order:-1}
+  .close>img{max-width:300px}
+  .lane #reach .inner,.lane .past,.lane #together .inner,.lane #ideas h2,.lane #ideas .lede,.lane #proposal .inner,.lane .ideas,.lane .clips{padding-right:112px}
 }
 @media (max-width:767px){
   :root{--gut:20px}
-  .lane #reach .inner,.lane .past,.lane #together .inner,.lane #ideas h2,.lane #ideas .lede,.lane #ideas .offer,.lane .close .lede,.lane .ideas{padding-right:88px}
+  .lane #reach .inner,.lane .past,.lane #together .inner,.lane #ideas h2,.lane #ideas .lede,.lane #proposal .inner,.lane .ideas{padding-right:88px}
   .bar{height:56px}.bar .me{font-size:11px}.bar .brand img{height:var(--logohp)}.bar .brand{font-size:15px}
   .slide{padding:76px var(--gut)}
   #hero h1{font-size:var(--h1p)}
@@ -162,27 +198,26 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
   .stats{grid-template-columns:1fr;gap:30px}
   .stat b{font-size:var(--statp)}
   .stat>span{margin-top:8px}
+  .social{height:auto;margin-top:-4px}
+  .clip .play i{width:60px;height:60px;margin:-30px 0 0 -30px}
+  #together .over{padding-bottom:60px}
+  #contact h2{font-size:min(12vw,52px)}
   #work{padding-top:0}
   .clips{display:flex;gap:10px;margin:26px calc(var(--gut) * -1) 0;padding:0 var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .clips::-webkit-scrollbar{display:none}
-  .clip{flex:0 0 58vw;scroll-snap-align:center}
+  .clip{flex:0 0 66vw;scroll-snap-align:center}
   .clip:nth-child(2){transform:none}
   #work .inner{padding-bottom:0}
   .ideas,.ideas.two{grid-template-columns:1fr;gap:14px;margin-top:34px}
   .art{aspect-ratio:16/9}
   .num{font-size:110px}
   .idea p{padding:18px 20px 22px;font-size:16px}
-  .close{grid-template-columns:1fr;gap:30px}
-  .close>img{max-width:220px}
+  .close{gap:28px}
+  .close>img{max-width:240px}
   #slot{width:var(--slotwp)}
-  .lane .head{justify-content:space-between}
-  .lane .clips{margin-right:calc(98px - var(--gut));padding-right:0}
+  .lane .clips{margin-right:calc(88px - var(--gut));padding-right:0}
   #objhome{right:6%;top:12%;width:46vw;transform:none}
   #slot{width:80px}.head{column-gap:16px}
-}
-@media (min-width:768px) and (max-width:1023px){
-  #objhome{right:3%;top:52%;width:20vw;transform:none}
-  #slot{width:100px}.head{column-gap:20px}
 }
 @media (max-width:340px){.stat b{font-size:calc(var(--statp) * .8)}}
 @media (prefers-reduced-motion:reduce){
@@ -190,17 +225,14 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
   .r{opacity:1;transform:none;filter:none}
   #obj .streaks{display:none}
 }
-@media print{.r{opacity:1!important;transform:none!important;filter:none!important}#objlayer,#fx,.bar,.progress,.road{display:none}}
+@media print{.r,.tl .l{opacity:1!important;transform:none!important;filter:none!important}#objlayer,#fx,.bar,.progress,.road{display:none}}
 
-/* 06 offer */
-.offer{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;margin-top:44px;padding:0;max-width:min(62rem,calc(100% - 250px))}
-.offer li{display:flex;gap:18px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);font-size:clamp(17px,1.45vw,20px);line-height:1.45}
-.offer li span{font-family:var(--hfont);font-weight:800;opacity:.55;min-width:1.4em}
-.offer-img{margin:44px 0 0;max-width:min(62rem,calc(100% - 250px))}.offer-img img{width:100%;height:auto;display:block;border-radius:var(--rad)}
-@media (max-width:1023px){.offer{grid-template-columns:1fr;max-width:none}.offer-img{max-width:none}}
-@media (max-width:767px){.offer{margin-top:28px}.offer li{padding:14px 0;gap:14px}}
 footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-@media (max-width:360px){#ideas h2{font-size:calc(var(--h2p) * .85)}}
+@media (min-width:768px) and (max-width:1023px){
+  #objhome{right:3%;top:52%;width:20vw;transform:none}
+  #slot{width:100px}.head{column-gap:20px}
+}
+@media (max-width:340px){h2{font-size:26px}}
 </style>
 </head>
 <body class="lane">
@@ -221,7 +253,7 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
   <div id="objhome"></div>
   <div class="copy"><div>
     <h1 aria-label="Kyle Zellner x Cardo"><span class="ln split">Kyle Zellner</span><span class="ln split">&times; Cardo</span></h1>
-    <p>I'm an extreme sports content creator from San Diego. I jump out of anything that flies, and I film it for brands.</p>
+    <p data-slot="intro">I'm Kyle, a skydiver and filmmaker. I take products to places no other creator&nbsp;can.</p>
   </div></div>
   <div class="cue">Scroll</div>
 </section>
@@ -232,6 +264,10 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
     <div class="stats">
       <div class="stat r"><b><span data-count="400">400</span>K+</b><span>combined followers</span></div>
       <div class="stat r d1"><b><span data-count="360">360</span>M+</b><span>views in the last six&nbsp;months</span></div>
+      <div class="social r d2">
+        <a href="https://www.instagram.com/kyle.zellner/" target="_blank" rel="noopener" aria-label="Kyle Zellner on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.facebook.com/people/Kylezellner/61590668937779/" target="_blank" rel="noopener" aria-label="Kyle Zellner on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21v-7.6h2.55l.4-3H13.6V8.5c0-.87.27-1.45 1.52-1.45h1.6V4.36a20 20 0 0 0-2.3-.12c-2.3 0-3.82 1.4-3.82 3.95v2.2H8v3h2.6V21z"/></svg></a>
+      </div>
     </div>
   </div>
 </section>
@@ -239,62 +275,73 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 <!-- 03 -->
 <section class="slide" id="work">
   <div class="inner">
-    <p class="past r">Past projects: <em>Anker, Bumble, C4&nbsp;Energy, DJI, Insta360</em></p>
+    <p class="past r"><em>Past projects</em></p>
     <div class="clips">
-      <div class="clip r"><video autoplay muted loop playsinline preload="none" poster="media/bumble.jpg" data-src="media/bumble.mp4"></video><span>Bumble</span></div>
-      <div class="clip r d1"><video autoplay muted loop playsinline preload="none" poster="media/anker.jpg" data-src="media/anker.mp4"></video><span>Anker</span></div>
-      <div class="clip r d2"><video autoplay muted loop playsinline preload="none" poster="media/c4-heli.jpg" data-src="media/c4-heli.mp4"></video><span>C4&nbsp;Energy</span></div>
+      <div class="clip r"><video playsinline preload="none" poster="media/bumble.jpg" data-src="media/bumble.mp4"></video><button class="play" type="button" aria-label="Play the Bumble clip"><i><svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 5.2v13.6L19.4 12z"/></svg><svg class="pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></i></button><span>Bumble</span></div>
+      <div class="clip r d1"><video playsinline preload="none" poster="media/anker.jpg" data-src="media/anker.mp4"></video><button class="play" type="button" aria-label="Play the Anker clip"><i><svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 5.2v13.6L19.4 12z"/></svg><svg class="pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></i></button><span>Anker</span></div>
+      <div class="clip r d2"><video playsinline preload="none" poster="media/c4-heli.jpg" data-src="media/c4-heli.mp4"></video><button class="play" type="button" aria-label="Play the C4 Energy clip"><i><svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 5.2v13.6L19.4 12z"/></svg><svg class="pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></i></button><span>C4&nbsp;Energy</span></div>
     </div>
   </div>
 </section>
 
 <!-- 04 -->
-<section class="slide" id="together">
-  <div class="inner">
-    <h2 class="r">How I'd work with Cardo</h2>
-    <p class="lede r d1">The talking on the ride up and in freefall is the part of a jump nobody ever&nbsp;hears.</p>
-    <p class="lede r d2">I'd love to partner with Cardo. We can plan a unique concept together, and I'll deliver a choreographed, cinematic&nbsp;film.</p>
-    <p class="lede r d3">Happy to start working on something together.</p>
+<section id="together">
+  <div class="stage">
+    <div class="frame"><video autoplay muted loop playsinline preload="none" poster="media/sunset-w.jpg" data-src="media/sunset-w.mp4"></video></div>
+    <div class="scrim"></div>
   </div>
+  <div class="over"><div class="inner">
+    <h2 class="tl">How I'd work with Cardo</h2>
+    <p class="lede tl" data-slot="partnership-1">Most advertisements are filmed on the ground. I film at 13,000&nbsp;feet.</p>
+    <p class="lede tl" data-slot="partnership-2">I'd love to build a concept with <span class="bn">Cardo</span> that people stop scrolling to&nbsp;watch.</p>
+  </div></div>
 </section>
 
 <!-- 05 -->
-<section id="wide">
-  <div class="frame"><video autoplay muted loop playsinline preload="none" poster="media/sunset-w.jpg" data-src="media/sunset-w.mp4"></video></div>
+<section class="slide" id="ideas">
+  <div class="inner">
+    <h2 class="r">What I can&nbsp;offer</h2>
+    <div class="ideas">
+      <div class="idea r">
+        <div class="art" aria-hidden="true"><span class="num">1</span><svg class="oa" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice"><path d="M140 80V62h20M290 80V62h-20M140 140v18h20M290 140v18h-20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><circle class="rec" cx="274" cy="76" r="4.5" fill="var(--accent)"/><g class="bob"><image href="media/packtalk.webp" x="170.1" y="87.2" width="89.8" height="45.6" preserveAspectRatio="xMidYMid meet"/></g></svg></div>
+        <p data-slot="offer-1">A cinematic advertisement featuring <span class="bn">Cardo</span>, posted to my&nbsp;Instagram</p>
+      </div>
+      <div class="idea r d1">
+        <div class="art" aria-hidden="true"><span class="num">2</span><svg class="oa" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice"><rect x="232" y="58" width="58" height="104" rx="11" fill="#fff" opacity=".6"/><rect x="172" y="42" width="76" height="136" rx="13" fill="#fff" stroke="currentColor" stroke-width="2.5"/><image href="media/packtalk.webp" x="181" y="75.3" width="58" height="29.5" preserveAspectRatio="xMidYMid meet"/><g class="pulse"><circle cx="210" cy="148" r="12" fill="var(--accent)"/><path d="M206.5 142v12l10-6z" fill="#fff"/></g></svg></div>
+        <p data-slot="offer-2">UGC reels of <span class="bn">Cardo</span> for your pages, ready to&nbsp;post</p>
+      </div>
+      <div class="idea r d2">
+        <div class="art" aria-hidden="true"><span class="num">3</span><svg class="oa" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice"><g fill="#fff"><ellipse cx="168" cy="170" rx="44" ry="12" opacity=".85"/><ellipse cx="266" cy="158" rx="36" ry="10" opacity=".7"/><ellipse cx="214" cy="184" rx="58" ry="11" opacity=".95"/></g><g class="rain" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M197 34v30"/><path d="M215 24v42"/><path d="M233 38v26"/></g><g class="bob"><image href="media/packtalk.webp" x="170.1" y="83.2" width="89.8" height="45.6" preserveAspectRatio="xMidYMid meet"/></g></svg></div>
+        <p data-slot="offer-3">Product placement: <span class="bn">Cardo</span> featured in a skydive, in my reels and&nbsp;stories</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- 06 -->
-<section class="slide" id="ideas">
-  <div class="inner">
-    <h2 class="r">What I&nbsp;offer</h2>
-    <p class="lede r d1">For Cardo, I'd film a jump with a friend where we talk the whole way&nbsp;down.</p>
-    <ol class="offer">
-      <li class="r"><span>1</span>A cinematic ad with Cardo built into the&nbsp;shoot</li>
-      <li class="r d1"><span>2</span>A cinematic reel telling the story of how we use&nbsp;Cardo</li>
-      <li class="r d2"><span>3</span>A skydive with your product in&nbsp;hand</li>
-      <li class="r d3"><span>4</span>UGC videos for your&nbsp;page</li>
-      <li class="r d3"><span>5</span>High-quality&nbsp;photos</li>
-      <li class="r d3"><span>6</span>Product placement in my own&nbsp;content</li>
-    </ol>
+<section class="slide" id="proposal">
+  <div class="inner close">
+    <img class="r" src="media/portrait.jpg" alt="Kyle Zellner" loading="lazy">
+    <div>
+      <h2 class="r">A custom proposal for Cardo</h2>
+      <p class="lede r d1">Every partnership starts with your goals. Tell me what matters most to <span class="bn">Cardo</span> right now and the budget you have in mind, and I'll put together a custom proposal for&nbsp;you.</p>
+    </div>
   </div>
 </section>
 
 <!-- 07 -->
 <section class="slide" id="contact">
-  <div class="inner close">
-    <img class="r" src="media/portrait.jpg" alt="Kyle Zellner" loading="lazy">
-    <div>
-      <div class="head"><h2 class="r">Let's talk</h2><div id="slot"></div></div>
-      <a class="btn" href="mailto:kylezellner2@gmail.com?subject=Cardo%20x%20Kyle%20Zellner">kylezellner2@gmail.com</a>
-      <div class="links"><a class="site" href="https://kylezellner.com">kylezellner.com</a><a class="site" href="https://www.instagram.com/kyle.zellner/">Instagram @kyle.zellner</a><a class="site" href="https://www.facebook.com/people/Kylezellner/61590668937779/">Facebook</a></div>
-    </div>
+  <div class="inner">
+    <div class="head"><h2 class="r">Let's talk</h2><div id="slot"></div></div>
+    <a class="btn" href="mailto:kylezellner2@gmail.com?subject=Cardo%20x%20Kyle%20Zellner">kylezellner2@gmail.com</a>
+    <div class="links"><a class="site" href="https://kylezellner.com">kylezellner.com</a><a class="site" href="https://www.instagram.com/kyle.zellner/">Instagram @kyle.zellner</a><a class="site" href="https://www.facebook.com/people/Kylezellner/61590668937779/">Facebook</a></div>
   </div>
 </section>
 
 <footer>Kyle Zellner · <a href="mailto:kylezellner2@gmail.com">kylezellner2@gmail.com</a></footer>
 
 <script>
-const CFG={"bw": 200, "bh": 101.6, "mode": "rock", "desk": 0.7, "tab": 0.5, "phone": 0.37, "intro": "type", "burst": ["#0090b9", "#ffffff", "#5cc8e6"]};
+const CFG={"bw": 200, "bh": 101.6, "mode": "rock", "desk": 0.7, "tab": 0.46, "phone": 0.37, "intro": "type", "burst": ["#0090b9", "#ffffff", "#5cc8e6"], "land": "row"};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -320,10 +367,44 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
   setTimeout(()=>{el.textContent=to},dur+250)}),{threshold:.5});
 document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
 
-/* clips only play while they are on screen */
+/* the wide clip only plays while it is on screen; a past-project clip stops when it leaves the screen */
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+  if(v.closest('.clip')){if(!e.isIntersecting)v.pause();return}
   if(e.isIntersecting&&!reduced){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()}),{threshold:.35});
-document.querySelectorAll('.clip video, #wide video').forEach(v=>vio.observe(v));
+document.querySelectorAll('.clip video, #together video').forEach(v=>vio.observe(v));
+
+/* past projects: tap a clip to play it with sound, tap again to pause; only one plays at a time */
+const clips=[...document.querySelectorAll('.clip')];
+clips.forEach(c=>{const v=c.querySelector('video'),b=c.querySelector('.play');
+  const set=on=>{c.classList.toggle('playing',on);b.setAttribute('aria-label',b.getAttribute('aria-label').replace(/^(Play|Pause)/,on?'Pause':'Play'))};
+  b.addEventListener('click',()=>{
+    if(!v.paused){v.pause();return}
+    clips.forEach(o=>{if(o!==c)o.querySelector('video').pause()});
+    if(!v.getAttribute('src')&&v.dataset.src)v.src=v.dataset.src;
+    v.muted=false;v.volume=1;const p=v.play();if(p&&p.catch)p.catch(()=>{})});
+  v.addEventListener('play',()=>set(true));
+  v.addEventListener('pause',()=>set(false));
+  v.addEventListener('ended',()=>{v.currentTime=0;set(false)})});
+
+/* partnership text: split into its real lines so they can come in one by one over the clip */
+const TG=(function(){
+  const sec=$('#together'),els=[...sec.querySelectorAll('.tl')];let lines=[],p=1,w=0;
+  const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  els.forEach(el=>{el.dataset.t=el.textContent});
+  function split(){
+    els.forEach(el=>{
+      el.innerHTML=el.dataset.t.split(/[ \n\t]+/).filter(Boolean).map(x=>'<span>'+esc(x)+'</span>').join(' ');
+      const rows=[];let top=null;
+      [...el.children].forEach(sp=>{const t=sp.offsetTop;if(top===null||Math.abs(t-top)>4){rows.push([]);top=t}rows[rows.length-1].push(sp.textContent)});
+      el.innerHTML=rows.map(r=>'<span class="l">'+esc(r.join(' '))+'</span>').join(' ')});
+    lines=[...sec.querySelectorAll('.l')];w=innerWidth;paint(p)}
+  function paint(v){p=v;const n=lines.length;
+    lines.forEach((l,i)=>{const t=clamp((v-i/n*.82)/(1.7/n)),e=1-Math.pow(1-t,3);
+      l.style.opacity=e.toFixed(3);l.style.transform=e>=1?'':'translate3d(0,'+((1-e)*22).toFixed(1)+'px,0)'})}
+  split();
+  addEventListener('resize',()=>{if(innerWidth!==w)split()});addEventListener('load',split);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(split);
+  return{paint}})();
 
 const bar=$('#progress');
 function onScroll(){const h=document.documentElement;bar.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%';sweep()}
@@ -361,47 +442,58 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ignoreMobileResize:true});
   const rnd=gsap.utils.random,I=CFG.intro;
-  /* Intro first, scroll-out second. The scrubbed hero timeline is pinned from the start, but the tweens that touch the
-     headline and subline are only added once the intro has finished (or the moment the reader scrolls), all as fromTo with
-     explicit values. Before Dec 9 they were built up front, so a ScrollTrigger refresh during the intro (load, resize)
-     recorded the half-animated state as the start and the headline vanished a few seconds after load with no scroll. */
   const tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=90%',scrub:1,pin:true,anticipatePin:1}});
+  if(I==='pop'){
+    /* the master's title: words pop in, then the scroll-out tweens are added once the intro is over */
+    const later=f=>gsap.delayedCall(2.1,f);later(()=>tl.to('#hero p, #hero .cue',{opacity:0,duration:.2},0));
+    gsap.from('#hero .wd',{scale:.2,opacity:0,y:40,stagger:.12,duration:.8,ease:'back.out(2.2)',delay:.2});
+    later(()=>tl.fromTo('#hero .wd',{scale:1,opacity:1,y:0},{scale:.6,opacity:0,y:()=>-innerHeight*.3,stagger:.06,ease:'power2.in',duration:.6,immediateRender:false},.05));
+    gsap.from('#hero p',{opacity:0,y:20,duration:.9,delay:1.1});
+  }else{
+    /* every other title style: intro first, scroll-out second. The scroll-out tweens are only added when the intro has
+       finished (or the moment the reader scrolls), all as fromTo with explicit values, so a refresh during the intro can
+       never record a half-animated title as its start (the title used to vanish after scrolling down and back). */
+    const IN={fall:['.ch',{y:()=>-innerHeight*.8,rotation:()=>rnd(-50,50),opacity:0},{y:0,rotation:0,opacity:1,stagger:.035,duration:.9,ease:'power3.out'}],
+      bounce:['.ch',{y:()=>-innerHeight*.7,opacity:0},{y:0,opacity:1,stagger:.04,duration:1.1,ease:'bounce.out'}],
+      type:['.ch',{opacity:0,x:-14},{opacity:1,x:0,stagger:.045,duration:.25,ease:'none'}],
+      drive:['.wd',{x:()=>-innerWidth,skewX:-18,opacity:1},{x:0,skewX:0,opacity:1,duration:.9,stagger:.12,ease:'power3.out'}],
+      rise:['.wd',{yPercent:110},{yPercent:0,duration:1.1,stagger:.14,ease:'power4.out'}]};
+    const OUT={fall:[{y:0,x:0,rotation:0,opacity:1},{y:()=>-innerHeight*rnd(.7,1.2),x:()=>rnd(-120,120),rotation:()=>rnd(-120,120),opacity:0,stagger:{each:.02,from:'random'},ease:'power2.in'}],
+      bounce:[{y:0,opacity:1},{y:()=>innerHeight*rnd(.3,.6),opacity:0,stagger:{each:.025,from:'start'},ease:'power2.in'}],
+      type:[{x:0,opacity:1},{x:(i)=>i*14,opacity:0,stagger:{each:.012,from:'end'},ease:'power1.in'}],
+      drive:[{x:0,skewX:0,opacity:1},{x:()=>innerWidth,skewX:-18,opacity:0,stagger:.06,ease:'power2.in'}],
+      rise:[{yPercent:0},{yPercent:-110,stagger:.05,ease:'power2.in'}]};
+    const K=IN[I]?I:'rise',sel='#hero '+IN[K][0];
+    const intro=gsap.timeline({onComplete:outro});
+    intro.fromTo(sel,IN[K][1],IN[K][2],I==='type'||I==='rise'?.25:.2)
+         .fromTo('#hero p',{opacity:0,y:20},{opacity:1,y:0,duration:.9},1.1);
+    let outDone=false;
+    function outro(){if(outDone)return;outDone=true;removeEventListener('scroll',early);
+      tl.fromTo('#hero p, #hero .cue',{opacity:1},{opacity:0,duration:.2,immediateRender:false},0)
+        .fromTo(sel,OUT[K][0],Object.assign({duration:.6,immediateRender:false},OUT[K][1]),.05);
+      const p=tl.progress();tl.progress(0,true).progress(p,true)}
+    function early(){if(scrollY>2&&intro.progress()<1)intro.progress(1)}
+    addEventListener('scroll',early,{passive:true});
+  }
   tl.fromTo('#hero video',{scale:1},{scale:1.12,ease:'none',duration:1,immediateRender:false},0)
-    .fromTo('#hero .shade',{backgroundColor:'rgba(0,0,0,0)'},{backgroundColor:'rgba(0,0,0,.55)',duration:.5,immediateRender:false},.5);
-  const intro=gsap.timeline({onComplete:outro});
-  const IN={fall:['.ch',{y:()=>-innerHeight*.8,rotation:()=>rnd(-50,50),opacity:0},{y:0,rotation:0,opacity:1,stagger:.035,duration:.9,ease:'power3.out'}],
-    bounce:['.ch',{y:()=>-innerHeight*.7,opacity:0},{y:0,opacity:1,stagger:.04,duration:1.1,ease:'bounce.out'}],
-    type:['.ch',{opacity:0,x:-14},{opacity:1,x:0,stagger:.045,duration:.25,ease:'none'}],
-    pop:['.wd',{scale:.2,opacity:0,y:40},{scale:1,opacity:1,y:0,stagger:.12,duration:.8,ease:'back.out(2.2)'}],
-    drive:['.wd',{x:()=>-innerWidth,skewX:-18,opacity:1},{x:0,skewX:0,opacity:1,duration:.9,stagger:.12,ease:'power3.out'}],
-    rise:['.wd',{yPercent:110},{yPercent:0,duration:1.1,stagger:.14,ease:'power4.out'}]};
-  const OUT={fall:[{y:0,x:0,rotation:0,opacity:1},{y:()=>-innerHeight*rnd(.7,1.2),x:()=>rnd(-120,120),rotation:()=>rnd(-120,120),opacity:0,stagger:{each:.02,from:'random'},ease:'power2.in'}],
-    bounce:[{y:0,opacity:1},{y:()=>innerHeight*rnd(.3,.6),opacity:0,stagger:{each:.025,from:'start'},ease:'power2.in'}],
-    type:[{x:0,opacity:1},{x:(i)=>i*14,opacity:0,stagger:{each:.012,from:'end'},ease:'power1.in'}],
-    pop:[{scale:1,opacity:1,y:0},{scale:.6,opacity:0,y:()=>-innerHeight*.3,stagger:.06,ease:'power2.in'}],
-    drive:[{x:0,skewX:0,opacity:1},{x:()=>innerWidth,skewX:-18,opacity:0,stagger:.06,ease:'power2.in'}],
-    rise:[{yPercent:0},{yPercent:-110,stagger:.05,ease:'power2.in'}]};
-  const K=IN[I]?I:'rise',sel='#hero '+IN[K][0];
-  intro.fromTo(sel,IN[K][1],IN[K][2],I==='type'||I==='rise'?.25:.2)
-       .fromTo('#hero p',{opacity:0,y:20},{opacity:1,y:0,duration:.9},1.1);
-  let outDone=false;
-  function outro(){if(outDone)return;outDone=true;removeEventListener('scroll',early);
-    tl.fromTo('#hero p, #hero .cue',{opacity:1},{opacity:0,duration:.2,immediateRender:false},0)
-      .fromTo(sel,OUT[K][0],Object.assign({duration:.6,immediateRender:false},OUT[K][1]),.05);
-    const p=tl.progress();tl.progress(0,true).progress(p,true)}
-  function early(){if(scrollY>2&&intro.progress()<1)intro.progress(1)}
-  addEventListener('scroll',early,{passive:true});
+    .to('#hero .shade',{backgroundColor:'rgba(0,0,0,.55)',duration:.5},.5);
 
+  /* wide screens: the clip pins, grows to full width, then the text comes in line by line.
+     phones and tall tablets: no pin, the lines come in over the clip as it scrolls up. */
   const mm=gsap.matchMedia();
-  mm.add('(min-width:768px)',()=>{
-    $('#wide').classList.add('pinned');
-    gsap.timeline({scrollTrigger:{trigger:'#wide',start:'top top',end:'+=90%',scrub:.6,pin:true,anticipatePin:1}})
-      .fromTo('#wide .frame',{scale:.58,borderRadius:'28px'},{scale:1,borderRadius:'0px',duration:1,ease:'none'})
-      .to({}, {duration:.3});
-    return()=>{$('#wide').classList.remove('pinned')};
-  });
-  mm.add('(max-width:767px)',()=>{
-    gsap.fromTo('#wide .frame',{scale:.8,borderRadius:'18px'},{scale:1,borderRadius:'0px',ease:'none',scrollTrigger:{trigger:'#wide',start:'top 92%',end:'top 28%',scrub:.6}});
+  mm.add({pin:'(min-width:1024px) and (min-aspect-ratio:5/4)',any:'all'},ctx=>{
+    const sec=$('#together');TG.paint(0);
+    if(ctx.conditions.pin){
+      sec.classList.add('pinned');const st={v:0};
+      gsap.timeline({scrollTrigger:{trigger:sec,start:'top top',end:'+=170%',scrub:.6,pin:true,anticipatePin:1}})
+        .fromTo('#together .frame',{scale:.58,borderRadius:'28px'},{scale:1,borderRadius:'0px',duration:.36,ease:'none'})
+        .fromTo('#together .scrim',{opacity:0},{opacity:1,duration:.1,ease:'none'})
+        .to(st,{v:1,duration:.44,ease:'none',onUpdate:()=>TG.paint(st.v)},'-=.04')
+        .to({}, {duration:.14});
+    }else{
+      ScrollTrigger.create({trigger:'#together .over',start:'top 92%',end:'top 40%',onUpdate:s=>TG.paint(s.progress),onRefresh:s=>TG.paint(s.progress)});
+    }
+    return()=>{sec.classList.remove('pinned');gsap.set('#together .frame,#together .scrim',{clearProps:'all'});TG.paint(1)};
   });
 }else{
   document.querySelectorAll('#hero .ch,#hero .wd').forEach(e=>e.style.opacity=1);
@@ -431,7 +523,9 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
     }else{
       /* land at mid-screen, or as high as the slot can scroll if that's lower (tablets) */
       const land=clamp(s.y+(doc-y)+2,vh*.5,vh*.8);
-      k=ease(clamp((vh*1.05-s.y)/(vh*1.05-land)));
+      const kr=clamp((vh*1.05-s.y)/(vh*1.05-land));k=ease(kr);
+      /* CFG.land "row": drop to the slot's row inside the lane first, then slide along that row, so the landing never crosses text */
+      const row=C.land==='row',ky=row?ease(clamp(kr/.55)):k;if(row)k=ease(clamp((kr-.55)/.45));
       const intro=clamp((now-t0-900)/900),e=1-Math.pow(1-intro,3);
       const leave=ease(clamp(y/(vh*.7)));if(road)road.style.opacity=leave;
       const tier=vw<768?'phone':vw<1024?'tab':'desk',small=C[tier];
@@ -443,7 +537,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
         wy=vh*(.5+.17*Math.sin(p*Math.PI*4.6+1.2))}
       tx=h.x+(wx-h.x)*leave;ty=h.y+(wy-h.y)*leave;ts=h.s+(small-h.s)*leave;
       if(C.mode==='drive')tx-=(1-e)*vw;else if(C.mode==='globe')ts*=.2+.8*e;else ty-=(1-e)*vh*.9;
-      tx+=(s.x-tx)*k;ty+=(s.y-ty)*k;ts+=(s.s-ts)*k;
+      tx+=(s.x-tx)*k;ty+=(s.y-ty)*ky;ts+=(s.s-ts)*ky;
       const live=leave*(1-k);
       vel+=((y-lastY)-vel)*.2;lastY=y;
       if(C.mode==='tumble'){rz=y*.34*live+(1-e)*-160;rx=Math.sin(y*.006)*24*live;ry=Math.cos(y*.0045)*30*live;
@@ -475,6 +569,6 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
 })();
 addEventListener('load',()=>{if(window.ScrollTrigger)ScrollTrigger.refresh()});
 </script>
-<script>/* clips load one screen ahead; first touch or scroll starts visible clips (Low Power Mode iPhones) */(function(){function load(v){if(!v.getAttribute("src")&&v.dataset.src)v.src=v.dataset.src}var lio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);lio.unobserve(e.target)}})},{rootMargin:"0px 0px 100% 0px"});document.querySelectorAll("video[data-src]").forEach(function(v){lio.observe(v)});function go(){document.querySelectorAll("video").forEach(function(v){var r=v.getBoundingClientRect();if(v.paused&&r.bottom>0&&r.top<innerHeight){load(v);var p=v.play();if(p&&p.catch)p.catch(function(){})}})}["touchstart","touchend","pointerdown","scroll","click"].forEach(function(e){addEventListener(e,go,{passive:true})})})();</script>
+<script>/* clips load one screen ahead; first touch or scroll starts the hero and the wide clip (Low Power Mode iPhones); past-project clips wait for their play button */(function(){function load(v){if(!v.getAttribute("src")&&v.dataset.src)v.src=v.dataset.src}var lio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);lio.unobserve(e.target)}})},{rootMargin:"0px 0px 100% 0px"});document.querySelectorAll("video[data-src]").forEach(function(v){lio.observe(v)});function go(){document.querySelectorAll("video[autoplay]").forEach(function(v){var r=v.getBoundingClientRect();if(v.paused&&r.bottom>0&&r.top<innerHeight){load(v);var p=v.play();if(p&&p.catch)p.catch(function(){})}})}["touchstart","touchend","pointerdown","scroll","click"].forEach(function(e){addEventListener(e,go,{passive:true})})})();</script>
 </body>
 </html>
