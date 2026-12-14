@@ -341,8 +341,15 @@ footer img{height:auto;width:min(170px,40vw)}.bar img{max-width:42vw;object-fit:
 @media (min-width:768px) and (max-width:1279px){#who .pc .pl{flex-direction:column;flex-wrap:nowrap;align-items:center;gap:0}#who .pc .hd{font-size:13px}#who .pc .ti{min-height:2lh}}
 @media (max-width:374px){#offer .get .big{font-size:44px}#offer .get,#offer .get+.get{grid-template-columns:84px minmax(0,1fr)}}
 @media (max-width:767px){#ask .cr p{font-size:20px}}@media (max-width:374px){#ask .cr{gap:12px}#ask .cr p{font-size:19px}}
+.rtxt{position:relative}.rarrow{display:none;position:absolute;right:calc(100% + 24px);top:50%;width:260px;height:90px;margin-top:-45px;overflow:visible;pointer-events:none}
+.rarrow path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px var(--accent2)) drop-shadow(0 0 18px var(--accent2))}
+.rarrow.on .sh{animation:rdraw 1.1s cubic-bezier(.4,.1,.2,1) .2s forwards}.rarrow.on .hd{animation:rdraw .45s ease-out 1.25s forwards}
+@keyframes rdraw{to{stroke-dashoffset:0}}
+@media (max-width:1023px){.rarrow{position:relative;right:auto;top:auto;margin:0 0 6px;width:110px;height:38px;transform:rotate(90deg);transform-origin:center}.rtxt .rarrow{margin-left:calc(50% - 55px);margin-bottom:40px;margin-top:30px}}
+@media (prefers-reduced-motion:reduce){.rarrow path{stroke-dashoffset:0}}
 </style>
-<script data-goatcounter="https://kylezellner.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>window.goatcounter={path:function(){return location.pathname}}</script>
+<script data-goatcounter="https://kzdecks.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="preload" as="image" href="media/hero-3-w.jpg">
 </head>
 <body>
@@ -407,7 +414,8 @@ footer img{height:auto;width:min(170px,40vw)}.bar img{max-width:42vw;object-fit:
           <svg class="swirl" viewBox="0 0 170 90" aria-hidden="true"><path pathLength="1" d="M2 45 C 28 45, 36 14, 60 14 C 84 14, 90 44, 74 56 C 60 66, 44 52, 56 36 C 70 18, 110 26, 168 45"/></svg>
           <p class="htl rlab" aria-live="polite"><span class="h"></span><span class="c"></span></p>
           <div class="rnav" style="display:none"><button type="button" class="rp" aria-label="Previous reel">&lsaquo;</button><button type="button" class="rn" aria-label="Next reel">&rsaquo;</button></div></div>
-        <div>
+        <div class="rtxt">
+          <svg class="rarrow" viewBox="0 0 260 90" aria-hidden="true"><path class="sh" pathLength="1" d="M252 58 C 196 80, 130 8, 18 42"/><path class="hd" pathLength="1" d="M40 22 L18 42 L44 56"/></svg>
           <span class="k r">Example reel</span>
           <p class="lede r d1">Here&rsquo;s an example of the kind of reel you&rsquo;d get.</p>
         </div>
@@ -535,6 +543,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
   document.querySelectorAll('#hero .ch').forEach(e=>e.style.opacity=1);
 }
 addEventListener('load',()=>{fitTitle();if(window.ScrollTrigger)ScrollTrigger.refresh()});
+(()=>{const a=document.querySelector('.rarrow');if(!a||!('IntersectionObserver' in window))return;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){a.classList.remove('on');void a.getBoundingClientRect();a.classList.add('on')}else a.classList.remove('on')}),{threshold:.6}).observe(a)})();
 </script>
 </body>
 </html>

@@ -23,7 +23,7 @@ section[id]{scroll-margin-top:72px}
 .progress{position:fixed;left:0;top:0;height:2px;width:0;z-index:41;background:var(--accent)}
 .bar{position:fixed;top:0;left:0;right:0;z-index:40;height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--gut);background:var(--bg);box-shadow:0 1px 0 var(--line)}
 .bar .me{font-family:var(--fl);font-weight:600;font-size:14px;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
-.bar img{height:60px;width:auto}
+.bar img{height:36px;width:auto}
 
 
 .slide{position:relative;padding:136px var(--gut)}
@@ -249,7 +249,7 @@ footer .fm{color:var(--ink);text-decoration:underline;text-underline-offset:3px;
 }
 @media (max-width:767px){
   :root{--gut:20px}
-  .bar{height:60px}.bar .me{font-size:12px;letter-spacing:.14em}.bar img{height:52px}
+  .bar{height:60px}.bar .me{font-size:12px;letter-spacing:.14em}.bar img{height:26px}
   .slide{padding:80px var(--gut)}
   #hero .copy{padding-bottom:max(44px,env(safe-area-inset-bottom))}
   .cue{display:none}
@@ -319,6 +319,7 @@ footer .fm{color:var(--ink);text-decoration:underline;text-underline-offset:3px;
   .r,.crew .pc{opacity:1;transform:none;filter:none}
 }
 @media print{.r,.crew .pc{opacity:1!important;transform:none!important;filter:none!important}.bar,.progress,.cm{display:none}}
+footer img{height:auto;width:min(170px,40vw)}.bar img{max-width:42vw;object-fit:contain;object-position:right center}
 .rpromo .rlab,.rpromo .swirl{display:none}.rtxt .rarrow{display:block}
 .rtxt{position:relative}.rarrow{display:none;position:absolute;right:calc(100% + 24px);top:50%;width:260px;height:90px;margin-top:-45px;overflow:visible;pointer-events:none}
 .rarrow path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px var(--accent2)) drop-shadow(0 0 18px var(--accent2))}
@@ -327,12 +328,13 @@ footer .fm{color:var(--ink);text-decoration:underline;text-underline-offset:3px;
 @media (max-width:1023px){.rarrow{position:relative;right:auto;top:auto;margin:0 0 6px;width:110px;height:38px;transform:rotate(90deg);transform-origin:center}.rtxt .rarrow{margin-left:calc(50% - 55px);margin-bottom:40px;margin-top:30px}}
 @media (prefers-reduced-motion:reduce){.rarrow path{stroke-dashoffset:0}}
 </style>
-<script data-goatcounter="https://kylezellner.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>window.goatcounter={path:function(){return location.pathname}}</script>
+<script data-goatcounter="https://kzdecks.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="preload" as="image" href="media/hero-callie-w.jpg">
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<header class="bar"><div class="me">Kyle Zellner</div><img src="logo.png" alt="Waldhotel Doldenhorn" width="791" height="362"></header>
+<header class="bar"><div class="me">Kyle Zellner</div><img src="logo.png" alt="Waldhotel Doldenhorn" width="2422" height="402"></header>
 
 <section class="slide" id="hero">
   <video id="hv" muted autoplay loop playsinline preload="auto"></video>
@@ -421,7 +423,7 @@ footer .fm{color:var(--ink);text-decoration:underline;text-underline-offset:3px;
   </div>
 </section>
 
-<footer><a class="fm" href="mailto:kylezellner2@gmail.com?subject=Waldhotel%20Doldenhorn%20x%20Kyle%20Zellner">kylezellner2@gmail.com</a><img src="logo.png" alt="" width="791" height="362"></footer>
+<footer><a class="fm" href="mailto:kylezellner2@gmail.com?subject=Waldhotel%20Doldenhorn%20x%20Kyle%20Zellner">kylezellner2@gmail.com</a><img src="logo.png" alt="" width="2422" height="402"></footer>
 
 <script>
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
