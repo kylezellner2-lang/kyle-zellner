@@ -172,6 +172,10 @@ footer{position:relative;z-index:6;padding:36px var(--gut) max(36px,env(safe-are
 #together .lede{max-width:21.7em}
 #ideas h2{max-width:none}
 .oa .pulse circle{fill:#080c14}
+@media (max-width:359px){#ideas .idea p.price{font-size:18px}}
+.idea{display:flex;flex-direction:column}.idea p[data-slot]{flex:1 0 auto}
+.idea p.price{padding:0 24px 26px;margin-top:-14px;font-family:var(--hf);font-weight:var(--hw);font-size:28px;line-height:1.1;color:var(--statc);letter-spacing:-.01em}
+@media (max-width:767px){.idea p.price{padding:0 20px 22px;margin-top:-10px;font-size:24px}}
 
 /* desktop: cards and clips stop short of the object's lane (width set by script) */
 @media (min-width:1024px){.lane .clips,.lane .ideas,.lane #proposal .close{margin-right:var(--lane,0px)}}
@@ -305,14 +309,17 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
       <div class="idea r">
         <div class="art" aria-hidden="true"><span class="num">1</span><svg class="oa" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice"><path d="M140 80V62h20M290 80V62h-20M140 140v18h20M290 140v18h-20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><circle class="rec" cx="274" cy="76" r="4.5" fill="var(--accent)"/><g class="bob"><image href="media/glasses.webp" x="163" y="95.3" width="104" height="29.5" preserveAspectRatio="xMidYMid meet"/></g></svg></div>
         <p data-slot="offer-1">A cinematic advertisement featuring <span class="bn">INMO</span>, posted to my&nbsp;Instagram</p>
+        <p class="price">$6,500</p>
       </div>
       <div class="idea r d1">
         <div class="art" aria-hidden="true"><span class="num">2</span><svg class="oa" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice"><rect x="232" y="58" width="58" height="104" rx="11" fill="#fff" opacity=".6"/><rect x="172" y="42" width="76" height="136" rx="13" fill="#fff" stroke="currentColor" stroke-width="2.5"/><image href="media/glasses.webp" x="181" y="81.8" width="58" height="16.5" preserveAspectRatio="xMidYMid meet"/><g class="pulse"><circle cx="210" cy="148" r="12" fill="var(--accent)"/><path d="M206.5 142v12l10-6z" fill="#fff"/></g></svg></div>
         <p data-slot="offer-2">UGC reels of <span class="bn">INMO</span> for your pages, ready to&nbsp;post</p>
+        <p class="price">$2,000 per reel</p>
       </div>
       <div class="idea r d2">
         <div class="art" aria-hidden="true"><span class="num">3</span><svg class="oa" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice"><g fill="#fff"><ellipse cx="168" cy="170" rx="44" ry="12" opacity=".85"/><ellipse cx="266" cy="158" rx="36" ry="10" opacity=".7"/><ellipse cx="214" cy="184" rx="58" ry="11" opacity=".95"/></g><g class="rain" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M197 34v30"/><path d="M215 24v42"/><path d="M233 38v26"/></g><g class="bob"><image href="media/glasses.webp" x="163" y="91.3" width="104" height="29.5" preserveAspectRatio="xMidYMid meet"/></g></svg></div>
         <p data-slot="offer-3">Product placement: <span class="bn">INMO</span> featured in a skydive, in my reels and&nbsp;stories</p>
+        <p class="price">$4,500</p>
       </div>
     </div>
   </div>
