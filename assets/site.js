@@ -135,7 +135,8 @@
     };
     $$('[data-lb]').forEach(function (b) {
       b.addEventListener('click', function () {
-        last = b; lbv.src = b.dataset.lb; lbv.poster = b.dataset.poster || ''; lbig.href = b.dataset.ig;
+        last = b; lb.classList.toggle('wide', b.hasAttribute('data-wide')); lbv.muted = !b.hasAttribute('data-sound'); lbv.volume = 0.5; lbv.src = b.dataset.lb; lbv.poster = b.dataset.poster || ''; 
+        lbig.style.display = b.dataset.ig ? '' : 'none'; if (b.dataset.ig) lbig.href = b.dataset.ig;
         lb.classList.add('open'); safePlay(lbv); $('.x', lb).focus();
       });
     });
@@ -270,17 +271,6 @@
         });
       }
     });
-  }
-
-  // lead stunt opens through an iris
-  var lead = $('.lead');
-  if (lead) {
-    gsap.fromTo($('.iris', lead), { clipPath: 'circle(14% at 50% 50%)' }, {
-      clipPath: 'circle(125% at 50% 50%)', ease: 'none',
-      scrollTrigger: { trigger: lead, start: 'top top', end: '+=90%', scrub: 0.5, pin: true }
-    });
-    gsap.from($('.txt', lead), { opacity: 0, y: 40,
-      scrollTrigger: { trigger: lead, start: 'top top', end: '+=90%', scrub: 0.5 } });
   }
 
   addEventListener('load', function () { ScrollTrigger.refresh(); });

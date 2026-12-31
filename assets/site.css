@@ -264,7 +264,6 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 /* ------------------------------------------------ lead stunt (projects) */
 .lead{position:relative;height:100svh;min-height:640px;overflow:hidden}
 .lead .vid{position:absolute;inset:0}
-.lead .iris{position:absolute;inset:0;will-change:clip-path}
 .lead .shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,11,.3),rgba(10,10,11,0) 40%,rgba(10,10,11,.9))}
 .lead .txt{position:absolute;left:var(--gutter);right:var(--gutter);bottom:72px}
 .lead h2{font-size:clamp(44px,9vw,150px)}
@@ -425,7 +424,6 @@ textarea{resize:vertical;min-height:120px}
   .r,.split .ch,.case .film .vid{transition:none !important;opacity:1;transform:none;filter:none;clip-path:none}
   .hero-fade{animation:none !important}.hs,.hs video{transition:none;animation:none !important}
   .statement .w{opacity:1}
-  .lead .iris{clip-path:none}
   .curtain{display:none}
 }
 
@@ -476,3 +474,35 @@ a.reel{display:block;text-decoration:none}
 .lead-copy .scope li{border:1px solid var(--line);padding:9px 14px}
 .next-stunt{padding:120px 0 110px}
 @media (max-width:640px){.lead-copy .scope li{padding:7px 11px}.next-stunt{padding:80px 0 72px}}
+
+/* contact photo, and the poker table photo row (31 Dec 2026) */
+.v45{aspect-ratio:4 / 5}
+.copen .film:has(.v45){max-width:480px}
+.stills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:80px}
+.stills img{display:block;width:100%;aspect-ratio:4 / 5;object-fit:cover}
+.stills img:nth-child(1){object-position:50% 72%}.stills img:nth-child(2){object-position:50% 35%}.stills img:nth-child(3){object-position:50% 12%}.stills img:nth-child(4){object-position:50% 100%}
+@media (max-width:900px){.stills{grid-template-columns:1fr 1fr;gap:8px;margin-top:36px}}
+@media (max-width:640px){.copen .grid:has(.v45){grid-template-columns:1fr;gap:28px}.copen .film:has(.v45){width:100%;max-width:none}}
+.lb.wide .box{aspect-ratio:16 / 9;height:auto;width:min(92vw,calc(84svh * 16 / 9));max-height:none}
+
+/* Projects: side by side (31 Dec 2026) */
+.phero.slim{padding:170px 0 56px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tile{position:relative;display:block;overflow:hidden;height:min(82svh,820px);color:#fff;text-decoration:none;background:var(--panel)}
+.tile video,.lead video{width:100%;height:100%;object-fit:cover}
+.tile video{object-position:50% 45%;transition:transform 1200ms var(--ease)}.tile:hover video{transform:scale(1.03)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,11,.85),rgba(10,10,11,0) 48%)}
+.tile .tx{position:absolute;left:28px;right:28px;bottom:30px;z-index:2}
+.tile h2{font-size:clamp(28px,4.6vw,72px)}.tile .go{margin-top:16px}
+.back{display:block;width:max-content;margin-bottom:22px;color:#fff}.lead h1{font-size:clamp(44px,9vw,150px);margin-bottom:30px}
+.lead-copy .stills{margin-top:64px}.lead-copy .handle{margin-top:40px}
+.nextp{display:block;margin-top:90px;padding-top:28px;border-top:1px solid var(--rule);text-decoration:none}
+.nextp .display{display:block;margin-top:16px;font-size:clamp(34px,6vw,92px)}
+@media (max-width:900px){
+  .phero.slim{padding:104px 0 28px}
+  .tiles{gap:8px}.tile{height:auto;aspect-ratio:9 / 16}.tile .tx{left:14px;right:14px;bottom:18px}.tile h2{font-size:27px}
+}
+@media (max-width:900px){.lead .txt{bottom:56px}}
+.lead .shade{background:linear-gradient(to bottom,rgba(10,10,11,.82),rgba(10,10,11,0) 24%),linear-gradient(to top,rgba(10,10,11,.92),rgba(10,10,11,0) 62%)}
+.lead-copy .cols{margin-top:72px}
+.lead .btn{border-color:rgba(255,255,255,.65)}
