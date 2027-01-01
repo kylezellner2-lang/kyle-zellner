@@ -507,3 +507,50 @@ a.reel{display:block;text-decoration:none}
 .lead .shade{background:linear-gradient(to bottom,rgba(10,10,11,.82),rgba(10,10,11,0) 24%),linear-gradient(to top,rgba(10,10,11,.92),rgba(10,10,11,0) 62%)}
 .lead-copy .cols{margin-top:72px}
 .lead .btn{border-color:rgba(255,255,255,.65)}
+
+.stills.six{grid-template-columns:repeat(3,1fr)}@media (max-width:900px){.stills.six{grid-template-columns:1fr 1fr}}
+
+/* Skyhook: both videos as a slideshow, one plays at a time (Kyle, 1 Jan 2027) */
+.watch{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:16px;margin-top:48px}.wcard{position:relative;display:block;color:#fff;overflow:hidden}.wcard img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;transition:transform 1.2s}.wcard:hover img{transform:scale(1.04)}.wcard::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(0,0,0,.8))}.wtx{position:absolute;left:16px;right:12px;bottom:16px;z-index:1}.wname{display:block;font:700 24px/1.1 Archivo,sans-serif;margin-bottom:8px}@media(max-width:900px){.watch{gap:8px}.wname{font-size:18px}}
+.duo{--w:min(calc(76svh * 9 / 16),78vw);position:fixed;inset:0;z-index:130;background:rgba(6,6,7,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden;overflow:hidden;transition:opacity .35s,visibility 0s .35s}
+.duo.open{opacity:1;visibility:visible;transition-delay:0s}
+.duo .x{position:absolute;top:20px;right:var(--gutter);z-index:6;background:none;border:0;cursor:pointer;color:#fff;padding:10px}
+.duo .row{position:relative;width:var(--w);aspect-ratio:9 / 16;touch-action:pan-y}
+.duo figure{position:absolute;inset:0;margin:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s,filter .6s;cursor:pointer;z-index:1}
+.duo figure.on{z-index:3;cursor:default}
+.duo video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+.duo figure:not(.on) video{pointer-events:none}
+.duo .peek{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:#fff;font:700 22px/1.1 Archivo,sans-serif;opacity:0;transition:opacity .3s;text-shadow:0 1px 12px #000}
+.duo .bar{position:relative;z-index:4;display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:var(--w);margin-top:16px;color:#fff}
+.duo .bar .wname{margin:0;font-size:20px}
+.duo .bar a{color:#fff;opacity:.85;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:4px;white-space:nowrap}
+.duo .go{position:absolute;top:50%;z-index:5;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(10,10,11,.65);color:#fff;font-size:22px;line-height:1;cursor:pointer;transition:opacity .3s}
+.duo .go.next{right:-26px}.duo .go.prev{left:-26px}
+.duo .go[disabled]{opacity:0;pointer-events:none}
+.duo .dots{display:flex;gap:8px;margin-top:16px}
+.duo .dots i{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.35}.duo .dots i.on{opacity:1}
+.duo .tabs{display:none}
+/* 1: the next video stands beside it, smaller and darker */
+.duo.s1 figure.after{transform:translateX(96%) scale(.8);filter:brightness(.45)}
+.duo.s1 figure.before{transform:translateX(-96%) scale(.8);filter:brightness(.45)}
+.duo.s1 figure:not(.on) .peek{opacity:1}
+.duo.s1 figure:not(.on):hover{filter:brightness(.7)}
+/* 2: a stack of cards, the next one sticks out behind */
+.duo.s2 figure.after{transform:translateX(19%) rotate(6deg) scale(.95);filter:brightness(.5)}
+.duo.s2 figure.before{transform:translateX(-19%) rotate(-6deg) scale(.95);filter:brightness(.5)}
+.duo.s2 figure.on{box-shadow:0 20px 70px rgba(0,0,0,.8)}
+.duo.s2 .go.next{right:-74px}.duo.s2 .go.prev{left:-74px}
+/* 3: one big video, both covers under it to switch */
+.duo.s3{--w:min(calc(62svh * 9 / 16),78vw)}
+.duo.s3 figure.after{transform:translateX(130%);opacity:0}.duo.s3 figure.before{transform:translateX(-130%);opacity:0}
+.duo.s3 .dots{display:none}
+.duo.s3 .tabs{display:flex;gap:12px;margin-top:18px}
+.duo.s3 .tabs button{display:flex;align-items:center;gap:10px;padding:0 14px 0 0;background:#17181b;border:1px solid transparent;color:#fff;opacity:.6;cursor:pointer;font:700 15px/1.1 Archivo,sans-serif}
+.duo.s3 .tabs button.on{opacity:1;border-color:#fff}
+.duo.s3 .tabs img{width:44px;height:58px;object-fit:cover;display:block}
+.duo.s3 .go.next{right:-74px}.duo.s3 .go.prev{left:-74px}
+@media (max-width:900px){
+.duo.s1 figure.after{transform:translateX(91%) scale(.9)}.duo.s1 figure.before{transform:translateX(-91%) scale(.9)}.duo.s1 .peek{display:none}
+.duo.s2{--w:min(calc(72svh * 9 / 16),72vw)}.duo.s2 figure.after{transform:translateX(13%) rotate(5deg) scale(.95)}.duo.s2 figure.before{transform:translateX(-13%) rotate(-5deg) scale(.95)}
+.duo .go{width:44px;height:44px;margin-top:-22px;font-size:18px}
+.duo.s1 .go.next,.duo.s2 .go.next,.duo.s3 .go.next{right:-22px}.duo.s1 .go.prev,.duo.s2 .go.prev,.duo.s3 .go.prev{left:-22px}}
